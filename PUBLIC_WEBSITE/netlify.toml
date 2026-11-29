@@ -1,11 +1,12 @@
 # Netlify (or any host that runs a build command and publishes a folder).
-# Set the site's "Base directory" to PUBLIC_WEBSITE and these environment variables in the host:
-#   API_URL=https://api.healthconnect.example.com
-#   ADMIN_URL=https://admin.healthconnect.example.com
+# Set the site's "Base directory" to PUBLIC_WEBSITE. The addresses below are public (they are written into
+# the built site); change them here if the sites or the API get different addresses, e.g. a custom domain.
 # Security headers come from dist/_headers, which the build writes.
 [build]
   command = "npm run build"
   publish = "dist"
 
 [build.environment]
-  NODE_VERSION = "20"
+  NODE_VERSION = "22"
+  API_URL = "https://lipeno-healthconnect-api.onrender.com"
+  ADMIN_URL = "https://lipeno-healthconnect-admin.netlify.app"

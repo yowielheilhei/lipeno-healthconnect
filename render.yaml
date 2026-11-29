@@ -1,0 +1,41 @@
+# Render Blueprint for the shared BACKEND API (Render dashboard → New → Blueprint → this repository).
+# The database is hosted on Neon; the PUBLIC_WEBSITE and ADMIN sites on Netlify (see docs/DEPLOYMENT.md, section 7).
+# Values marked sync: false are secrets: Render asks for them when the Blueprint is created and never stores them here.
+services:
+  - type: web
+    name: lipeno-healthconnect-api
+    runtime: node
+    plan: free
+    region: singapore
+    rootDir: BACKEND
+    buildCommand: npm ci --omit=dev
+    startCommand: node index.js
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: API_PUBLIC_URL
+        value: https://lipeno-healthconnect-api.onrender.com
+      - key: PUBLIC_WEBSITE_URL
+        value: https://lipeno-healthconnect.netlify.app
+      - key: ADMIN_URL
+        value: https://lipeno-healthconnect-admin.netlify.app
+      - key: CORS_ORIGINS
+        value: https://lipeno-healthconnect.netlify.app,https://lipeno-healthconnect-admin.netlify.app
+      # The three apps are on unrelated domains (netlify.app / onrender.com), so the session cookie must be
+      # SameSite=None (sent only over HTTPS). With a custom domain for all three, change this to strict.
+      - key: COOKIE_SAMESITE
+        value: none
+      - key: DATABASE_SSL
+        value: "true"
+      - key: DEMO_ENABLED
+        value: "true"
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: DEMO_DATABASE_URL
+        sync: false
