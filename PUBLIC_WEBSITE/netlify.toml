@@ -1,6 +1,8 @@
 # Netlify (or any host that runs a build command and publishes a folder).
 # Set the site's "Base directory" to PUBLIC_WEBSITE. The addresses below are public (they are written into
 # the built site); change them here if the sites or the API get different addresses, e.g. a custom domain.
+# The live Netlify project also sets API_URL and ADMIN_URL under Project configuration > Keys and secrets;
+# keep both places in step.
 # Security headers come from dist/_headers, which the build writes.
 [build]
   command = "npm run build"
