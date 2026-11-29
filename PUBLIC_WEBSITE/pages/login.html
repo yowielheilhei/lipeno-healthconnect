@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sign in · Lipeño HealthConnect</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="/css/style.css" /><link rel="stylesheet" href="/css/site.css" />
+</head>
+<body class="page" data-page="login">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header data-site-header></header>
+  <main id="main" class="auth-wrap">
+    <form class="form-card" id="loginForm" novalidate>
+      <h1>Sign in</h1>
+      <p class="muted">Use the email address and password of your Lipeño HealthConnect account.</p>
+      <label class="field-label" for="email">Email address</label>
+      <input class="field" id="email" name="email" type="email" autocomplete="email" required />
+      <label class="field-label" for="password">Password</label>
+      <div><input class="field" id="password" name="password" type="password" autocomplete="current-password" required data-reveal /></div>
+      <div class="row" style="justify-content:space-between">
+        <label class="check-inline"><input type="checkbox" name="remember" id="remember" /> Remember me on this device</label>
+        <a class="small" href="/forgot-password.html">Forgot password?</a>
+      </div>
+      <p class="form-status" id="status" role="alert"></p>
+      <div id="resendBox" class="hidden"><button type="button" class="btn btn-ghost block" id="resendBtn">Send a new verification link</button></div>
+      <button class="btn btn-primary block" type="submit" id="submitBtn">Sign in</button>
+      <hr class="divider" />
+      <p class="small" id="registerLink">New here? <a href="/register.html">Create an account</a>. You can use the map without one.</p>
+      <div id="demoArea" class="hidden">
+        <hr class="divider" />
+        <button type="button" class="btn btn-ghost block" id="demoBtn"><i data-icon="presentation"></i> Admin Demo</button>
+        <p class="small muted">Explore the administrative dashboard with fictional sample data in a separate demo database. Real records are never changed.</p>
+      </div>
+      <p class="small muted">Administrators are taken to the dashboard after signing in.</p>
+    </form>
+  </main>
+  <footer data-site-footer></footer>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="/components/icons.js"></script>
+  <script src="/env.js"></script><script src="/services/config.js"></script><script src="/src/utils.js"></script><script src="/components/site.js"></script>
+  <script src="/src/pages/auth.js"></script>
+</body>
+</html>

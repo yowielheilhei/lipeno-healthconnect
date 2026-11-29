@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lipeño HealthConnect</title>
+  <meta name="description" content="Find healthcare facilities and services in Lipa City, Batangas, and get directions." />
+  <meta name="theme-color" content="#0f8a7e" />
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="/components/icons.js"></script>
+  <script src="/src/pages/legacy-redirect.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/site.css" />
+</head>
+<body class="page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header data-site-header></header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container">
+        <h1>Find the right healthcare in Lipa City</h1>
+        <p class="lead">Search a service such as <em>CT scan</em>, <em>anti-rabies vaccination</em>, or <em>hemodialysis</em> and see which verified public and private facilities offer it, where they are, and how to get there.</p>
+        <form class="hero-search" id="heroSearch" role="search">
+          <label for="heroQ" class="skip-link">Search</label>
+          <input id="heroQ" name="q" type="search" placeholder="What do you need? e.g. ultrasound, dentist, Sabang" autocomplete="off" />
+          <button class="btn btn-primary" type="submit">Search</button>
+        </form>
+        <div class="hero-actions">
+          <a class="btn btn-ghost" href="/map.html?near=1"><i data-icon="locate-fixed"></i> Facilities near me</a>
+          <a class="btn btn-ghost" href="/map.html"><i data-icon="map"></i> Open the map</a>
+          <a class="btn btn-ghost" href="/directory.html"><i data-icon="list"></i> Facility directory</a>
+          <a class="btn btn-ghost" href="/services.html"><i data-icon="stethoscope"></i> Browse services</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <p class="notice"><i data-icon="info" data-size="16"></i> Service availability is based on periodically verified facility information, not real-time monitoring. <strong>Contact the facility before visiting.</strong> In an emergency, call <a href="tel:911"><strong>911</strong></a> or go to the nearest hospital emergency room.</p>
+        <div class="stats" id="stats" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Popular services</h2>
+        <p class="lead">Facilities with verified information about each service.</p>
+        <div id="popular"><p class="muted">Loading…</p></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Browse by facility type</h2>
+        <p class="lead">Hospitals, health centers, barangay health stations, clinics, laboratories, and more.</p>
+        <div class="tile-grid" id="categories"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>How it works</h2>
+        <div class="steps">
+          <div class="step"><h3>Search a service or place</h3><p>Type what you need, or filter by facility type, barangay, ownership, and operating hours.</p></div>
+          <div class="step"><h3>Check verified details</h3><p>See services, hours, contact numbers, and when the information was last verified.</p></div>
+          <div class="step"><h3>Get directions</h3><p>Show the route by car or on foot from your location or a point you choose, or open it in Google Maps.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="accountCta"></section>
+  </main>
+
+  <footer data-site-footer></footer>
+  <script src="/env.js"></script>
+  <script src="/services/config.js"></script>
+  <script src="/src/utils.js"></script>
+  <script src="/components/site.js"></script>
+  <script src="/src/pages/home.js"></script>
+</body>
+</html>

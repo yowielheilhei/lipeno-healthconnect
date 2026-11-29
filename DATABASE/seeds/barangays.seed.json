@@ -1,0 +1,511 @@
+{
+ "source": "Philippine Standard Geographic Code (PSGC), Philippine Statistics Authority, retrieved through the psgc.cloud API mirror",
+ "source_url": "https://psgc.cloud/api/cities-municipalities/0401014000/barangays",
+ "retrieved_on": "2026-11-27",
+ "barangays": [
+  {
+   "psgc_code": "0401014001",
+   "name": "Adya",
+   "osm_relation_id": null,
+   "centroid_lat": null,
+   "centroid_lng": null
+  },
+  {
+   "psgc_code": "0401014003",
+   "name": "Anilao",
+   "osm_relation_id": null,
+   "centroid_lat": null,
+   "centroid_lng": null
+  },
+  {
+   "psgc_code": "0401014004",
+   "name": "Anilao-Labac",
+   "osm_relation_id": null,
+   "centroid_lat": null,
+   "centroid_lng": null
+  },
+  {
+   "psgc_code": "0401014005",
+   "name": "Antipolo Del Norte",
+   "osm_relation_id": null,
+   "centroid_lat": null,
+   "centroid_lng": null
+  },
+  {
+   "psgc_code": "0401014006",
+   "name": "Antipolo Del Sur",
+   "osm_relation_id": null,
+   "centroid_lat": null,
+   "centroid_lng": null
+  },
+  {
+   "psgc_code": "0401014007",
+   "name": "Bagong Pook",
+   "osm_relation_id": 12891739,
+   "centroid_lat": 13.946719,
+   "centroid_lng": 121.105905
+  },
+  {
+   "psgc_code": "0401014008",
+   "name": "San Sebastian",
+   "osm_relation_id": 10147743,
+   "centroid_lat": 13.936204,
+   "centroid_lng": 121.15318
+  },
+  {
+   "psgc_code": "0401014009",
+   "name": "Balintawak",
+   "osm_relation_id": null,
+   "centroid_lat": null,
+   "centroid_lng": null
+  },
+  {
+   "psgc_code": "0401014010",
+   "name": "Banaybanay",
+   "osm_relation_id": 10645515,
+   "centroid_lat": 13.93245,
+   "centroid_lng": 121.115133
+  },
+  {
+   "psgc_code": "0401014011",
+   "name": "Bolbok",
+   "osm_relation_id": 19470728,
+   "centroid_lat": null,
+   "centroid_lng": null
+  },
+  {
+   "psgc_code": "0401014012",
+   "name": "Bugtong na Pulo",
+   "osm_relation_id": null,
+   "centroid_lat": null,
+   "centroid_lng": null
+  },
+  {
+   "psgc_code": "0401014013",
+   "name": "Bulacnin",
+   "osm_relation_id": null,
+   "centroid_lat": null,
+   "centroid_lng": null
+  },
+  {
+   "psgc_code": "0401014014",
+   "name": "Bulaklakan",
+   "osm_relation_id": 12891741,
+   "centroid_lat": 13.944858,
+   "centroid_lng": 121.094475
+  },
+  {
+   "psgc_code": "0401014015",
+   "name": "Calamias",
+   "osm_relation_id": null,
+   "centroid_lat": null,
+   "centroid_lng": null
+  },
+  {
+   "psgc_code": "0401014016",
+   "name": "Cumba",
+   "osm_relation_id": null,
+   "centroid_lat": null,
+   "centroid_lng": null
+  },
+  {
+   "psgc_code": "0401014017",
+   "name": "Dagatan",
+   "osm_relation_id": null,
+   "centroid_lat": null,
+   "centroid_lng": null
+  },
+  {
+   "psgc_code": "0401014018",
+   "name": "Duhatan",
+   "osm_relation_id": 12891743,
+   "centroid_lat": 13.936252,
+   "centroid_lng": 121.082683
+  },
+  {
+   "psgc_code": "0401014020",
+   "name": "Halang",
+   "osm_relation_id": 12891742,
+   "centroid_lat": 13.951156,
+   "centroid_lng": 121.081579
+  },
+  {
+   "psgc_code": "0401014021",
+   "name": "Inosloban",
+   "osm_relation_id": null,
+   "centroid_lat": null,
+   "centroid_lng": null
+  },
+  {
+   "psgc_code": "0401014022",
+   "name": "Kayumanggi",
+   "osm_relation_id": null,
+   "centroid_lat": null,
+   "centroid_lng": null
+  },
+  {
+   "psgc_code": "0401014024",
+   "name": "Latag",
+   "osm_relation_id": 18618180,
+   "centroid_lat": 13.931698,
+   "centroid_lng": 121.178827
+  },
+  {
+   "psgc_code": "0401014025",
+   "name": "Lodlod",
+   "osm_relation_id": 19647631,
+   "centroid_lat": null,
+   "centroid_lng": null
+  },
+  {
+   "psgc_code": "0401014026",
+   "name": "Lumbang",
+   "osm_relation_id": 9108924,
+   "centroid_lat": 13.985007,
+   "centroid_lng": 121.200186
+  },
+  {
+   "psgc_code": "0401014027",
+   "name": "Mabini",
+   "osm_relation_id": null,
+   "centroid_lat": null,
+   "centroid_lng": null
+  },
+  {
+   "psgc_code": "0401014028",
+   "name": "Malagonlong",
+   "osm_relation_id": null,
+   "centroid_lat": null,
+   "centroid_lng": null
+  },
+  {
+   "psgc_code": "0401014029",
+   "name": "Malitlit",
+   "osm_relation_id": null,
+   "centroid_lat": null,
+   "centroid_lng": null
+  },
+  {
+   "psgc_code": "0401014030",
+   "name": "Marauoy",
+   "osm_relation_id": null,
+   "centroid_lat": null,
+   "centroid_lng": null
+  },
+  {
+   "psgc_code": "0401014031",
+   "name": "Mataas Na Lupa",
+   "osm_relation_id": null,
+   "centroid_lat": null,
+   "centroid_lng": null
+  },
+  {
+   "psgc_code": "0401014032",
+   "name": "Munting Pulo",
+   "osm_relation_id": null,
+   "centroid_lat": null,
+   "centroid_lng": null
+  },
+  {
+   "psgc_code": "0401014033",
+   "name": "Pagolingin Bata",
+   "osm_relation_id": null,
+   "centroid_lat": null,
+   "centroid_lng": null
+  },
+  {
+   "psgc_code": "0401014034",
+   "name": "Pagolingin East",
+   "osm_relation_id": null,
+   "centroid_lat": null,
+   "centroid_lng": null
+  },
+  {
+   "psgc_code": "0401014035",
+   "name": "Pagolingin West",
+   "osm_relation_id": null,
+   "centroid_lat": null,
+   "centroid_lng": null
+  },
+  {
+   "psgc_code": "0401014036",
+   "name": "Pangao",
+   "osm_relation_id": 8209551,
+   "centroid_lat": 13.918656,
+   "centroid_lng": 121.12497
+  },
+  {
+   "psgc_code": "0401014037",
+   "name": "Pinagkawitan",
+   "osm_relation_id": 10385969,
+   "centroid_lat": 13.902674,
+   "centroid_lng": 121.198619
+  },
+  {
+   "psgc_code": "0401014038",
+   "name": "Pinagtongulan",
+   "osm_relation_id": 12891740,
+   "centroid_lat": 13.930312,
+   "centroid_lng": 121.098236
+  },
+  {
+   "psgc_code": "0401014039",
+   "name": "Plaridel",
+   "osm_relation_id": null,
+   "centroid_lat": null,
+   "centroid_lng": null
+  },
+  {
+   "psgc_code": "0401014040",
+   "name": "Poblacion Barangay 1",
+   "osm_relation_id": 10147742,
+   "centroid_lat": 13.940828,
+   "centroid_lng": 121.15679
+  },
+  {
+   "psgc_code": "0401014041",
+   "name": "Poblacion Barangay 10",
+   "osm_relation_id": 10150819,
+   "centroid_lat": 13.942178,
+   "centroid_lng": 121.168272
+  },
+  {
+   "psgc_code": "0401014042",
+   "name": "Poblacion Barangay 11",
+   "osm_relation_id": 10015825,
+   "centroid_lat": 13.940465,
+   "centroid_lng": 121.163817
+  },
+  {
+   "psgc_code": "0401014043",
+   "name": "Poblacion Barangay 2",
+   "osm_relation_id": 10147741,
+   "centroid_lat": 13.943504,
+   "centroid_lng": 121.158464
+  },
+  {
+   "psgc_code": "0401014044",
+   "name": "Poblacion Barangay 3",
+   "osm_relation_id": 10718571,
+   "centroid_lat": 13.944307,
+   "centroid_lng": 121.161481
+  },
+  {
+   "psgc_code": "0401014045",
+   "name": "Poblacion Barangay 4",
+   "osm_relation_id": 10147740,
+   "centroid_lat": 13.941497,
+   "centroid_lng": 121.160388
+  },
+  {
+   "psgc_code": "0401014046",
+   "name": "Poblacion Barangay 5",
+   "osm_relation_id": 10718573,
+   "centroid_lat": 13.942193,
+   "centroid_lng": 121.162359
+  },
+  {
+   "psgc_code": "0401014047",
+   "name": "Poblacion Barangay 6",
+   "osm_relation_id": 10015824,
+   "centroid_lat": 13.938891,
+   "centroid_lng": 121.16202
+  },
+  {
+   "psgc_code": "0401014048",
+   "name": "Poblacion Barangay 7",
+   "osm_relation_id": 10015822,
+   "centroid_lat": 13.935102,
+   "centroid_lng": 121.158666
+  },
+  {
+   "psgc_code": "0401014049",
+   "name": "Poblacion Barangay 8",
+   "osm_relation_id": 10015826,
+   "centroid_lat": 13.938777,
+   "centroid_lng": 121.165156
+  },
+  {
+   "psgc_code": "0401014050",
+   "name": "Poblacion Barangay 9",
+   "osm_relation_id": 10718572,
+   "centroid_lat": 13.942743,
+   "centroid_lng": 121.16415
+  },
+  {
+   "psgc_code": "0401014051",
+   "name": "Pusil",
+   "osm_relation_id": null,
+   "centroid_lat": null,
+   "centroid_lng": null
+  },
+  {
+   "psgc_code": "0401014052",
+   "name": "Quezon",
+   "osm_relation_id": null,
+   "centroid_lat": null,
+   "centroid_lng": null
+  },
+  {
+   "psgc_code": "0401014053",
+   "name": "Rizal",
+   "osm_relation_id": null,
+   "centroid_lat": null,
+   "centroid_lng": null
+  },
+  {
+   "psgc_code": "0401014054",
+   "name": "Sabang",
+   "osm_relation_id": 10150818,
+   "centroid_lat": 13.950539,
+   "centroid_lng": 121.172478
+  },
+  {
+   "psgc_code": "0401014055",
+   "name": "Sampaguita",
+   "osm_relation_id": null,
+   "centroid_lat": null,
+   "centroid_lng": null
+  },
+  {
+   "psgc_code": "0401014056",
+   "name": "San Benito",
+   "osm_relation_id": null,
+   "centroid_lat": null,
+   "centroid_lng": null
+  },
+  {
+   "psgc_code": "0401014057",
+   "name": "San Carlos",
+   "osm_relation_id": null,
+   "centroid_lat": null,
+   "centroid_lng": null
+  },
+  {
+   "psgc_code": "0401014058",
+   "name": "San Celestino",
+   "osm_relation_id": null,
+   "centroid_lat": null,
+   "centroid_lng": null
+  },
+  {
+   "psgc_code": "0401014059",
+   "name": "San Francisco",
+   "osm_relation_id": 10385971,
+   "centroid_lat": 13.893324,
+   "centroid_lng": 121.251386
+  },
+  {
+   "psgc_code": "0401014060",
+   "name": "San Guillermo",
+   "osm_relation_id": null,
+   "centroid_lat": null,
+   "centroid_lng": null
+  },
+  {
+   "psgc_code": "0401014061",
+   "name": "San Jose",
+   "osm_relation_id": null,
+   "centroid_lat": null,
+   "centroid_lng": null
+  },
+  {
+   "psgc_code": "0401014062",
+   "name": "San Lucas",
+   "osm_relation_id": null,
+   "centroid_lat": null,
+   "centroid_lng": null
+  },
+  {
+   "psgc_code": "0401014063",
+   "name": "San Salvador",
+   "osm_relation_id": 12254069,
+   "centroid_lat": 13.972125,
+   "centroid_lng": 121.125957
+  },
+  {
+   "psgc_code": "0401014064",
+   "name": "Sapac",
+   "osm_relation_id": null,
+   "centroid_lat": null,
+   "centroid_lng": null
+  },
+  {
+   "psgc_code": "0401014066",
+   "name": "Sico",
+   "osm_relation_id": 12254068,
+   "centroid_lat": 13.940026,
+   "centroid_lng": 121.129849
+  },
+  {
+   "psgc_code": "0401014068",
+   "name": "Santo Niño",
+   "osm_relation_id": null,
+   "centroid_lat": null,
+   "centroid_lng": null
+  },
+  {
+   "psgc_code": "0401014069",
+   "name": "Santo Toribio",
+   "osm_relation_id": 10385970,
+   "centroid_lat": 13.909104,
+   "centroid_lng": 121.221582
+  },
+  {
+   "psgc_code": "0401014070",
+   "name": "Talisay",
+   "osm_relation_id": null,
+   "centroid_lat": null,
+   "centroid_lng": null
+  },
+  {
+   "psgc_code": "0401014071",
+   "name": "Tambo",
+   "osm_relation_id": 6227883,
+   "centroid_lat": 13.946981,
+   "centroid_lng": 121.139716
+  },
+  {
+   "psgc_code": "0401014072",
+   "name": "Tangob",
+   "osm_relation_id": null,
+   "centroid_lat": null,
+   "centroid_lng": null
+  },
+  {
+   "psgc_code": "0401014073",
+   "name": "Tanguay",
+   "osm_relation_id": null,
+   "centroid_lat": null,
+   "centroid_lng": null
+  },
+  {
+   "psgc_code": "0401014074",
+   "name": "Tibig",
+   "osm_relation_id": null,
+   "centroid_lat": null,
+   "centroid_lng": null
+  },
+  {
+   "psgc_code": "0401014075",
+   "name": "Tipacan",
+   "osm_relation_id": null,
+   "centroid_lat": null,
+   "centroid_lng": null
+  },
+  {
+   "psgc_code": "0401014076",
+   "name": "Poblacion Barangay 9-A",
+   "osm_relation_id": 10015823,
+   "centroid_lat": 13.941126,
+   "centroid_lng": 121.165637
+  },
+  {
+   "psgc_code": "0401014077",
+   "name": "Barangay 12",
+   "osm_relation_id": 19423956,
+   "centroid_lat": 13.952339,
+   "centroid_lng": 121.125398
+  }
+ ]
+}

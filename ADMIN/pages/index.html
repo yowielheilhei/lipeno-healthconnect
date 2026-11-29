@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin · Lipeño HealthConnect</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body class="admin">
+
+  <!-- ============ SIGN IN ============ -->
+  <section id="loginView" class="auth-screen hidden" aria-labelledby="loginTitle">
+    <form id="loginForm" class="auth-card" autocomplete="on" novalidate>
+      <div class="brand"><span class="brand-logo" aria-hidden="true"><i data-icon="cross" data-size="18"></i></span>
+        <div class="brand-text"><strong>Lipeño HealthConnect</strong><small>Administrative dashboard</small></div></div>
+      <h1 id="loginTitle">Administrator sign in</h1>
+      <label class="field-label" for="loginUser">Email or username</label>
+      <input id="loginUser" name="username" class="field" autocomplete="username" required />
+      <label class="field-label" for="loginPass">Password</label>
+      <input id="loginPass" name="password" type="password" class="field" autocomplete="current-password" required />
+      <p id="loginError" class="form-error" role="alert"></p>
+      <button class="btn btn-primary block" type="submit">Sign in</button>
+      <p class="small"><a href="%PUBLIC_WEBSITE_URL%/forgot-password.html">Forgot your password?</a></p>
+      <p class="muted small">For authorized City Health Office personnel and system administrators. Residents can <a href="%PUBLIC_WEBSITE_URL%/login.html">sign in here</a>, and the public map needs no account: <a href="%PUBLIC_WEBSITE_URL%/">open the site</a>.</p>
+      <div id="demoBox" class="demo-box hidden">
+        <p class="divider-text"><span>Evaluating the system?</span></p>
+        <button type="button" class="btn btn-ghost block" data-demo-role="super" title="Full access to the demo dashboard"><i data-icon="presentation"></i> Admin Demo: Super Administrator</button>
+        <button type="button" class="btn btn-ghost block" data-demo-role="admin" title="Facility-level access in the demo"><i data-icon="user-cog"></i> Admin Demo: Administrator</button>
+        <p class="muted small">Opens a <strong>separate demo database</strong> with fictional sample facilities. Nothing you add, edit, or delete in the demo affects real records or accounts.</p>
+        <p id="demoError" class="form-error" role="alert"></p>
+      </div>
+    </form>
+  </section>
+
+  <!-- ============ FORCED PASSWORD CHANGE ============ -->
+  <section id="changePwView" class="auth-screen hidden" aria-labelledby="pwTitle">
+    <form id="changePwForm" class="auth-card" novalidate>
+      <h1 id="pwTitle">Set a new password</h1>
+      <p class="muted">You must change the temporary password before continuing.</p>
+      <label class="field-label" for="pwCurrent">Current (temporary) password</label>
+      <input id="pwCurrent" name="current_password" type="password" class="field" autocomplete="current-password" required />
+      <label class="field-label" for="pwNew">New password</label>
+      <input id="pwNew" name="new_password" type="password" class="field" autocomplete="new-password" minlength="10" required />
+      <label class="field-label" for="pwConfirm">Confirm new password</label>
+      <input id="pwConfirm" name="confirm" type="password" class="field" autocomplete="new-password" required />
+      <p class="hint">At least 10 characters, with letters and numbers.</p>
+      <p id="pwError" class="form-error" role="alert"></p>
+      <button class="btn btn-primary block" type="submit">Save password</button>
+      <button class="btn btn-ghost block" type="button" data-logout>Sign out</button>
+    </form>
+  </section>
+
+  <!-- ============ SIGNED IN WITHOUT ADMIN ROLE ============ -->
+  <section id="noAccessView" class="auth-screen hidden" aria-labelledby="naTitle">
+    <div class="auth-card">
+      <h1 id="naTitle">No administrative access</h1>
+      <p>You are signed in as <strong id="naEmail"></strong>, which is a registered user account. The dashboard is for administrators only.</p>
+      <p class="muted small">If you maintain information for the City Health Office or a facility, request administrative access from your profile page. A Super Administrator reviews each request.</p>
+      <a class="btn btn-primary block" href="%PUBLIC_WEBSITE_URL%/profile.html#access">Request administrative access</a>
+      <a class="btn btn-ghost block" href="%PUBLIC_WEBSITE_URL%/">Back to the public site</a>
+      <button class="btn btn-ghost block" type="button" data-logout>Sign out</button>
+    </div>
+  </section>
+
+  <!-- ============ APP SHELL: sidebar + header + content ============ -->
+  <div id="appView" class="admin-shell hidden">
+    <aside id="adminNav" class="admin-sidebar" aria-label="Administration">
+      <div class="sidebar-brand">
+        <span class="brand-logo" aria-hidden="true"><i data-icon="cross" data-size="18"></i></span>
+        <div class="brand-text"><strong>Lipeño HealthConnect</strong><small>Admin</small></div>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#/dashboard" data-nav="dashboard"><i data-icon="layout-dashboard"></i><span>Dashboard</span></a>
+        <a href="#/facilities" data-nav="facilities"><i data-icon="hospital"></i><span>Facilities</span></a>
+        <a href="#/coordinates" data-nav="coordinates"><i data-icon="map"></i><span>Map Management</span></a>
+        <a href="#/catalog/services" data-nav="catalog:services"><i data-icon="stethoscope"></i><span>Services</span></a>
+        <a href="#/users" data-nav="users" data-super><i data-icon="users"></i><span>Users</span></a>
+        <a href="#/logs" data-nav="logs"><i data-icon="history"></i><span>Activity Logs</span></a>
+        <a href="#/archived" data-nav="archived"><i data-icon="archive"></i><span>Archived Facilities</span></a>
+        <a href="#/settings" data-nav="settings" data-super><i data-icon="settings"></i><span>Settings</span></a>
+        <details class="nav-more" id="navMore">
+          <summary><i data-icon="ellipsis"></i><span>More</span><i data-icon="chevron-down" data-size="16" class="more-caret"></i></summary>
+          <a href="#/verification" data-nav="verification"><i data-icon="badge-check"></i><span>Verification &amp; publication</span></a>
+          <a href="#/catalog/service-categories" data-nav="catalog:service-categories"><i data-icon="folder-tree"></i><span>Service categories</span></a>
+          <a href="#/catalog/facility-categories" data-nav="catalog:facility-categories"><i data-icon="tags"></i><span>Facility categories</span></a>
+          <a href="#/map-layers" data-nav="map-layers"><i data-icon="layers"></i><span>Map layers</span></a>
+          <a href="#/catalog/ownership-types" data-nav="catalog:ownership-types"><i data-icon="building"></i><span>Classifications</span></a>
+          <a href="#/catalog/barangays" data-nav="catalog:barangays"><i data-icon="map-pinned"></i><span>Barangays</span></a>
+          <a href="#/catalog/districts" data-nav="catalog:districts"><i data-icon="compass"></i><span>Health districts</span></a>
+          <a href="#/catalog/sources" data-nav="catalog:sources"><i data-icon="book-open"></i><span>Information sources</span></a>
+          <a href="#/administrators" data-nav="administrators" data-super><i data-icon="shield"></i><span>Administrators</span></a>
+          <a href="#/access-requests" data-nav="access-requests" data-super><i data-icon="mail-plus"></i><span>Access requests</span> <span id="reqBadge" class="badge hidden">0</span></a>
+          <a href="#/transfer" data-nav="transfer"><i data-icon="arrow-up-down"></i><span>Import &amp; export</span></a>
+        </details>
+      </nav>
+      <button type="button" class="sidebar-logout" data-logout><i data-icon="log-out"></i><span>Logout</span></button>
+    </aside>
+    <div class="nav-scrim" id="navScrim" hidden></div>
+
+    <div class="admin-content">
+      <header class="admin-header">
+        <button id="btnNav" class="icon-btn nav-toggle" aria-label="Open navigation" aria-controls="adminNav" aria-expanded="false"><i data-icon="menu"></i></button>
+        <h1 id="pageTitle" class="page-title">Dashboard</h1>
+        <span id="demoBadge" class="demo-badge hidden" title="You are using the Admin Demo with sample data">Demo Mode</span>
+        <form id="headerSearch" class="header-search" role="search">
+          <i data-icon="search" data-size="18"></i>
+          <input id="headerSearchInput" type="search" placeholder="Search facilities…" aria-label="Search facilities by name or ID" />
+        </form>
+        <div class="header-actions">
+          <div class="menu-wrap">
+            <button id="btnNotif" class="icon-btn" aria-haspopup="true" aria-expanded="false" aria-controls="notifMenu" title="Notifications">
+              <i data-icon="bell"></i><span id="notifDot" class="notif-dot hidden" aria-hidden="true"></span><span class="sr-only" id="notifSr">Notifications</span></button>
+            <div id="notifMenu" class="dropdown hidden" role="menu" aria-label="Notifications"></div>
+          </div>
+          <div class="menu-wrap">
+            <button id="btnProfile" class="profile-btn" aria-haspopup="true" aria-expanded="false" aria-controls="profileMenu">
+              <span class="avatar" id="profileAvatar" aria-hidden="true">A</span><span class="profile-name" id="profileName">Account</span><i data-icon="chevron-down" data-size="16"></i></button>
+            <div id="profileMenu" class="dropdown hidden" role="menu" aria-label="Account">
+              <div id="whoami" class="whoami"></div>
+              <a role="menuitem" href="#/account"><i data-icon="key-round" data-size="16"></i> My account</a>
+              <a role="menuitem" href="%PUBLIC_WEBSITE_URL%/" target="_blank" rel="noopener"><i data-icon="external-link" data-size="16"></i> Public site</a>
+              <button role="menuitem" type="button" id="btnTheme"><i data-icon="sun-moon" data-size="16"></i> Light / dark theme</button>
+              <button role="menuitem" type="button" data-logout><i data-icon="log-out" data-size="16"></i> Sign out</button>
+            </div>
+          </div>
+        </div>
+      </header>
+      <div id="demoBanner" class="demo-banner hidden" role="status">
+        <i data-icon="flask-conical" data-size="16"></i>
+        <span><strong>Demo Mode.</strong> You are working in a separate demo database with fictional sample data. Changes never affect real facility records or accounts, and emails are not sent.</span>
+        <span class="demo-actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="demoResetBtn" title="Restore the original sample data"><i data-icon="rotate-ccw" data-size="16"></i> Reset demo data</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-logout title="Leave the demo"><i data-icon="log-out" data-size="16"></i> Exit demo</button>
+        </span>
+      </div>
+      <main id="view" class="admin-main" tabindex="-1" aria-live="polite"></main>
+    </div>
+  </div>
+
+  <div id="modalRoot"></div>
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="/components/icons.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <!-- public helpers reused for the "preview before publishing" panel -->
+  <script src="/env.js"></script>
+  <script src="/services/config.js"></script>
+  <script src="/src/utils.js"></script>
+  <script src="/components/ui.js"></script>
+  <script src="/src/core.js"></script>
+  <script src="/src/views.js"></script>
+  <script src="/src/people.js"></script>
+  <script src="/src/geo-views.js"></script>
+  <script src="/src/editor.js"></script>
+</body>
+</html>

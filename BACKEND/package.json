@@ -1,0 +1,40 @@
+{
+  "name": "lipeno-healthconnect-backend",
+  "version": "3.0.0",
+  "private": true,
+  "description": "Lipeño HealthConnect shared REST API (Express + PostgreSQL/PostGIS) used by the PUBLIC_WEBSITE and ADMIN applications",
+  "main": "index.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js",
+    "env:init": "node scripts/init-env.js",
+    "db:migrate": "node scripts/migrate.js",
+    "db:seed": "node scripts/seed.js",
+    "db:setup": "node scripts/migrate.js && node scripts/seed.js",
+    "db:backup": "node scripts/backup.js",
+    "db:schema": "node scripts/export-schema.js",
+    "admin:create": "node scripts/create-admin.js",
+    "data:build": "node scripts/build-seed-data.js",
+    "data:report": "node scripts/verification-report.js",
+    "db:setup-sql": "node scripts/setup-sql.js",
+    "demo:setup": "node scripts/demo-setup.js",
+    "test": "node --test tests/"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "connect-pg-simple": "^10.0.0",
+    "csv-parse": "^5.6.0",
+    "csv-stringify": "^6.5.2",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "express-rate-limit": "^7.5.0",
+    "express-session": "^1.18.1",
+    "helmet": "^8.0.0",
+    "multer": "^2.0.2",
+    "nodemailer": "^7.0.13",
+    "pg": "^8.13.1"
+  }
+}

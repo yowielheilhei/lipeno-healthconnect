@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My profile · Lipeño HealthConnect</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="/css/style.css" /><link rel="stylesheet" href="/css/site.css" />
+</head>
+<body class="page" data-page="profile">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header data-site-header></header>
+  <main id="main">
+    <div class="container profile-layout">
+      <nav class="profile-nav" aria-label="Account sections">
+        <a href="#overview" class="active">Overview</a>
+        <a href="#details">Personal information</a>
+        <a href="/saved.html">Saved facilities</a>
+        <a href="#email">Email address</a>
+        <a href="#password">Password</a>
+        <a href="#access" id="accessNav">Administrative access</a>
+        <a href="#delete" id="deleteNav">Delete account</a>
+      </nav>
+      <div>
+        <section class="box" id="overview"><h2>Account overview</h2><div id="overviewBody">Loading…</div></section>
+
+        <section class="box" id="details">
+          <h2>Personal information</h2>
+          <form id="profileForm" novalidate>
+            <div class="form-row">
+              <div><label class="field-label" for="first_name">First name</label><input class="field" id="first_name" name="first_name" autocomplete="given-name" maxlength="60" required /></div>
+              <div><label class="field-label" for="last_name">Last name</label><input class="field" id="last_name" name="last_name" autocomplete="family-name" maxlength="60" required /></div>
+            </div>
+            <label class="field-label" for="barangay_id">Barangay <span class="muted">(optional)</span></label>
+            <select class="field" id="barangay_id" name="barangay_id"><option value="">Prefer not to say</option></select>
+            <p class="form-status" id="profileStatus" role="alert"></p>
+            <button class="btn btn-primary" type="submit">Save changes</button>
+          </form>
+        </section>
+
+        <section class="box" id="email">
+          <h2>Email address</h2>
+          <p class="muted small" id="emailInfo"></p>
+          <form id="emailForm" novalidate>
+            <div class="form-row">
+              <div><label class="field-label" for="new_email">New email address</label><input class="field" id="new_email" name="new_email" type="email" autocomplete="email" required /></div>
+              <div><label class="field-label" for="email_password">Current password</label><div><input class="field" id="email_password" name="password" type="password" autocomplete="current-password" required data-reveal /></div></div>
+            </div>
+            <p class="hint">We'll send a confirmation link to the new address. Your current address keeps working until you confirm.</p>
+            <p class="form-status" id="emailStatus" role="alert"></p>
+            <button class="btn btn-primary" type="submit">Change email</button>
+          </form>
+        </section>
+
+        <section class="box" id="password">
+          <h2>Password</h2>
+          <form id="passwordForm" novalidate>
+            <label class="field-label" for="current_password">Current password</label>
+            <div><input class="field" id="current_password" name="current_password" type="password" autocomplete="current-password" required data-reveal /></div>
+            <div class="form-row">
+              <div><label class="field-label" for="new_password">New password</label><div><input class="field" id="new_password" name="new_password" type="password" autocomplete="new-password" minlength="10" required data-reveal /></div>
+                <p class="strength" id="strength" aria-live="polite"></p></div>
+              <div><label class="field-label" for="confirm">Confirm new password</label><div><input class="field" id="confirm" name="confirm" type="password" autocomplete="new-password" required data-reveal /></div></div>
+            </div>
+            <p class="hint">At least 10 characters with letters and numbers. Other devices will be signed out.</p>
+            <p class="form-status" id="passwordStatus" role="alert"></p>
+            <button class="btn btn-primary" type="submit">Change password</button>
+          </form>
+        </section>
+
+        <section class="box" id="access">
+          <h2>Administrative access</h2>
+          <div id="accessBody"></div>
+        </section>
+
+        <section class="box danger-zone" id="delete">
+          <h2>Delete account</h2>
+          <div id="deleteBody">
+            <p>This permanently deletes your account, profile, and saved facilities. It cannot be undone.</p>
+            <form id="deleteForm" novalidate>
+              <div class="form-row">
+                <div><label class="field-label" for="delete_password">Current password</label><div><input class="field" id="delete_password" name="password" type="password" autocomplete="current-password" required data-reveal /></div></div>
+                <div><label class="field-label" for="delete_confirm">Type <strong>DELETE</strong> to confirm</label><input class="field" id="delete_confirm" name="confirm" autocomplete="off" required /></div>
+              </div>
+              <p class="form-status" id="deleteStatus" role="alert"></p>
+              <button class="btn btn-danger" type="submit">Delete my account</button>
+            </form>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer data-site-footer></footer>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="/components/icons.js"></script>
+  <script src="/env.js"></script><script src="/services/config.js"></script><script src="/src/utils.js"></script><script src="/components/site.js"></script>
+  <script src="/src/pages/profile.js"></script>
+</body>
+</html>

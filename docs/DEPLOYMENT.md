@@ -1,0 +1,137 @@
+# Deployment
+
+Lipeño HealthConnect is three separately deployable applications on top of one PostgreSQL database:
+
+| App | Folder | Kind | Example address |
+|---|---|---|---|
+| Public website | `PUBLIC_WEBSITE/` | Static site (`npm run build` → `dist/`) | `https://healthconnect.example.com` |
+| Admin dashboard | `ADMIN/` | Static site (`npm run build` → `dist/`) | `https://admin.healthconnect.example.com` |
+| Shared API | `BACKEND/` | Node.js 20+ service | `https://api.healthconnect.example.com` |
+| Database | `DATABASE/` | PostgreSQL 13+ with PostGIS (one production database) | private network only |
+
+```
+ residents ──▶ healthconnect.example.com ──┐                     ┌──▶ PostgreSQL (production)
+                (PUBLIC_WEBSITE, static)    ├─▶ api.healthconnect ─┤
+ staff ─────▶ admin.healthconnect.example ─┘    .example.com       └──▶ PostgreSQL (Admin Demo, optional)
+                (ADMIN, static)                 (BACKEND, Node)
+```
+
+Each app can be redeployed without touching the others. Both frontends read and write the same data through the API,
+so a change made in the dashboard (for example archiving a facility) is visible on the public map at the next request.
+
+---
+
+## 1. Database
+
+1. Create a PostgreSQL database (managed: Neon, Supabase, RDS, Cloud SQL…, or self-hosted) and enable PostGIS
+   (`CREATE EXTENSION postgis;` as a superuser or through the provider's console).
+2. Create an application role that owns the database (see `DATABASE/setup/00_create_role_and_database.sql`). The
+   application role does not need superuser rights.
+3. Optional: a second, empty database for the Admin Demo, owned by the same role.
+
+The database should accept connections only from the API server.
+
+## 2. BACKEND (API)
+
+On a Linux server with Node.js 20+ (the repository at `/opt/lipeno-healthconnect`, so `BACKEND` and `DATABASE` sit
+side by side):
+
+```bash
+cd /opt/lipeno-healthconnect/BACKEND
+npm ci --omit=dev
+cp .env.example .env    # then edit it (below); chmod 600 .env
+npm run db:setup        # migrations + reference data + first Super Administrator
+npm run demo:setup      # only if DEMO_DATABASE_URL is set
+```
+
+Production values in `BACKEND/.env`:
+
+```ini
+NODE_ENV=production
+PORT=3000
+API_PUBLIC_URL=https://api.healthconnect.example.com
+PUBLIC_WEBSITE_URL=https://healthconnect.example.com
+ADMIN_URL=https://admin.healthconnect.example.com
+CORS_ORIGINS=https://healthconnect.example.com,https://admin.healthconnect.example.com
+COOKIE_SAMESITE=strict
+DATABASE_URL=postgres://lipeno_app:<password>@<db-host>:5432/lipeno_healthconnect
+DATABASE_SSL=true
+SESSION_SECRET=<64+ random characters>
+SMTP_HOST=...   SMTP_USER=...   SMTP_PASS=...   MAIL_FROM=...
+```
+
+Run it as a service behind HTTPS:
+
+* systemd unit: [BACKEND/deploy/lipeno-api.service](../BACKEND/deploy/lipeno-api.service)
+* nginx reverse proxy: [BACKEND/deploy/nginx-api.conf](../BACKEND/deploy/nginx-api.conf)
+
+`NODE_ENV=production` makes Express trust the proxy and marks the session cookie `Secure`. `BACKEND/uploads/` must be
+on persistent storage, and should be backed up with the database (`npm run db:backup`, scheduled daily).
+
+Platform services (Render, Railway, Fly.io, a VM…) work the same way: root directory `BACKEND` (with `DATABASE` deployed
+alongside, or `DATABASE_DIR` pointing to it), start command `node index.js`, the variables above, and a persistent disk
+for `uploads/`.
+
+## 3. PUBLIC_WEBSITE and ADMIN (static)
+
+Build each app with its production addresses, then upload `dist/` to any static host.
+
+```bash
+cd PUBLIC_WEBSITE
+API_URL=https://api.healthconnect.example.com ADMIN_URL=https://admin.healthconnect.example.com npm run build
+
+cd ../ADMIN
+API_URL=https://api.healthconnect.example.com PUBLIC_WEBSITE_URL=https://healthconnect.example.com npm run build
+```
+
+(PowerShell: `$env:API_URL='https://api.healthconnect.example.com'; $env:ADMIN_URL='…'; npm run build`.)
+
+| Host | Settings |
+|---|---|
+| Netlify / Cloudflare Pages | Base directory `PUBLIC_WEBSITE` (or `ADMIN`), build command `npm run build`, publish directory `dist`, the variables above. `dist/_headers` applies the security headers. `netlify.toml` is included |
+| Vercel | Same build and output settings. Copy the headers from `dist/_headers` into the project's headers configuration |
+| nginx / Apache | Copy `dist/` to the web root. Examples with headers: [PUBLIC_WEBSITE/deploy/nginx.conf](../PUBLIC_WEBSITE/deploy/nginx.conf), [ADMIN/deploy/nginx.conf](../ADMIN/deploy/nginx.conf) |
+| Object storage + CDN | Upload `dist/`, set the response headers from `dist/_headers` at the CDN |
+
+The frontends contain no secrets: `env.js` holds `API_URL` and the other app's address only, and the build fails if
+anything resembling a server credential is bundled.
+
+## 4. Cross-origin checklist
+
+* [ ] Each frontend's exact origin is in the BACKEND's `CORS_ORIGINS` (scheme + host + port, no trailing slash).
+* [ ] `PUBLIC_WEBSITE_URL` and `ADMIN_URL` in `BACKEND/.env` match the deployed addresses (email links and redirects).
+* [ ] `API_PUBLIC_URL` matches the address browsers use for the API (image URLs), and each frontend's `API_URL` is the same.
+* [ ] All three use HTTPS.
+* [ ] Same registrable domain (recommended: `example.com`, `admin.example.com`, `api.example.com`): keep
+      `COOKIE_SAMESITE=strict`. Unrelated domains: set `COOKIE_SAMESITE=none` (requires HTTPS) and note that some
+      browsers block third-party cookies, so the shared-domain layout is more reliable.
+* [ ] After deploying, sign in on the ADMIN site, archive and restore a test record (or use the Admin Demo), and check
+      the public map.
+
+## 5. Updating
+
+| Change | Redeploy |
+|---|---|
+| Public pages, styles, map logic | PUBLIC_WEBSITE only |
+| Dashboard screens | ADMIN only |
+| API routes, rules, email | BACKEND only (frontends keep working if the API stays compatible) |
+| New migration | BACKEND: `npm run db:migrate` (backs up first when the migration is destructive), then restart |
+| API address change | Rebuild both frontends with the new `API_URL`, and update `API_PUBLIC_URL` |
+
+## 6. Local development (all three on one machine)
+
+```powershell
+powershell -ExecutionPolicy Bypass -File DATABASE\scripts\dev-db.ps1 start
+```
+```powershell
+cd BACKEND; npm start
+```
+```powershell
+cd PUBLIC_WEBSITE; npm run dev
+```
+```powershell
+cd ADMIN; npm run dev
+```
+
+API <http://localhost:3000>, public website <http://localhost:5173>, admin <http://localhost:5174>. Use `localhost`
+(not `127.0.0.1`) for all three so the browser treats them as one site for the session cookie.

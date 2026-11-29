@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Healthcare services · Lipeño HealthConnect</title>
+  <meta name="description" content="Healthcare services offered by verified facilities in Lipa City, Batangas." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="/css/style.css" /><link rel="stylesheet" href="/css/site.css" />
+</head>
+<body class="page" data-page="services">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header data-site-header></header>
+  <main id="main">
+    <section class="section">
+      <div class="container">
+        <h1 style="margin:0 0 6px">Healthcare services</h1>
+        <p class="lead">Find which facilities offer a service. Counts include only facilities with verified information that the service is offered or scheduled.</p>
+        <div class="row" style="max-width:520px;margin-bottom:16px">
+          <input class="field" type="search" id="svcSearch" placeholder="Filter services, e.g. dental, rabies, x-ray" aria-label="Filter services" />
+        </div>
+        <p class="notice small">Service availability is periodically verified information, not real-time monitoring of equipment or staff. Call the facility before visiting.</p>
+        <div id="catalog" aria-live="polite"><p class="muted">Loading…</p></div>
+      </div>
+    </section>
+  </main>
+  <footer data-site-footer></footer>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="/components/icons.js"></script>
+  <script src="/env.js"></script><script src="/services/config.js"></script><script src="/src/utils.js"></script><script src="/components/site.js"></script>
+  <script src="/src/pages/services.js"></script>
+</body>
+</html>

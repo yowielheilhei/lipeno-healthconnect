@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Facility directory · Lipeño HealthConnect</title>
+  <meta name="description" content="Directory of verified public and private healthcare facilities in Lipa City, Batangas." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="/css/style.css" /><link rel="stylesheet" href="/css/site.css" />
+</head>
+<body class="page" data-page="directory">
+  <a class="skip-link" href="#results">Skip to results</a>
+  <header data-site-header></header>
+  <main id="main">
+    <div class="container dir-layout">
+      <form class="dir-filters" id="filters" role="search" aria-label="Filter facilities">
+        <h2>Find a facility</h2>
+        <label class="field-label" for="q">Search</label>
+        <input class="field" type="search" id="q" name="q" placeholder="Name, service, barangay…" />
+        <label class="field-label" for="category">Facility type</label>
+        <select class="field" id="category" name="category"><option value="">All types</option></select>
+        <label class="field-label" for="service">Healthcare service</label>
+        <select class="field" id="service" name="service"><option value="">Any service</option></select>
+        <label class="field-label" for="ownership">Ownership</label>
+        <select class="field" id="ownership" name="ownership"><option value="">Public and private</option></select>
+        <label class="field-label" for="barangay">Barangay</label>
+        <select class="field" id="barangay" name="barangay"><option value="">All barangays</option></select>
+        <label class="field-label" for="district">Health district</label>
+        <select class="field" id="district" name="district"><option value="">All districts</option></select>
+        <label class="field-label" for="operational">Facility status</label>
+        <select class="field" id="operational" name="operational">
+          <option value="">Any</option><option value="operational">Operational</option><option value="temporarily_closed">Temporarily closed</option>
+        </select>
+        <label class="field-label" for="sort">Sort by</label>
+        <select class="field" id="sort" name="sort">
+          <option value="name">Name (A–Z)</option><option value="category">Facility type</option><option value="updated">Recently updated</option><option value="near">Nearest to me</option>
+        </select>
+        <p class="hint" id="nearHint">"Nearest to me" asks for your location once. It is used only to sort this list and is not stored.</p>
+        <button class="btn btn-ghost block" type="button" id="resetBtn">Reset filters</button>
+      </form>
+
+      <section id="results" aria-live="polite" tabindex="-1">
+        <div class="results-bar">
+          <h1 style="margin:0;font-size:1.3rem">Healthcare facility directory</h1>
+          <a class="btn btn-ghost" id="mapLink" href="/map.html"><i data-icon="map"></i> Show on map</a>
+        </div>
+        <p class="notice small">Only facilities whose information has been verified are listed. Availability may change, so contact the facility before visiting.</p>
+        <p class="muted small" id="summary"></p>
+        <div id="list"><p class="muted">Loading…</p></div>
+        <nav class="pager" id="pager" aria-label="Pages"></nav>
+      </section>
+    </div>
+  </main>
+  <footer data-site-footer></footer>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="/components/icons.js"></script>
+  <script src="/env.js"></script><script src="/services/config.js"></script><script src="/src/utils.js"></script><script src="/components/site.js"></script>
+  <script src="/src/pages/directory.js"></script>
+</body>
+</html>

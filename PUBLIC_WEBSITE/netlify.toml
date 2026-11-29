@@ -1,0 +1,11 @@
+# Netlify (or any host that runs a build command and publishes a folder).
+# Set the site's "Base directory" to PUBLIC_WEBSITE and these environment variables in the host:
+#   API_URL=https://api.healthconnect.example.com
+#   ADMIN_URL=https://admin.healthconnect.example.com
+# Security headers come from dist/_headers, which the build writes.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"

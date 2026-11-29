@@ -1,0 +1,28 @@
+# dependencies and build output
+node_modules/
+dist/
+
+# settings (BACKEND/.env holds the database password and session secret;
+# the frontends' .env files hold addresses only but differ per machine)
+.env
+.env.*
+!.env.example
+
+# BACKEND runtime data
+BACKEND/uploads/*
+!BACKEND/uploads/.gitkeep
+BACKEND/backups/
+# development emails (contain verification and reset links)
+BACKEND/storage/
+
+# DATABASE: generated setup scripts with the real password, and the private development cluster
+DATABASE/setup/*.local.sql
+DATABASE/.pgdata/
+# PostGIS bundle and the private PostgreSQL copy (DATABASE/scripts/dev-db.ps1 postgis)
+DATABASE/.postgis/
+DATABASE/.pgsql/
+
+*.log
+
+# local archives (e.g. the old prototype zip)
+*.zip

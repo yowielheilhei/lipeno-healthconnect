@@ -1,0 +1,120 @@
+{
+  "source": "Project initial research list",
+  "description": "Facilities named in the capstone project brief. Every record is UNVERIFIED. 'osm' links a record to the OpenStreetMap element whose name and position match it (matched by hand on 2026-11-27); records without 'osm' have no trustworthy coordinates yet and are imported as unlocated. 'ownership' is filled only where the brief states it explicitly, or where the facility type is government-run by definition (city/district health centers, barangay health stations).",
+  "facilities": [
+    { "name": "Ospital ng Lipa", "alternate_names": ["Hospital System I"], "category": "hospital", "ownership": "public", "osm": "way/409054174",
+      "notes": "Listed in the brief as 'Ospital ng Lipa – Hospital System I' (public). Confirm official name, managing institution, and services with the facility." },
+    { "name": "Lipa City District Hospital", "alternate_names": ["Hospital System II"], "category": "hospital", "ownership": "public", "osm": "way/670419488",
+      "notes": "Listed in the brief as 'Lipa City District Hospital – Hospital System II' (public). Confirm managing institution." },
+    { "name": "Fernando Air Base Hospital", "category": "hospital", "ownership": "public", "osm": "way/958589477",
+      "access_restrictions": "Military hospital located inside Fernando Air Base. Entry to the base and eligibility of civilian patients may be restricted. Confirm access requirements with the facility before visiting.",
+      "notes": "Military hospital per the brief. Confirm civilian access policy, services, and contact details." },
+    { "name": "Mary Mediatrix Medical Center", "category": "hospital", "ownership": "private", "osm": "way/155380641",
+      "related_osm": [
+        { "osm": "node/12770253893", "service": "other_laboratory", "note": "OSM point 'Laboratory' about 50 m from the hospital" },
+        { "osm": "node/12770253894", "service": "xray", "note": "OSM point 'X-Ray' about 50 m from the hospital" }
+      ] },
+    { "name": "Lipa Medix Medical Center", "category": "hospital", "ownership": "private", "osm": "way/182488048" },
+    { "name": "Metro Lipa Medical Center", "category": "hospital", "ownership": "private", "osm": "node/12659499128" },
+    { "name": "N.L. Villa Memorial Medical Center", "category": "hospital", "ownership": "private", "osm": "way/942774164",
+      "related_osm": [
+        { "osm": "node/12420263501", "service": "emergency_room", "note": "OSM point 'Emergency Room' inside the hospital grounds" },
+        { "osm": "node/12420263537", "service": "xray", "note": "OSM point 'X-Ray' inside the hospital grounds" },
+        { "osm": "node/12420263538", "service": "ct_scan", "note": "OSM point 'CT-Scan' inside the hospital grounds" },
+        { "osm": "node/12420263536", "service": "other_laboratory", "note": "OSM point 'Hospital Laboratory' inside the hospital grounds" }
+      ] },
+    { "name": "Divine Love Hospital", "category": "hospital", "ownership": "private", "osm": "way/1338347858",
+      "notes": "OpenStreetMap names this facility 'Divine Love Medical Center'. Confirm the official name." },
+    { "name": "Paramount Medical Center", "category": "hospital", "ownership": "private", "osm": "way/1507930938",
+      "notes": "OpenStreetMap names this facility 'The Paramount Medical Center'." },
+    { "name": "San Antonio Medical Center", "category": "hospital", "ownership": "private", "osm": "way/1329378204" },
+
+    { "name": "Dr. Santiago D. Lacdao Memorial Health Center", "category": "health_center", "ownership": "public", "osm": "way/901823432",
+      "notes": "OpenStreetMap names this 'Dr. Santiago D. Lagdao Central Health Center' (operator: City of Lipa). Confirm spelling (Lacdao/Lagdao) and official name." },
+    { "name": "Urban District Health Center", "category": "health_center", "ownership": "public", "district": "urban" },
+    { "name": "North District Health Center", "category": "health_center", "ownership": "public", "district": "north" },
+    { "name": "South District Health Center", "category": "health_center", "ownership": "public", "district": "south" },
+    { "name": "East District Health Center",  "category": "health_center", "ownership": "public", "district": "east" },
+    { "name": "West District Health Center",  "category": "health_center", "ownership": "public", "district": "west" },
+
+    { "name": "Antipolo del Norte Barangay Health Station", "category": "barangay_health_station", "ownership": "public", "osm": "way/1332842430",
+      "notes": "Barangay assignment taken from the facility name; OSM has no boundary polygon for Antipolo del Norte.", "barangay": "Antipolo Del Norte" },
+
+    { "name": "The Medical City Clinic – SM Lipa", "category": "medical_clinic", "osm": "node/12861025922",
+      "notes": "OpenStreetMap point named 'The Medical City'." },
+    { "name": "MediCard Lipa Clinic", "category": "medical_clinic", "osm": "node/12679835607" },
+    { "name": "BestHealth Medical and Diagnostic Corporation", "category": "medical_clinic" },
+    { "name": "Macalintal Doctors' Clinic", "category": "medical_clinic" },
+
+    { "name": "Hi-Precision Diagnostics – Lipa", "category": "laboratory" },
+    { "name": "New World Diagnostics – Lipa", "category": "laboratory" },
+    { "name": "Optimum Health Diagnostic and Medical Services", "category": "laboratory", "osm": "node/8730226134",
+      "notes": "OpenStreetMap point named 'Optimum Health'." },
+    { "name": "Our Lady of Piat Diagnostic and Laboratory Center", "category": "laboratory", "osm": "node/12174188832",
+      "notes": "OpenStreetMap point named 'Our Lady Of Piat Laboratory'." },
+    { "name": "Lipa MedLab Corporation", "category": "laboratory" },
+
+    { "name": "Pangilinan Dental Clinic Lipa", "category": "dental_clinic", "osm": "node/12174189091" },
+    { "name": "Primacare Dental – Lipa", "category": "dental_clinic" },
+    { "name": "Smiles and High Fives Dental Studio", "category": "dental_clinic" },
+    { "name": "Dr. Maryell Dela Cruz Dental Clinic", "category": "dental_clinic" },
+    { "name": "SG Dental Clinic Lipa", "category": "dental_clinic" },
+    { "name": "St. Rita Dental Clinic", "category": "dental_clinic" },
+    { "name": "Tooth Design Dental Clinic", "category": "dental_clinic" },
+    { "name": "Bautista Dental Clinic", "category": "dental_clinic", "osm": "node/12249152976" },
+
+    { "name": "Lipa City Hospital System III – Dialysis Center", "category": "dialysis_center" },
+    { "name": "NephroMed Asia Dialysis Center Lipa City", "category": "dialysis_center", "osm": "way/1074696530",
+      "notes": "OpenStreetMap element named 'NephroMedAsia'." },
+    { "name": "B. Braun Dialysis Center Lipa City", "category": "dialysis_center" },
+    { "name": "LTA Dialysis Center – Lipa", "category": "dialysis_center" },
+    { "name": "Hemotek Renal Center", "category": "dialysis_center" },
+    { "name": "HealthFirst Hemodialysis Center", "category": "dialysis_center" },
+    { "name": "Essential Care Dialysis Center Inc.", "category": "dialysis_center", "osm": "node/13788213102",
+      "notes": "OpenStreetMap has two points with this name about 20 m apart (node/13788213102 and node/13788225001); only one was imported." },
+    { "name": "Fidelis Dialysis Care", "category": "dialysis_center", "osm": "node/4424584790" },
+
+    { "name": "Razon Lingao Optometric Clinic", "category": "eye_clinic" },
+    { "name": "Manguiat Optical Clinic", "category": "eye_clinic", "osm": "node/12641054853" },
+    { "name": "Abano Eye Specialist", "category": "eye_clinic" },
+    { "name": "Intan Optical Center", "category": "eye_clinic" },
+    { "name": "AJC Optical Clinic", "category": "eye_clinic" },
+    { "name": "Marian Eye, Ear, Nose and Throat Clinic", "category": "eye_clinic" },
+
+    { "name": "Dorothy of Caesarea Lying-in Clinic", "category": "maternity_clinic" },
+
+    { "name": "Lipa City Animal Bite Treatment Center", "category": "animal_bite_center" },
+    { "name": "Lipa Medix Animal Bite Center", "category": "animal_bite_center" },
+    { "name": "Pallad Health Medical Clinic and Animal Bite Center", "category": "animal_bite_center" },
+
+    { "name": "Hi Physio Physical Therapy Clinic – Lipa Batangas", "category": "rehabilitation_center" },
+    { "name": "Lipa Physical Rehabilitation & Learning Center and Medical Clinic", "category": "rehabilitation_center" },
+    { "name": "Flextend Physical Therapy Clinic", "category": "rehabilitation_center" },
+    { "name": "PMP Pain Center Lipa Branch", "category": "rehabilitation_center" },
+    { "name": "TheraBliss Physical Therapy Clinic", "category": "rehabilitation_center" },
+
+    { "name": "HealSpace Psychological Clinic", "category": "mental_health_clinic", "osm": "node/8044149585" },
+    { "name": "Philippine Mental Health Association – Lipa-Batangas Chapter", "category": "mental_health_clinic", "osm": "node/8044042285",
+      "notes": "OpenStreetMap also has a point 'Philippine Mental Health Association' about 1.2 km away (node/12259890052), possibly an older or second location; it was not imported." },
+
+    { "name": "Lipa City TB-DOTS Clinic", "category": "tb_dots_center" }
+  ],
+  "osm_excluded": {
+    "note": "OSM elements deliberately not imported. Review them during verification.",
+    "elements": [
+      { "osm": "node/12659499127", "reason": "Duplicate point of Ospital ng Lipa (way/409054174 imported)" },
+      { "osm": "node/12659499126", "reason": "Duplicate point of N.L. Villa Memorial Medical Center" },
+      { "osm": "node/12659499124", "reason": "Duplicate point of San Antonio Medical Center" },
+      { "osm": "node/12679780157", "reason": "Duplicate point of Fernando Air Base Hospital" },
+      { "osm": "node/13788216801", "reason": "Duplicate point of Lipa Medix Medical Center" },
+      { "osm": "node/13788225001", "reason": "Second point of Essential Care Dialysis Center" },
+      { "osm": "node/12259890052", "reason": "Possible duplicate/old location of Philippine Mental Health Association" },
+      { "osm": "node/8927233617", "reason": "Named '1303RD DD FAB' (appears to be a military dental unit at Fernando Air Base); name unclear, needs confirmation before import" },
+      { "osm": "node/12174189092", "reason": "'Glutabesh - Glutathione' is tagged as therapy but appears to be a cosmetic shop; outside scope" },
+      { "osm": "node/12980109992", "reason": "Optical shop named only 'Ooh'; identity unclear" },
+      { "osm": "*shop=medical_supply", "reason": "Medical supply stores sell products; outside scope" },
+      { "osm": "*amenity=social_facility", "reason": "Social welfare facilities, not healthcare providers" },
+      { "osm": "*unnamed", "reason": "Unnamed or generic-named points (e.g. 'Dental Clinic', 'X-Ray', 'Triage') cannot be identified; hospital sub-features are attached to their hospital as pending services instead" }
+    ]
+  }
+}

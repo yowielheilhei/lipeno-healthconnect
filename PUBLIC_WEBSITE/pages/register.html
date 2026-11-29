@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Create account · Lipeño HealthConnect</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="/css/style.css" /><link rel="stylesheet" href="/css/site.css" />
+</head>
+<body class="page" data-page="register">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header data-site-header></header>
+  <main id="main" class="auth-wrap">
+    <form class="form-card wide" id="registerForm" novalidate>
+      <h1>Create your account</h1>
+      <p class="muted">An account lets you save healthcare facilities. We only ask for what the account needs, and never for medical information.</p>
+      <div class="form-row">
+        <div><label class="field-label" for="first_name">First name</label>
+          <input class="field" id="first_name" name="first_name" autocomplete="given-name" maxlength="60" required /></div>
+        <div><label class="field-label" for="last_name">Last name</label>
+          <input class="field" id="last_name" name="last_name" autocomplete="family-name" maxlength="60" required /></div>
+      </div>
+      <label class="field-label" for="email">Email address</label>
+      <input class="field" id="email" name="email" type="email" autocomplete="email" maxlength="254" required />
+      <div class="form-row">
+        <div><label class="field-label" for="password">Password</label>
+          <div><input class="field" id="password" name="password" type="password" autocomplete="new-password" minlength="10" maxlength="128" required data-reveal /></div>
+          <p class="strength" id="strength" aria-live="polite"></p></div>
+        <div><label class="field-label" for="confirm_password">Confirm password</label>
+          <div><input class="field" id="confirm_password" name="confirm_password" type="password" autocomplete="new-password" required data-reveal /></div></div>
+      </div>
+      <p class="hint">At least 10 characters, with letters and numbers.</p>
+      <label class="field-label" for="barangay_id">Barangay <span class="muted">(optional)</span></label>
+      <select class="field" id="barangay_id" name="barangay_id"><option value="">Prefer not to say</option></select>
+      <label class="check-inline"><input type="checkbox" name="accept_terms" id="accept_terms" required />
+        <span>I have read and accept the <a href="/terms.html" target="_blank">Terms of Use</a> and the <a href="/privacy.html" target="_blank">Privacy Policy</a>.</span></label>
+      <p class="form-status" id="status" role="alert"></p>
+      <button class="btn btn-primary block" type="submit" id="submitBtn">Create account</button>
+      <p class="small">Already have an account? <a href="/login.html">Sign in</a></p>
+    </form>
+    <div class="form-card success-panel hidden" id="donePanel">
+      <div class="big-icon" aria-hidden="true"><i data-icon="mail-check" data-size="44"></i></div>
+      <h1>Check your email</h1>
+      <p id="doneMsg"></p>
+      <p class="muted small">The link is valid for 24 hours. Didn't get it? Check your spam folder, or send a new one.</p>
+      <button class="btn btn-ghost" id="resendBtn">Send a new link</button>
+      <a class="btn btn-primary" href="/login.html">Go to sign in</a>
+      <p class="form-status" id="doneStatus"></p>
+    </div>
+  </main>
+  <footer data-site-footer></footer>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="/components/icons.js"></script>
+  <script src="/env.js"></script><script src="/services/config.js"></script><script src="/src/utils.js"></script><script src="/components/site.js"></script>
+  <script src="/src/pages/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+﻿{
+  "name": "lipeno-healthconnect-admin",
+  "version": "3.0.0",
+  "private": true,
+  "description": "Lipeño HealthConnect administrative dashboard: facilities, GIS coordinates, services, categories, users, roles, activity logs, settings, and the Admin Demo",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node scripts/dev-server.js",
+    "start": "node scripts/dev-server.js",
+    "build": "node scripts/build.js",
+    "preview": "node scripts/dev-server.js --dist",
+    "test": "node --test tests/"
+  }
+}

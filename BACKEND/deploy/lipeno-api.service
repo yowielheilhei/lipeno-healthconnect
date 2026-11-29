@@ -1,0 +1,24 @@
+# systemd unit for the BACKEND API (Linux server).
+#   sudo cp deploy/lipeno-api.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now lipeno-api
+# The repository is expected at /opt/lipeno-healthconnect (BACKEND and DATABASE side by side),
+# with the production settings in /opt/lipeno-healthconnect/BACKEND/.env (readable by the service user only).
+[Unit]
+Description=Lipeno HealthConnect API
+After=network.target postgresql.service
+
+[Service]
+Type=simple
+User=lipeno
+WorkingDirectory=/opt/lipeno-healthconnect/BACKEND
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/node index.js
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ReadWritePaths=/opt/lipeno-healthconnect/BACKEND/uploads /opt/lipeno-healthconnect/BACKEND/storage /opt/lipeno-healthconnect/BACKEND/backups
+
+[Install]
+WantedBy=multi-user.target

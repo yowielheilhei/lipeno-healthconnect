@@ -1,0 +1,2083 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.4 2390de5a",
+  "osm3s": {
+    "timestamp_osm_base": "2026-11-27T11:50:21Z",
+    "timestamp_areas_base": "2026-11-27T09:26:07Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 606404825,
+  "lat": 13.9423420,
+  "lon": 121.1527537,
+  "tags": {
+    "addr:city": "Lipa",
+    "addr:postcode": "4217",
+    "addr:quarter": "Mataas na Lupa",
+    "addr:street": "Ayala Highway",
+    "amenity": "pharmacy",
+    "brand": "Mercury Drug",
+    "brand:website": "http://mercurydrug.com",
+    "brand:wikidata": "Q6818610",
+    "brand:wikipedia": "en:Mercury Drug",
+    "dispensing": "yes",
+    "healthcare": "pharmacy",
+    "name": "Mercury Drug"
+  }
+},
+{
+  "type": "node",
+  "id": 2558046108,
+  "lat": 13.9411062,
+  "lon": 121.1625381,
+  "tags": {
+    "addr:city": "Lipa",
+    "addr:postcode": "4217",
+    "addr:province": "Batangas",
+    "addr:street": "C. M. Recto Avenue",
+    "amenity": "pharmacy",
+    "brand": "Mercury Drug",
+    "brand:wikidata": "Q6818610",
+    "check_date": "2025-03-09",
+    "contact:phone": "+6343 7563464",
+    "dispensing": "yes",
+    "healthcare": "pharmacy",
+    "name": "Mercury Drug",
+    "source": "mercury website"
+  }
+},
+{
+  "type": "node",
+  "id": 3451511267,
+  "lat": 13.9656929,
+  "lon": 121.1804679,
+  "tags": {
+    "name": "MAC TYCOON MEDICAL DEPOT",
+    "shop": "medical_supply"
+  }
+},
+{
+  "type": "node",
+  "id": 3451925207,
+  "lat": 13.9408986,
+  "lon": 121.1622224,
+  "tags": {
+    "addr:city": "Lipa",
+    "addr:postcode": "4217",
+    "addr:province": "Batangas",
+    "addr:street": "C. M. Recto Avenue",
+    "amenity": "dentist",
+    "check_date": "2025-03-09",
+    "healthcare": "dentist",
+    "level": "1",
+    "name": "Villalobos Dental Clinic",
+    "phone": "(043) 702-6327"
+  }
+},
+{
+  "type": "node",
+  "id": 3451943393,
+  "lat": 13.9416524,
+  "lon": 121.1634072,
+  "tags": {
+    "addr2:street": "T. M. Kalaw Street",
+    "addr:city": "Lipa",
+    "addr:postcode": "4217",
+    "addr:province": "Batangas",
+    "addr:street": "C. M. Recto Avenue",
+    "amenity": "pharmacy",
+    "brand": "Southstar Drug",
+    "brand:wikidata": "Q7568544",
+    "check_date": "2025-04-17",
+    "dispensing": "yes",
+    "healthcare": "pharmacy",
+    "level": "0",
+    "name": "Southstar Drug"
+  }
+},
+{
+  "type": "node",
+  "id": 4182782394,
+  "lat": 13.9461277,
+  "lon": 121.1556399,
+  "tags": {
+    "amenity": "pharmacy",
+    "brand": "Southstar Drug",
+    "brand:wikidata": "Q7568544",
+    "dispensing": "yes",
+    "healthcare": "pharmacy",
+    "name": "Southstar Drug"
+  }
+},
+{
+  "type": "node",
+  "id": 4424584790,
+  "lat": 13.9452176,
+  "lon": 121.1312128,
+  "tags": {
+    "addr:city": "Lipa",
+    "addr:postcode": "4217",
+    "addr:street": "President Jose P. Laurel Highway",
+    "amenity": "clinic",
+    "email": "fidelisdialysiscare@gmail.com",
+    "healthcare": "dialysis",
+    "healthcare:speciality": "nephrology",
+    "name": "Fidelis Dialysis Care Center",
+    "opening_hours": "Mo-Su 10:00-22:00",
+    "phone": "+63 43 981 9983",
+    "website": "https://fidelisdialysiscar.wixsite.com/fidelishomepage"
+  }
+},
+{
+  "type": "node",
+  "id": 5552154726,
+  "lat": 13.9753038,
+  "lon": 121.1675580,
+  "tags": {
+    "addr:street": "President Jose P. Laurel Highway",
+    "amenity": "clinic",
+    "name": "Dr. Sonn's (Pharmacy. Diagnostics. Medical Clinic)",
+    "opening_hours": "24/7",
+    "operator": "Hervertson Bustria Alfaro",
+    "phone": "+63 920 131 4383"
+  }
+},
+{
+  "type": "node",
+  "id": 6128200493,
+  "lat": 13.9801755,
+  "lon": 121.1679769,
+  "tags": {
+    "addr:city": "Lipa",
+    "addr:street": "President Jose P. Laurel Highway",
+    "amenity": "pharmacy",
+    "brand": "The Generics Pharmacy",
+    "brand:wikidata": "Q61948677",
+    "healthcare": "pharmacy",
+    "name": "The Generics Pharmacy",
+    "short_name": "TGP"
+  }
+},
+{
+  "type": "node",
+  "id": 7092479185,
+  "lat": 13.9442613,
+  "lon": 121.1522242,
+  "tags": {
+    "amenity": "doctors",
+    "contact:email": "customerrelations@mmmc.ph",
+    "contact:phone": "+63 43 784 9999 loc. 1157;+63 43 757 1988;+63 43 757 1976",
+    "healthcare": "doctor",
+    "indoor": "yes",
+    "infection:hiv": "yes",
+    "operator": "Mary Mediatrix Medical Center",
+    "operator:type": "private"
+  }
+},
+{
+  "type": "node",
+  "id": 7123659787,
+  "lat": 13.9474373,
+  "lon": 121.1574163,
+  "tags": {
+    "amenity": "doctors",
+    "contact:phone": "(043) 757-0088;(043) 756-3008",
+    "healthcare": "doctor",
+    "indoor": "yes",
+    "infection:hiv": "yes",
+    "operator": "Lipa Medix Medical Central"
+  }
+},
+{
+  "type": "node",
+  "id": 7123677485,
+  "lat": 13.9388779,
+  "lon": 121.1656907,
+  "tags": {
+    "amenity": "doctors",
+    "contact:phone": "+6343 7561217;+6343 7571281",
+    "contact:website": "http://www.villahospital.com/",
+    "healthcare": "doctor",
+    "infection:hiv": "yes",
+    "operator": "N. L. Villa Memorial Medical Center",
+    "operator:type": "private"
+  }
+},
+{
+  "type": "node",
+  "id": 8044042285,
+  "lat": 13.9429232,
+  "lon": 121.1570481,
+  "tags": {
+    "addr:full": "Old LCPC Comp. Interior B. Morada Ave., Brgy 1, Lipa City",
+    "contact:email": "pmha_lipa@yahoo.com",
+    "contact:phone": "(043) 756-6958",
+    "fee": "yes",
+    "healthcare": "psychotherapist",
+    "indoor": "yes",
+    "name": "Philippine Mental Health Association - Lipa, Batangas Chapter",
+    "note": "Chapter Executive Manager: Ms. Hazel A. Magpantay, RP",
+    "operator:type": "private"
+  }
+},
+{
+  "type": "node",
+  "id": 8044149585,
+  "lat": 13.9452883,
+  "lon": 121.1312454,
+  "tags": {
+    "addr:full": "2F Jiao Medical Clinic, Jose P. Laurel Highway, Sico, Lipa City, Batangas",
+    "contact:email": "hello@healspacelipa.com",
+    "contact:facebook": "healspacelipa",
+    "contact:phone": "+63 927 034 9050",
+    "fee": "yes",
+    "healthcare": "psychotherapist",
+    "indoor": "yes",
+    "name": "Healspace Psychological Clinic",
+    "operator:type": "private",
+    "website": "https://healspacelipa.com"
+  }
+},
+{
+  "type": "node",
+  "id": 8340370826,
+  "lat": 13.9547354,
+  "lon": 121.1627687,
+  "tags": {
+    "amenity": "pharmacy",
+    "brand": "Watsons",
+    "brand:wikidata": "Q7974785",
+    "brand:wikipedia": "en:Watsons",
+    "healthcare": "pharmacy",
+    "name": "Watsons"
+  }
+},
+{
+  "type": "node",
+  "id": 8340525676,
+  "lat": 13.9434568,
+  "lon": 121.1534446,
+  "tags": {
+    "addr:city": "Lipa",
+    "addr:street": "Ayala Highway",
+    "amenity": "pharmacy",
+    "dispensing": "yes",
+    "healthcare": "pharmacy",
+    "mapillary": "882980056285123",
+    "name": "Newton's Pharmacy",
+    "source": "interpolation"
+  }
+},
+{
+  "type": "node",
+  "id": 8340830076,
+  "lat": 13.9412956,
+  "lon": 121.1481862,
+  "tags": {
+    "amenity": "pharmacy",
+    "brand": "The Generics Pharmacy",
+    "brand:wikidata": "Q61948677",
+    "dispensing": "yes",
+    "healthcare": "pharmacy",
+    "name": "TGP",
+    "official_name": "The Generics Pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 8730226134,
+  "lat": 13.9405992,
+  "lon": 121.1620580,
+  "tags": {
+    "contact:facebook": "6",
+    "email": "ohdiagnostic@gmail.com",
+    "healthcare": "laboratory",
+    "healthcare:speciality": "blood_check",
+    "mobile": "+63 917 618 0232",
+    "name": "Optimum Health",
+    "phone": "+63 43 784 4035"
+  }
+},
+{
+  "type": "node",
+  "id": 8927233617,
+  "lat": 13.9468121,
+  "lon": 121.1275361,
+  "tags": {
+    "addr:street": "Fernando Air Base Road",
+    "amenity": "dentist",
+    "healthcare": "dentist",
+    "name": "1303RD DD FAB"
+  }
+},
+{
+  "type": "node",
+  "id": 10656611681,
+  "lat": 13.9472745,
+  "lon": 121.1556667,
+  "tags": {
+    "addr:city": "Lipa",
+    "addr:street": "Ayala Highway",
+    "mapillary": "1639635703167298",
+    "name": "Berovan Medical Supplies",
+    "shop": "medical_supply"
+  }
+},
+{
+  "type": "node",
+  "id": 10656686764,
+  "lat": 13.9432993,
+  "lon": 121.1617186,
+  "tags": {
+    "addr:city": "Lipa",
+    "addr:street": "P. Torres Street",
+    "amenity": "pharmacy",
+    "check_date": "2024-11-03",
+    "healthcare": "pharmacy",
+    "mapillary": "693249212482985",
+    "name": "Jude Pharmacy",
+    "source": "interpolation"
+  }
+},
+{
+  "type": "node",
+  "id": 10656686767,
+  "lat": 13.9430821,
+  "lon": 121.1618008,
+  "tags": {
+    "addr:city": "Lipa",
+    "addr:street": "P. Torres Street",
+    "amenity": "pharmacy",
+    "check_date": "2024-11-03",
+    "healthcare": "pharmacy",
+    "mapillary": "5791369484244547",
+    "name": "Billy Pharmacy",
+    "source": "interpolation"
+  }
+},
+{
+  "type": "node",
+  "id": 10656696575,
+  "lat": 13.9433893,
+  "lon": 121.1534098,
+  "tags": {
+    "addr:city": "Lipa",
+    "addr:street": "J. M. Katigbak Street",
+    "healthcare": "pharmacy",
+    "mapillary": "189517920353589",
+    "name": "Newton's Medical Supplies",
+    "shop": "medical_supply"
+  }
+},
+{
+  "type": "node",
+  "id": 10656759337,
+  "lat": 13.9441480,
+  "lon": 121.1535118,
+  "tags": {
+    "addr:city": "Lipa",
+    "addr:street": "Ayala Highway",
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy",
+    "mapillary": "581033533872673",
+    "name": "Pearl Joy Pharmacy",
+    "source": "interpolation"
+  }
+},
+{
+  "type": "node",
+  "id": 10656804163,
+  "lat": 13.9447098,
+  "lon": 121.1529256,
+  "tags": {
+    "addr:city": "Lipa",
+    "addr:street": "San Carlos Drive",
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy",
+    "mapillary": "2735923943209821",
+    "name": "Zure RX Drug",
+    "source": "interpolation"
+  }
+},
+{
+  "type": "node",
+  "id": 11169558605,
+  "lat": 13.9368077,
+  "lon": 121.1237140,
+  "tags": {
+    "addr:city": "Lipa",
+    "addr:district": "Katigbak Farm Estates",
+    "addr:housenumber": "0785",
+    "addr:province": "Batangas",
+    "addr:street": "Banaybanay National Road",
+    "email": "jumpstart.therapycenter@gmail.com",
+    "healthcare": "speech_therapist;occupational_therapist",
+    "mobile": "+63 091 724 1414",
+    "name": "Jumpstart Therapy Center",
+    "source": "PASP"
+  }
+},
+{
+  "type": "node",
+  "id": 11172116895,
+  "lat": 13.9399497,
+  "lon": 121.1616298,
+  "tags": {
+    "addr:city": "Lipa",
+    "addr:province": "Batangas",
+    "addr:street": "Rizal Street",
+    "amenity": "healthcare",
+    "email": "childrensdev@gmail.com",
+    "healthcare": "speech_therapist;occupational_therapist;physiotherapist",
+    "mobile": "(+63) 908 892 5459",
+    "phone": "( 043) 757-2245",
+    "source": "PASP;local knowledge",
+    "website": "https://bit.ly/CDICLIPA"
+  }
+},
+{
+  "type": "node",
+  "id": 11265903843,
+  "lat": 13.9423873,
+  "lon": 121.1674758,
+  "tags": {
+    "amenity": "doctors",
+    "healthcare": "doctor",
+    "name": "EENT Clinic"
+  }
+},
+{
+  "type": "node",
+  "id": 11267888555,
+  "lat": 13.9423108,
+  "lon": 121.1689503,
+  "tags": {
+    "addr:city": "Lipa City",
+    "addr:country": "PH",
+    "addr:postcode": "4217",
+    "addr:province": "Batangas",
+    "amenity": "pharmacy",
+    "check_date": "2025-01-26",
+    "healthcare": "pharmacy",
+    "level": "0",
+    "name": "Dady Jigs Pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 11883634269,
+  "lat": 13.9312533,
+  "lon": 121.1420630,
+  "tags": {
+    "addr:housenumber": "01",
+    "addr:postcode": "4217",
+    "addr:street": "Lodlod Avenue",
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy",
+    "name": "Medsure Pharmacy",
+    "opening_hours": "Mo-Su 08:00-19:00"
+  }
+},
+{
+  "type": "node",
+  "id": 12171904891,
+  "lat": 13.9423240,
+  "lon": 121.1782348,
+  "tags": {
+    "addr:barangay": "Latag",
+    "addr:city": "Lipa",
+    "addr:lot": "5-1",
+    "addr:neighbourhood": "Sentrina",
+    "addr:postcode": "4217",
+    "addr:province": "Batangas",
+    "addr:street": "B. Reyes Street",
+    "amenity": "pharmacy",
+    "branch": "Sentrina Shophouse",
+    "check_date": "2025-07-10",
+    "dispensing": "no",
+    "drive_through": "no",
+    "healthcare": "pharmacy",
+    "level": "0",
+    "name": "Urbancure Pharmacy",
+    "opening_hours": "Mo-Su 07:00-22:00",
+    "payment:cash": "yes",
+    "payment:contactless": "yes",
+    "source": "local knowledge",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 12173012730,
+  "lat": 13.9439205,
+  "lon": 121.1669878,
+  "tags": {
+    "addr:street": "General Luna Street",
+    "amenity": "pharmacy",
+    "branch": "Puregold Lipa",
+    "brand": "Mercury Drug",
+    "brand:wikidata": "Q6818610",
+    "check_date": "2025-06-29",
+    "dispensing": "yes",
+    "drive_through": "no",
+    "healthcare": "pharmacy",
+    "name": "Mercury Drug"
+  }
+},
+{
+  "type": "node",
+  "id": 12174188832,
+  "lat": 13.9408728,
+  "lon": 121.1603883,
+  "tags": {
+    "addr:city": "Lipa",
+    "addr:postcode": "4217",
+    "addr:province": "Batangas",
+    "addr:street": "Kapitan Luz Street",
+    "healthcare": "laboratory",
+    "healthcare:speciality": "general;paediatrics;blood_check",
+    "name": "Our Lady Of Piat Laboratory",
+    "opening_hours": "Mo-Sa 08:00-14:00"
+  }
+},
+{
+  "type": "node",
+  "id": 12174188844,
+  "lat": 13.9406820,
+  "lon": 121.1603145,
+  "tags": {
+    "addr:city": "Lipa",
+    "addr:postcode": "4217",
+    "addr:province": "Batangas",
+    "addr:street": "C. M. Recto Avenue",
+    "amenity": "pharmacy",
+    "branch": "Lipa",
+    "dispensing": "no",
+    "drive_through": "no",
+    "healthcare": "pharmacy",
+    "name": "BotiCARD Inc."
+  }
+},
+{
+  "type": "node",
+  "id": 12174189091,
+  "lat": 13.9408654,
+  "lon": 121.1608135,
+  "tags": {
+    "addr:city": "Lipa",
+    "addr:postcode": "4217",
+    "addr:province": "Batangas",
+    "addr:street": "C. M. Recto Avenue",
+    "amenity": "dentist",
+    "branch": "Lipa",
+    "healthcare": "dentist",
+    "healthcare:speciality": "dentist",
+    "name": "Pangilinan Dental Clinic"
+  }
+},
+{
+  "type": "node",
+  "id": 12174189092,
+  "lat": 13.9409803,
+  "lon": 121.1607295,
+  "tags": {
+    "addr:city": "Lipa",
+    "addr:postcode": "4217",
+    "addr:province": "Batangas",
+    "addr:street": "C. M. Recto Avenue",
+    "branch": "Lipa - CM Recto",
+    "healthcare": "occupational_therapist",
+    "mobile": "(+63) 970 489 2053",
+    "name": "Glutabesh - Glutathione"
+  }
+},
+{
+  "type": "node",
+  "id": 12174294347,
+  "lat": 13.9432316,
+  "lon": 121.1680179,
+  "tags": {
+    "amenity": "pharmacy",
+    "check_date": "2025-01-26",
+    "dispensing": "yes",
+    "healthcare": "pharmacy",
+    "name": "Dhanlor's Pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 12174672421,
+  "lat": 13.9417240,
+  "lon": 121.1636784,
+  "tags": {
+    "addr:city": "Lipa",
+    "addr:postcode": "4217",
+    "addr:province": "Batangas",
+    "addr:street": "C. M. Recto Avenue",
+    "amenity": "pharmacy",
+    "check_date": "2025-04-17",
+    "healthcare": "pharmacy",
+    "name": "Dady Jig's Pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 12174672457,
+  "lat": 13.9418887,
+  "lon": 121.1641310,
+  "tags": {
+    "addr:city": "Lipa",
+    "addr:postcode": "4217",
+    "addr:province": "Batangas",
+    "addr:street": "C. M. Recto Avenue",
+    "air_conditioning": "yes",
+    "amenity": "clinic",
+    "check_date": "2025-04-17",
+    "healthcare": "clinic",
+    "healthcare:speciality": "general",
+    "name": "Asialink Industrial Clinic",
+    "opening_hours": "Mo-Sa 08:00-16:00",
+    "operator": "Dr. Conrado F. Segismundo"
+  }
+},
+{
+  "type": "node",
+  "id": 12175501279,
+  "lat": 13.9408862,
+  "lon": 121.1620179,
+  "tags": {
+    "addr:city": "Lipa",
+    "addr:postcode": "4217",
+    "addr:province": "Batangas",
+    "addr:street": "C. M. Recto Avenue",
+    "check_date": "2025-03-09",
+    "healthcare": "laboratory",
+    "level": "1",
+    "mobile": "(+63) 918 584 4473",
+    "name": "Megalab Diagnostic Center",
+    "phone": "(043) 757-2451"
+  }
+},
+{
+  "type": "node",
+  "id": 12177388277,
+  "lat": 13.9428608,
+  "lon": 121.1667063,
+  "tags": {
+    "amenity": "pharmacy",
+    "check_date": "2025-03-05",
+    "healthcare": "pharmacy",
+    "name": "Jimria Pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 12249152959,
+  "lat": 13.9435804,
+  "lon": 121.1668381,
+  "tags": {
+    "addr:street": "General Luna Street",
+    "amenity": "pharmacy",
+    "check_date": "2025-02-02",
+    "name": "Ellen's Drugstore"
+  }
+},
+{
+  "type": "node",
+  "id": 12249152975,
+  "lat": 13.9447501,
+  "lon": 121.1667009,
+  "tags": {
+    "addr:floor": "2",
+    "amenity": "clinic",
+    "check_date": "2025-06-29",
+    "healthcare": "clinic",
+    "level": "2",
+    "name": "ABC Animal Bite Center"
+  }
+},
+{
+  "type": "node",
+  "id": 12249152976,
+  "lat": 13.9447121,
+  "lon": 121.1667086,
+  "tags": {
+    "addr:floor": "2",
+    "amenity": "dentist",
+    "check_date": "2025-06-29",
+    "healthcare": "dentist",
+    "level": "2",
+    "name": "Bautista Dental Clinic"
+  }
+},
+{
+  "type": "node",
+  "id": 12251393970,
+  "lat": 13.9465454,
+  "lon": 121.1661804,
+  "tags": {
+    "amenity": "clinic",
+    "check_date": "2025-06-29",
+    "healthcare": "clinic",
+    "name": "ABC Animal Bite Center"
+  }
+},
+{
+  "type": "node",
+  "id": 12251393977,
+  "lat": 13.9470636,
+  "lon": 121.1661918,
+  "tags": {
+    "amenity": "clinic",
+    "check_date": "2025-02-02",
+    "healthcare": "clinic",
+    "name": "Sinapusuan Medical Clinic"
+  }
+},
+{
+  "type": "node",
+  "id": 12251393980,
+  "lat": 13.9471190,
+  "lon": 121.1662226,
+  "tags": {
+    "amenity": "dentist",
+    "check_date": "2025-02-02",
+    "healthcare": "dentist",
+    "name": "Reyes Dental Clinic"
+  }
+},
+{
+  "type": "node",
+  "id": 12259890052,
+  "lat": 13.9433463,
+  "lon": 121.1682380,
+  "tags": {
+    "amenity": "clinic",
+    "branch": "Batangas Chapter",
+    "check_date": "2025-01-26",
+    "healthcare": "clinic",
+    "name": "Philippine Mental Health Association"
+  }
+},
+{
+  "type": "node",
+  "id": 12290413979,
+  "lat": 13.9391599,
+  "lon": 121.1655910,
+  "tags": {
+    "amenity": "clinic",
+    "healthcare": "clinic",
+    "name": "ABC Animal Bite Center"
+  }
+},
+{
+  "type": "node",
+  "id": 12290860860,
+  "lat": 13.9389206,
+  "lon": 121.1653131,
+  "tags": {
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy",
+    "name": "Dreams Pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 12294398129,
+  "lat": 13.9416096,
+  "lon": 121.1629927,
+  "tags": {
+    "amenity": "dentist",
+    "check_date": "2025-03-05",
+    "healthcare": "dentist",
+    "level": "1"
+  }
+},
+{
+  "type": "node",
+  "id": 12294398130,
+  "lat": 13.9401250,
+  "lon": 121.1619030,
+  "tags": {
+    "addr:unit": "2E",
+    "amenity": "dentist",
+    "healthcare": "dentist",
+    "name": "FOI Dental Clinic"
+  }
+},
+{
+  "type": "node",
+  "id": 12294398207,
+  "lat": 13.9400945,
+  "lon": 121.1615422,
+  "tags": {
+    "name": "VLM Medical & Dental Equipment",
+    "shop": "medical_supply"
+  }
+},
+{
+  "type": "node",
+  "id": 12299226079,
+  "lat": 13.9386022,
+  "lon": 121.1632828,
+  "tags": {
+    "check_date": "2024-10-29",
+    "name": "EMG Veterinary Products",
+    "shop": "medical_supply"
+  }
+},
+{
+  "type": "node",
+  "id": 12331127621,
+  "lat": 13.9507824,
+  "lon": 121.1658866,
+  "tags": {
+    "addr:city": "Lipa",
+    "addr:postcode": "4217",
+    "addr:province": "Batangas",
+    "addr:street": "General Luna Street",
+    "air_conditioning": "yes",
+    "amenity": "healthcare",
+    "branch": "Batangas",
+    "check_date": "2025-01-13",
+    "healthcare": "rehabilitation",
+    "healthcare:speciality": "behavior;detox;counseling",
+    "mobile": "(+63) 917 154 4210;(+63) 919 006 9987;(+63) 0917 509 8826",
+    "name": "Bridges of Hope",
+    "phone": "(043) 781-8991",
+    "website": "https://bridgesofhope.com.ph/"
+  }
+},
+{
+  "type": "node",
+  "id": 12416150464,
+  "lat": 13.9366935,
+  "lon": 121.1536438,
+  "tags": {
+    "addr:city": "Lipa City",
+    "addr:district": "San Sebastian",
+    "addr:housenumber": "214",
+    "addr:province": "Batangas",
+    "addr:street": "Luntian Resort",
+    "email": "speechworksbatangas@gmail.com",
+    "healthcare": "speech_therapist;occupational_therapist",
+    "mobile": "(+63) 090 632 1486",
+    "name": "Speechworks Developmental Center",
+    "source": "PASP"
+  }
+},
+{
+  "type": "node",
+  "id": 12420206199,
+  "lat": 13.9385964,
+  "lon": 121.1653619,
+  "tags": {
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy",
+    "name": "Hospital Pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 12420263501,
+  "lat": 13.9387703,
+  "lon": 121.1656897,
+  "tags": {
+    "healthcare": "yes",
+    "healthcare:speciality": "emergency",
+    "name": "Emergency Room"
+  }
+},
+{
+  "type": "node",
+  "id": 12420263519,
+  "lat": 13.9388065,
+  "lon": 121.1656079,
+  "tags": {
+    "healthcare": "yes",
+    "name": "Triage"
+  }
+},
+{
+  "type": "node",
+  "id": 12420263536,
+  "lat": 13.9383730,
+  "lon": 121.1655327,
+  "tags": {
+    "healthcare": "laboratory",
+    "name": "Hospital Laboratory"
+  }
+},
+{
+  "type": "node",
+  "id": 12420263537,
+  "lat": 13.9384002,
+  "lon": 121.1656001,
+  "tags": {
+    "amenity": "doctors",
+    "healthcare": "doctor",
+    "healthcare:speciality": "radiology",
+    "name": "X-Ray"
+  }
+},
+{
+  "type": "node",
+  "id": 12420263538,
+  "lat": 13.9384187,
+  "lon": 121.1656555,
+  "tags": {
+    "amenity": "doctors",
+    "healthcare": "doctor",
+    "healthcare:speciality": "radiology",
+    "name": "CT-Scan"
+  }
+},
+{
+  "type": "node",
+  "id": 12516457445,
+  "lat": 13.9442011,
+  "lon": 121.1665435,
+  "tags": {
+    "amenity": "pharmacy",
+    "brand": "The Generics Pharmacy",
+    "brand:wikidata": "Q61948677",
+    "check_date": "2025-06-29",
+    "dispensing": "yes",
+    "healthcare": "pharmacy",
+    "name": "TGP",
+    "official_name": "The Generics Pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 12533808188,
+  "lat": 13.9454174,
+  "lon": 121.1661499,
+  "tags": {
+    "amenity": "dentist",
+    "check_date": "2025-06-29",
+    "healthcare": "dentist",
+    "level": "1",
+    "name": "iDC - Dental Clinic"
+  }
+},
+{
+  "type": "node",
+  "id": 12537096922,
+  "lat": 13.9423187,
+  "lon": 121.1652449,
+  "tags": {
+    "amenity": "pharmacy",
+    "check_date": "2025-03-05",
+    "healthcare": "pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 12542237395,
+  "lat": 13.9551469,
+  "lon": 121.1650025,
+  "tags": {
+    "addr:floor": "2",
+    "amenity": "dentist",
+    "facebook": "https://www.facebook.com/GCDENTALLIPA",
+    "healthcare": "dentist",
+    "level": "1",
+    "mobile": "(+63) 976 152 9372;(+63) 908 643 2298",
+    "name": "GC Dental Clinic",
+    "phone": "(043) 702-2419"
+  }
+},
+{
+  "type": "node",
+  "id": 12542237397,
+  "lat": 13.9551157,
+  "lon": 121.1648430,
+  "tags": {
+    "addr:floor": "2",
+    "air_conditioning": "yes",
+    "amenity": "clinic",
+    "branch": "Lipa",
+    "brand": "1stLine Medical Clinic",
+    "healthcare": "clinic",
+    "healthcare:speciality": "pulmonology;consultation",
+    "level": "1",
+    "mobile": "(+63) 962 737 1488",
+    "name": "1stLine Medical Clinic",
+    "opening_hours": "Mo-We 15:00-18:00; Th-Sa 09:00-12:00"
+  }
+},
+{
+  "type": "node",
+  "id": 12542269361,
+  "lat": 13.9539980,
+  "lon": 121.1648217,
+  "tags": {
+    "addr:floor": "Ground Floor",
+    "addr:housename": "Building 1",
+    "addr:unit": "Unit 1",
+    "air_conditioning": "yes",
+    "branch": "Lipa",
+    "email": "oppuzoptique@gmail.com",
+    "mobile": "(+63) 956 622 3377",
+    "opening_hours": "Mo-Su 08:00-18:00",
+    "shop": "optician"
+  }
+},
+{
+  "type": "node",
+  "id": 12560893780,
+  "lat": 13.9257217,
+  "lon": 121.1710070,
+  "tags": {
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy",
+    "name": "Patrick Star Pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 12560992449,
+  "lat": 13.9277029,
+  "lon": 121.1695117,
+  "tags": {
+    "addr:housename": "DLD Town Center",
+    "air_conditioning": "yes",
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy",
+    "name": "KL Pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 12560992451,
+  "lat": 13.9277535,
+  "lon": 121.1695714,
+  "tags": {
+    "addr:housename": "DLD Town Center",
+    "air_conditioning": "yes",
+    "amenity": "dentist",
+    "contact:facebook": "@people-DrMhel-Dental-Aesthetica-DLD-Town-Center-61559133201372",
+    "contact:phone": "+63917 551 0474;+63963 861 2620",
+    "email": "mhelddm16@gmail.com",
+    "healthcare": "dentist",
+    "healthcare:speciality": "dentist",
+    "name": "Dr.Mhel Dental Aesthetica",
+    "opening_hours": "Mo-Sa 10:00-15:00",
+    "operator": "Rommel Alcantara, D. M. D."
+  }
+},
+{
+  "type": "node",
+  "id": 12626329382,
+  "lat": 13.9412776,
+  "lon": 121.1630181,
+  "tags": {
+    "addr:city": "Lipa",
+    "addr:postcode": "4217",
+    "addr:province": "Batangas",
+    "addr:street": "C. M. Recto Avenue",
+    "check_date": "2025-07-27",
+    "healthcare": "laboratory",
+    "healthcare:speciality": "general",
+    "mobile": "(+63) 905 531 8714",
+    "name": "San Sebastian Diagnostic Labaratory Inc.",
+    "phone": "(043) 756-4384"
+  }
+},
+{
+  "type": "node",
+  "id": 12633138234,
+  "lat": 13.9419248,
+  "lon": 121.1642357,
+  "tags": {
+    "addr:city": "Lipa",
+    "addr:country": "PH",
+    "addr:postcode": "4217",
+    "addr:province": "Batangas",
+    "addr:street": "C. M. Recto Avenue",
+    "addr:street:corner": "Pres. Katigbak",
+    "amenity": "pharmacy",
+    "brand": "Watsons",
+    "brand:wikidata": "Q7974785",
+    "check_date": "2025-04-17",
+    "healthcare": "pharmacy",
+    "internet_access": "wlan",
+    "name": "Watsons",
+    "phone": "(+43) 784-4776",
+    "ref:vatin": "PH304233503000",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 12635329466,
+  "lat": 13.9431905,
+  "lon": 121.1621343,
+  "tags": {
+    "amenity": "pharmacy",
+    "brand": "The Generics Pharmacy",
+    "brand:wikidata": "Q61948677",
+    "dispensing": "yes",
+    "healthcare": "pharmacy",
+    "name": "TGP",
+    "official_name": "The Generics Pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 12635329486,
+  "lat": 13.9431402,
+  "lon": 121.1623476,
+  "tags": {
+    "amenity": "dentist",
+    "healthcare": "dentist",
+    "healthcare:speciality": "dentist",
+    "name": "Dr. Sheila Dental Clinic",
+    "operator": "Dr. Ma. Sheila R. Guevara-Mercado"
+  }
+},
+{
+  "type": "node",
+  "id": 12635348913,
+  "lat": 13.9431687,
+  "lon": 121.1624233,
+  "tags": {
+    "name": "Katigbak Optical Clinic",
+    "operator": "Dr. Kim W.K. Katigbak",
+    "shop": "optician"
+  }
+},
+{
+  "type": "node",
+  "id": 12635348915,
+  "lat": 13.9429829,
+  "lon": 121.1620082,
+  "tags": {
+    "amenity": "clinic",
+    "healthcare": "clinic",
+    "healthcare:speciality": "otolaryngology",
+    "level": "2",
+    "name": "Bautista EENT Clinic",
+    "operator": "Nestor O. Bautista M.D.",
+    "operator:type": "private"
+  }
+},
+{
+  "type": "node",
+  "id": 12635349010,
+  "lat": 13.9432860,
+  "lon": 121.1626923,
+  "tags": {
+    "amenity": "dentist",
+    "healthcare": "dentist",
+    "healthcare:speciality": "dentist",
+    "mobile": "(+63) 919 830 9084;(+63) 922 830 9084",
+    "name": "Carmela Lopez Dental Clinic",
+    "operator": "Maria Carmela O. Lopez-Maravilla.DMD",
+    "phone": "(043) 726-3089;(043) 312-1056"
+  }
+},
+{
+  "type": "node",
+  "id": 12635349013,
+  "lat": 13.9433091,
+  "lon": 121.1627575,
+  "tags": {
+    "amenity": "dentist",
+    "healthcare": "dentist",
+    "healthcare:speciality": "dentist",
+    "name": "Dr. Anna Liza Dental Clinic",
+    "operator": "Dr. Anna Liza G. Agonia"
+  }
+},
+{
+  "type": "node",
+  "id": 12635349016,
+  "lat": 13.9433431,
+  "lon": 121.1628089,
+  "tags": {
+    "amenity": "dentist",
+    "fixme": "Name. Sign has faded when surveyed.",
+    "healthcare": "dentist",
+    "healthcare:speciality": "orthodontics;dentist"
+  }
+},
+{
+  "type": "node",
+  "id": 12640374227,
+  "lat": 13.9417214,
+  "lon": 121.1635828,
+  "tags": {
+    "addr:city": "Lipa",
+    "addr:postcode": "4217",
+    "addr:province": "Batangas",
+    "addr:street": "C. M. Recto Avenue",
+    "amenity": "dentist",
+    "healthcare": "dentist",
+    "level": "1",
+    "name": "DocDana Dental Clinic"
+  }
+},
+{
+  "type": "node",
+  "id": 12640463598,
+  "lat": 13.9399069,
+  "lon": 121.1639902,
+  "tags": {
+    "amenity": "doctors",
+    "healthcare": "doctor",
+    "healthcare:speciality": "dermatology",
+    "level": "0",
+    "name": "Deeneye",
+    "operator": "Dr. Deeneye Santiago-Iglesias"
+  }
+},
+{
+  "type": "node",
+  "id": 12641054853,
+  "lat": 13.9426537,
+  "lon": 121.1621337,
+  "tags": {
+    "check_date": "2025-03-09",
+    "healthcare": "optometrist",
+    "level": "1",
+    "name": "Manguiat Optical"
+  }
+},
+{
+  "type": "node",
+  "id": 12641054857,
+  "lat": 13.9426350,
+  "lon": 121.1621665,
+  "tags": {
+    "check_date": "2025-03-09",
+    "healthcare": "optometrist",
+    "level": "0",
+    "name": "Ey-Mer"
+  }
+},
+{
+  "type": "node",
+  "id": 12641054858,
+  "lat": 13.9426456,
+  "lon": 121.1621090,
+  "tags": {
+    "amenity": "dentist",
+    "check_date": "2025-03-09",
+    "healthcare": "dentist",
+    "healthcare:speciality": "orthodontics",
+    "level": "1",
+    "name": "Dra. Susan Dental Clinic",
+    "operator": "Dra. Susan. Lingao"
+  }
+},
+{
+  "type": "node",
+  "id": 12641054867,
+  "lat": 13.9426211,
+  "lon": 121.1620345,
+  "tags": {
+    "check_date": "2025-03-09",
+    "level": "1",
+    "name": "Y.E.S. Opitcal Labaratory",
+    "shop": "optician"
+  }
+},
+{
+  "type": "node",
+  "id": 12641054871,
+  "lat": 13.9424353,
+  "lon": 121.1620443,
+  "tags": {
+    "amenity": "dentist",
+    "check_date": "2025-03-09",
+    "healthcare": "dentist",
+    "name": "Caraan Dental Clinic",
+    "operator": "Dra. Yolly Manalo Caraan;Dr. John Paul Manalo Caraan"
+  }
+},
+{
+  "type": "node",
+  "id": 12641054873,
+  "lat": 13.9426619,
+  "lon": 121.1617601,
+  "tags": {
+    "amenity": "pharmacy",
+    "check_date": "2025-03-09",
+    "healthcare": "pharmacy",
+    "name": "NeoCare Pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 12641054875,
+  "lat": 13.9425852,
+  "lon": 121.1619643,
+  "tags": {
+    "amenity": "pharmacy",
+    "check_date": "2025-03-09",
+    "healthcare": "pharmacy",
+    "level": "0",
+    "name": "Winbel Pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 12641077106,
+  "lat": 13.9427733,
+  "lon": 121.1618954,
+  "tags": {
+    "amenity": "pharmacy",
+    "brand": "Mercury Drug",
+    "brand:wikidata": "Q6818610",
+    "check_date": "2025-03-09",
+    "dispensing": "yes",
+    "healthcare": "pharmacy",
+    "name": "Mercury Drug"
+  }
+},
+{
+  "type": "node",
+  "id": 12641190318,
+  "lat": 13.9546453,
+  "lon": 121.1648547,
+  "tags": {
+    "addr:city": "Lipa",
+    "addr:country": "PH",
+    "addr:postcode": "4217",
+    "addr:province": "Batangas",
+    "addr:street": "President Jose P. Laurel Highway",
+    "amenity": "pharmacy",
+    "brand": "Mercury Drug",
+    "brand:website": "https://mercurydrug.com",
+    "brand:wikidata": "Q6818610",
+    "brand:wikipedia": "en:Mercury Drug",
+    "dispensing": "yes",
+    "healthcare": "pharmacy",
+    "name": "Mercury Drug"
+  }
+},
+{
+  "type": "node",
+  "id": 12646955853,
+  "lat": 13.9412084,
+  "lon": 121.1628143,
+  "tags": {
+    "addr:city": "Lipa",
+    "addr:postcode": "4217",
+    "addr:province": "Batangas",
+    "addr:street": "C. M. Recto Avenue",
+    "air_conditioning": "yes",
+    "check_date": "2025-03-09",
+    "level": "0",
+    "mobile": "(+63) 921 985 3690;(+63) 916 581 0427;(+63) 933 587 4039",
+    "name": "Macalintal Optical Clinic",
+    "phone": "(043) 757-5989",
+    "shop": "optician"
+  }
+},
+{
+  "type": "node",
+  "id": 12646955863,
+  "lat": 13.9410367,
+  "lon": 121.1623638,
+  "tags": {
+    "addr:city": "Lipa",
+    "addr:postcode": "4217",
+    "addr:province": "Batangas",
+    "addr:street": "C. M. Recto Avenue",
+    "amenity": "dentist",
+    "check_date": "2025-03-09",
+    "healthcare": "dentist",
+    "level": "0",
+    "name": "Dental Clinic",
+    "note": "This is actual name"
+  }
+},
+{
+  "type": "node",
+  "id": 12659499124,
+  "lat": 13.9424706,
+  "lon": 121.1653980,
+  "tags": {
+    "amenity": "hospital",
+    "check_date": "2025-04-17",
+    "healthcare": "hospital",
+    "name": "San Antonio Medical Center"
+  }
+},
+{
+  "type": "node",
+  "id": 12659499126,
+  "lat": 13.9386771,
+  "lon": 121.1656939,
+  "tags": {
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "name": "N. L. Villa Memorial Medical Center"
+  }
+},
+{
+  "type": "node",
+  "id": 12659499127,
+  "lat": 13.9570635,
+  "lon": 121.1622510,
+  "tags": {
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "name": "Ospital ng Lipa"
+  }
+},
+{
+  "type": "node",
+  "id": 12659499128,
+  "lat": 13.9683935,
+  "lon": 121.1664526,
+  "tags": {
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "name": "Metro Lipa Medical Center"
+  }
+},
+{
+  "type": "node",
+  "id": 12679780157,
+  "lat": 13.9468912,
+  "lon": 121.1271872,
+  "tags": {
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "name": "Fernando Air base Hospital"
+  }
+},
+{
+  "type": "node",
+  "id": 12679835607,
+  "lat": 13.9479554,
+  "lon": 121.1560639,
+  "tags": {
+    "amenity": "clinic",
+    "healthcare": "clinic",
+    "name": "MediCard Lipa Clinic"
+  }
+},
+{
+  "type": "node",
+  "id": 12703819659,
+  "lat": 13.9413094,
+  "lon": 121.1488789,
+  "tags": {
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy",
+    "name": "Pharma South Enterprises"
+  }
+},
+{
+  "type": "node",
+  "id": 12753872211,
+  "lat": 13.9409470,
+  "lon": 121.1586412,
+  "tags": {
+    "amenity": "dentist",
+    "check_date": "2025-04-13",
+    "healthcare": "dentist",
+    "name": "Ramos Morada Dental Clinic"
+  }
+},
+{
+  "type": "node",
+  "id": 12763072567,
+  "lat": 13.9417561,
+  "lon": 121.1635274,
+  "tags": {
+    "amenity": "clinic",
+    "check_date": "2025-04-17",
+    "healthcare": "clinic",
+    "name": "Segismundo Medical Clinic"
+  }
+},
+{
+  "type": "node",
+  "id": 12766534623,
+  "lat": 13.9310088,
+  "lon": 121.1425178,
+  "tags": {
+    "amenity": "doctors",
+    "healthcare": "doctor",
+    "healthcare:speciality": "dermatology",
+    "name": "LifeWave"
+  }
+},
+{
+  "type": "node",
+  "id": 12770253893,
+  "lat": 13.9436522,
+  "lon": 121.1515746,
+  "tags": {
+    "healthcare": "yes",
+    "name": "Laboratory"
+  }
+},
+{
+  "type": "node",
+  "id": 12770253894,
+  "lat": 13.9433336,
+  "lon": 121.1517129,
+  "tags": {
+    "healthcare": "yes",
+    "name": "X-Ray"
+  }
+},
+{
+  "type": "node",
+  "id": 12797904352,
+  "lat": 13.9420011,
+  "lon": 121.1599550,
+  "tags": {
+    "amenity": "clinic",
+    "healthcare": "clinic"
+  }
+},
+{
+  "type": "node",
+  "id": 12798973518,
+  "lat": 13.9411316,
+  "lon": 121.1619368,
+  "tags": {
+    "amenity": "pharmacy",
+    "dispensing": "no",
+    "healthcare": "pharmacy",
+    "name": "Morcilla Pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 12861025922,
+  "lat": 13.9548487,
+  "lon": 121.1621542,
+  "tags": {
+    "amenity": "clinic",
+    "healthcare": "clinic",
+    "name": "The Medical City"
+  }
+},
+{
+  "type": "node",
+  "id": 12961192411,
+  "lat": 13.9694135,
+  "lon": 121.1579584,
+  "tags": {
+    "addr:city": "Lipa",
+    "addr:province": "Batangas",
+    "addr:street": "Manila-Batangas Bypass Road",
+    "air_conditioning": "no",
+    "amenity": "clinic",
+    "healthcare": "clinic",
+    "name": "Barangay Marawoy Health Center"
+  }
+},
+{
+  "type": "node",
+  "id": 12980109892,
+  "lat": 13.9444013,
+  "lon": 121.1505244,
+  "tags": {
+    "amenity": "dentist",
+    "check_date": "2025-07-05",
+    "healthcare": "dentist",
+    "level": "0",
+    "name": "Toothville"
+  }
+},
+{
+  "type": "node",
+  "id": 12980109893,
+  "lat": 13.9443573,
+  "lon": 121.1504364,
+  "tags": {
+    "amenity": "clinic",
+    "check_date": "2025-07-05",
+    "healthcare": "clinic",
+    "level": "0",
+    "name": "MDLink"
+  }
+},
+{
+  "type": "node",
+  "id": 12980109908,
+  "lat": 13.9428056,
+  "lon": 121.1510551,
+  "tags": {
+    "check_date": "2025-07-05",
+    "level": "0",
+    "name": "EO Executive Optical",
+    "shop": "optician"
+  }
+},
+{
+  "type": "node",
+  "id": 12980109943,
+  "lat": 13.9435388,
+  "lon": 121.1506993,
+  "tags": {
+    "amenity": "pharmacy",
+    "brand": "Southstar Drug",
+    "brand:wikidata": "Q7568544",
+    "check_date": "2025-07-05",
+    "dispensing": "yes",
+    "healthcare": "pharmacy",
+    "name": "Southstar Drug"
+  }
+},
+{
+  "type": "node",
+  "id": 12980109951,
+  "lat": 13.9437829,
+  "lon": 121.1507155,
+  "tags": {
+    "check_date": "2025-07-05",
+    "level": "0",
+    "name": "Ojo Eyewear",
+    "shop": "optician"
+  }
+},
+{
+  "type": "node",
+  "id": 12980109992,
+  "lat": 13.9439627,
+  "lon": 121.1506987,
+  "tags": {
+    "check_date": "2025-07-05",
+    "level": "0",
+    "name": "Ooh",
+    "shop": "optician"
+  }
+},
+{
+  "type": "node",
+  "id": 13040927980,
+  "lat": 13.9387674,
+  "lon": 121.1537162,
+  "tags": {
+    "amenity": "pharmacy",
+    "contact:phone": "(043) 740-2109",
+    "name": "Rite Deal Pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 13483213495,
+  "lat": 13.9524410,
+  "lon": 121.1665824,
+  "tags": {
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy",
+    "name": "Uera's Pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 13788213102,
+  "lat": 13.9476811,
+  "lon": 121.1560005,
+  "tags": {
+    "addr:housenumber": "2nd Floor",
+    "addr:street": "Ayala Highway",
+    "amenity": "clinic",
+    "name": "Essential Care Dialysis Center"
+  }
+},
+{
+  "type": "node",
+  "id": 13788216801,
+  "lat": 13.9480690,
+  "lon": 121.1567884,
+  "tags": {
+    "amenity": "hospital",
+    "name": "Lipa Medix Medical Center"
+  }
+},
+{
+  "type": "node",
+  "id": 13788225001,
+  "lat": 13.9478780,
+  "lon": 121.1559283,
+  "tags": {
+    "addr:housenumber": "2nd Floor",
+    "amenity": "clinic",
+    "name": "Essential Care Dialysis Center"
+  }
+},
+{
+  "type": "way",
+  "id": 155380641,
+  "center": {
+    "lat": 13.9436866,
+    "lon": 121.1520990
+  },
+  "tags": {
+    "addr2:street": "San Carlos Drive",
+    "addr:city": "Lipa",
+    "addr:postcode": "4217",
+    "addr:province": "Batangas",
+    "addr:street": "President Jose P. Laurel Highway",
+    "amenity": "hospital",
+    "emergency": "yes",
+    "healthcare": "hospital",
+    "name": "Mary Mediatrix Medical Center",
+    "phone": "+63437736800",
+    "previously": "node:606404813",
+    "source": "Bing",
+    "website": "https://marymediatrixmedcenter.com.ph",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 182488048,
+  "center": {
+    "lat": 13.9474732,
+    "lon": 121.1575286
+  },
+  "tags": {
+    "addr:city": "Lipa",
+    "addr:street": "Jose P. Laurel Highway",
+    "amenity": "hospital",
+    "contact:phone": "+6343 757-0088;+6343756-3008",
+    "healthcare": "hospital",
+    "name": "Lipa Medix Medical Center"
+  }
+},
+{
+  "type": "way",
+  "id": 268000719,
+  "center": {
+    "lat": 13.9400226,
+    "lon": 121.1616162
+  },
+  "tags": {
+    "building": "yes",
+    "healthcare": "speech_therapist;occupational_therapist;physiotherapist"
+  }
+},
+{
+  "type": "way",
+  "id": 409054174,
+  "center": {
+    "lat": 13.9569740,
+    "lon": 121.1622607
+  },
+  "tags": {
+    "addr:city": "Lipa",
+    "addr:postcode": "4217",
+    "amenity": "hospital",
+    "emergency": "yes",
+    "facebook": "https://www.facebook.com/oslip",
+    "healthcare": "hospital",
+    "mobile": "(+63) 917 149 9387;(+63) 917 145 5474",
+    "name": "Ospital ng Lipa",
+    "note": "First Mobile and Phone number for Emergency Room.\nSecond Mobile and Phone number for general inquiry.",
+    "phone": "(043) 702-9845;(043) 702-1805"
+  }
+},
+{
+  "type": "way",
+  "id": 417795640,
+  "center": {
+    "lat": 13.9411281,
+    "lon": 121.1608771
+  },
+  "tags": {
+    "addr:country": "PH",
+    "addr:province": "Batangas",
+    "amenity": "clinic",
+    "building": "yes",
+    "building:colour": "#dad1c2",
+    "building:levels": "2",
+    "healthcare": "clinic",
+    "roof:colour": "#d3c4a3"
+  }
+},
+{
+  "type": "way",
+  "id": 452857497,
+  "center": {
+    "lat": 13.9452762,
+    "lon": 121.1310967
+  },
+  "tags": {
+    "addr:city": "Lipa",
+    "addr:street": "President Jose P. Laurel Highway",
+    "amenity": "pharmacy",
+    "building": "retail",
+    "healthcare": "pharmacy",
+    "mapillary": "199144776106066",
+    "name": "Apollo Drugstore",
+    "source": "interpolation"
+  }
+},
+{
+  "type": "way",
+  "id": 452870914,
+  "center": {
+    "lat": 13.9334651,
+    "lon": 121.1196192
+  },
+  "tags": {
+    "amenity": "social_facility",
+    "landuse": "residential",
+    "name": "SOS Children's Village",
+    "social_facility": "shelter"
+  }
+},
+{
+  "type": "way",
+  "id": 465383368,
+  "center": {
+    "lat": 13.9403989,
+    "lon": 121.1621954
+  },
+  "tags": {
+    "addr:city": "Lipa",
+    "addr:postcode": "4217",
+    "addr:province": "Batangas",
+    "addr:street": "E. Mayo Street",
+    "amenity": "clinic",
+    "building": "college",
+    "building:levels": "3",
+    "healthcare": "clinic",
+    "name": "Cardona Clinic",
+    "operator": "Natalia Balba-Cardona, M.D.;Danilo Cube Cardona, M.D.",
+    "phone": "(043) 756-5283"
+  }
+},
+{
+  "type": "way",
+  "id": 670419488,
+  "center": {
+    "lat": 13.9334668,
+    "lon": 121.1591865
+  },
+  "tags": {
+    "addr:city": "Lipa",
+    "addr:street": "J. P. Laurel Street",
+    "amenity": "hospital",
+    "emergency": "yes",
+    "healthcare": "hospital",
+    "name": "Lipa City District Hospital",
+    "ref": "DOH000000000001826"
+  }
+},
+{
+  "type": "way",
+  "id": 802744230,
+  "center": {
+    "lat": 13.9461224,
+    "lon": 121.1498858
+  },
+  "tags": {
+    "amenity": "social_facility",
+    "name": "Hermann Gmeiner National Training Center",
+    "operator": "SOS Childrens Village Philippines",
+    "social_facility": "shelter"
+  }
+},
+{
+  "type": "way",
+  "id": 901823432,
+  "center": {
+    "lat": 13.9404789,
+    "lon": 121.1593601
+  },
+  "tags": {
+    "amenity": "clinic",
+    "check_date": "2025-04-13",
+    "healthcare": "clinic",
+    "name": "Dr. Santiago D. Lagdao Central Health Center",
+    "operator": "City of Lipa"
+  }
+},
+{
+  "type": "way",
+  "id": 942774164,
+  "center": {
+    "lat": 13.9386131,
+    "lon": 121.1657076
+  },
+  "tags": {
+    "addr:city": "Lipa",
+    "addr:district": "Poblacion 8",
+    "addr:postcode": "4217",
+    "addr:province": "Batangas",
+    "addr:street": "F. Manalo Street",
+    "amenity": "hospital",
+    "email": "info@villahospital.com",
+    "emergency": "yes",
+    "healthcare": "hospital",
+    "healthcare:speciality": "general;paediatrics;emergency;surgery;intensive;vaccination;dialysis;maternity;urology;allergology;blood_check;community;radiology;cardiology",
+    "name": "N. L. Villa Memorial Medical Center",
+    "phone": "+63 43 756 1217",
+    "source": "local knowledge;survey",
+    "website": "https://villahospital.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 958589477,
+  "center": {
+    "lat": 13.9468899,
+    "lon": 121.1271902
+  },
+  "tags": {
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "name": "Fernando Air Base Hospital",
+    "previously": "node:611995238"
+  }
+},
+{
+  "type": "way",
+  "id": 1074696530,
+  "center": {
+    "lat": 13.9446241,
+    "lon": 121.1522563
+  },
+  "tags": {
+    "addr:city": "Lipa",
+    "addr:neighbourhood": "Mataas na Lupa",
+    "addr:postcode": "4217",
+    "addr:province": "Batangas",
+    "air_conditioning": "yes",
+    "amenity": "clinic",
+    "building": "yes",
+    "building:levels": "1",
+    "building:material": "concrete",
+    "healthcare": "clinic",
+    "healthcare:speciality": "Dialysis",
+    "name": "NephroMedAsia",
+    "phone": "+639162750475",
+    "roof:colour": "red",
+    "smoking": "no",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1322335917,
+  "center": {
+    "lat": 13.9575199,
+    "lon": 121.1661395
+  },
+  "tags": {
+    "building": "yes",
+    "healthcare": "laboratory",
+    "name": "Shalom Dynamic",
+    "operator": "Health Care Co."
+  }
+},
+{
+  "type": "way",
+  "id": 1329378204,
+  "center": {
+    "lat": 13.9424513,
+    "lon": 121.1654126
+  },
+  "tags": {
+    "addr:city": "Lipa",
+    "addr:housenumber": "2",
+    "addr:postcode": "4217",
+    "addr:province": "Batangas",
+    "addr:street": "C. M. Recto Avenue",
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "name": "San Antonio Medical Center"
+  }
+},
+{
+  "type": "way",
+  "id": 1332842430,
+  "center": {
+    "lat": 13.9278824,
+    "lon": 121.1693311
+  },
+  "tags": {
+    "addr:city": "Lipa",
+    "addr:neighbourhood": "Purok 2",
+    "addr:street": "Lipa-Rosario Road",
+    "addr:village": "Antipolo del Norte",
+    "admin_level": "10",
+    "amenity": "health_post",
+    "building": "civic",
+    "emergency": "no",
+    "healthcare": "health_aide",
+    "healthcare:speciality": "counseling;wellness_education;immunization;family_planning;prenatal_care;antenatal_care;first_aid;nutrition_counselling",
+    "name": "Antipolo del Norte Barangay Health Station",
+    "operator:type": "government",
+    "ref:PH:nhfr": "DOH000000000029402"
+  }
+},
+{
+  "type": "way",
+  "id": 1338347858,
+  "center": {
+    "lat": 13.9367887,
+    "lon": 121.1583471
+  },
+  "tags": {
+    "addr:barangay": "Poblacion 7",
+    "addr:city": "Lipa City",
+    "addr:postcode": "4217",
+    "addr:province": "Batangas",
+    "addr:street": "Sinagtala Street",
+    "addr:unit": "706",
+    "amenity": "hospital",
+    "contact:facebook": "https://www.facebook.com/@DLMC83/",
+    "email": "divinelovemrktg@gmail.com",
+    "emergency": "yes",
+    "healthcare": "hospital",
+    "name": "Divine Love Medical Center"
+  }
+},
+{
+  "type": "way",
+  "id": 1410322747,
+  "center": {
+    "lat": 13.9411310,
+    "lon": 121.1608782
+  },
+  "tags": {
+    "addr:city": "Lipa",
+    "addr:housenumber": "11",
+    "addr:postcode": "4217",
+    "addr:province": "Batangas",
+    "addr:street": "Rizal Street",
+    "air_conditioning": "yes",
+    "amenity": "clinic",
+    "contact:facebook": "https://www.facebook.com/CentroMedDoctorsClinic/",
+    "email": "cmdc.telemedicine@gmail.com",
+    "healthcare": "clinic",
+    "mobile": "(+63) 916 980 4148",
+    "name": "CentroMed Doctor's Clinic",
+    "opening_hours": "Mo-Fr 08:00-16:00; Su 08:00-16:00",
+    "phone": "(043) 756-2141"
+  }
+},
+{
+  "type": "way",
+  "id": 1507930938,
+  "center": {
+    "lat": 14.0065006,
+    "lon": 121.1651151
+  },
+  "tags": {
+    "amenity": "hospital",
+    "name": "The Paramount Medical Center"
+  }
+}
+
+  ]
+}

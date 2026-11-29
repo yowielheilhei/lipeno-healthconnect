@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lipeño HealthConnect</title>
+  <meta name="description" content="Find healthcare facilities and services in Lipa City, Batangas, and get directions." />
+  <meta name="theme-color" content="#0f8a7e" />
+
+  <!-- Leaflet (map library) + marker clustering -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/site.css" />
+</head>
+<body>
+  <a class="skip-link" href="#resultsList">Skip to facility list</a>
+
+  <!-- ============ TOP BAR ============ -->
+  <header class="topbar">
+    <button id="btnMenu" class="icon-btn only-mobile" aria-label="Open filters and results" aria-controls="sidebar" aria-expanded="false"><i data-icon="menu"></i></button>
+
+    <a class="brand" href="/" style="text-decoration:none;color:inherit" title="Home">
+      <span class="brand-logo" aria-hidden="true"><i data-icon="cross" data-size="18"></i></span>
+      <div class="brand-text">
+        <strong>Lipeño HealthConnect</strong>
+        <small>Lipa City Healthcare Map</small>
+      </div>
+    </a>
+
+    <div class="search-wrap" role="combobox" aria-haspopup="listbox" aria-owns="searchSuggest" aria-expanded="false">
+      <input id="searchInput" type="search" placeholder="Search a service (e.g. CT scan), facility, or barangay…"
+             autocomplete="off" aria-label="Search healthcare services, facilities, or barangays" aria-autocomplete="list" aria-controls="searchSuggest" />
+      <div id="searchSuggest" class="suggest hidden" role="listbox" aria-label="Search suggestions"></div>
+    </div>
+
+    <div class="topbar-actions">
+      <select id="baseMapSelect" title="Basemap" aria-label="Basemap">
+        <option value="standard">Standard</option>
+        <option value="light">Light</option>
+        <option value="satellite">Satellite</option>
+        <option value="terrain">Terrain</option>
+      </select>
+      <button id="btnEmergency" class="btn btn-danger" title="Emergency numbers"><i data-icon="siren"></i> <span class="hide-sm">Emergency</span></button>
+      <button id="btnAbout" class="icon-btn" title="About, data sources & privacy" aria-label="About, data sources and privacy"><i data-icon="info"></i></button>
+      <button id="btnTheme" class="icon-btn" title="Toggle light / dark" aria-label="Toggle light or dark theme"><i data-icon="sun-moon"></i></button>
+      <div class="account-menu">
+        <button id="mapAccountBtn" class="icon-btn" title="Menu and account" aria-label="Menu and account" aria-haspopup="true" aria-expanded="false"><i data-icon="user"></i></button>
+        <div id="mapAccountMenu" class="account-dropdown hidden" role="menu"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+
+    <!-- ============ SIDEBAR ============ -->
+    <aside id="sidebar" class="sidebar" aria-label="Filters and results">
+      <nav class="tabs" role="tablist">
+        <button class="tab active" role="tab" aria-selected="true" aria-controls="tab-filters" data-tab="filters">Filters <span id="filtersBadge" class="badge hidden">0</span></button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="tab-results" data-tab="results">Results <span id="resultsBadge" class="badge">0</span></button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="tab-saved" data-tab="saved">Saved <span id="savedBadge" class="badge">0</span></button>
+      </nav>
+
+      <!-- TAB: FILTERS -->
+      <section id="tab-filters" class="tab-panel active" role="tabpanel">
+        <p class="notice"><i data-icon="info" data-size="16"></i> Service availability is based on periodically verified facility information, not real-time monitoring. <strong>Contact the facility before visiting.</strong></p>
+
+        <details class="filter-group" open id="radiusGroup">
+          <summary class="group-head"><h3>Nearby &amp; radius search</h3></summary>
+          <p class="hint">Facilities within a distance of a point, nearest first. Distances are straight-line (as the crow flies), calculated in the spatial database; road distance appears when you ask for directions.</p>
+          <label class="field-label" for="radiusSelect">Search radius</label>
+          <div class="row">
+            <select id="radiusSelect" class="field">
+              <option value="0.5">500 m</option>
+              <option value="1">1 km</option>
+              <option value="3">3 km</option>
+              <option value="5" selected>5 km</option>
+              <option value="10">10 km</option>
+              <option value="custom">Custom…</option>
+            </select>
+            <span id="radiusCustomWrap" class="hidden"><input id="radiusCustom" class="field" type="number" min="0.1" max="50" step="0.1" value="2" aria-label="Custom radius in kilometres" /> km</span>
+          </div>
+          <div class="row radius-actions">
+            <button id="btnRadiusLocate" class="btn btn-primary" type="button"><i data-icon="locate-fixed"></i> From my location</button>
+            <button id="btnRadiusPick" class="btn btn-ghost" type="button"><i data-icon="map-pin"></i> Pick a point</button>
+          </div>
+          <p id="radiusStatus" class="hint" role="status" aria-live="polite"></p>
+          <button id="btnRadiusClear" class="link-btn hidden" type="button">Clear radius search</button>
+        </details>
+
+        <details class="filter-group" open>
+          <summary class="group-head"><h3>Healthcare services</h3><span id="servicesCount" class="count"></span></summary>
+          <input id="serviceSearch" class="filter-search" type="search" placeholder="Find a service…" aria-label="Find a service in the list" />
+          <p class="hint">Facility must offer <em>all</em> selected services.
+            <button class="link-btn" data-clear="services">Clear</button></p>
+          <div id="serviceFilters" class="filter-list"></div>
+        </details>
+
+        <details class="filter-group">
+          <summary class="group-head"><h3>Service availability</h3></summary>
+          <p class="hint">Which statuses count as "offers this service".</p>
+          <div id="availabilityFilters" class="filter-list"></div>
+        </details>
+
+        <details class="filter-group" open>
+          <summary class="group-head"><h3>Facility type</h3></summary>
+          <span class="group-actions">
+            <button class="link-btn" data-select-all="categories">Select all</button>
+            <button class="link-btn" data-clear="categories">Clear</button>
+            <label class="link-btn"><input type="checkbox" id="showEmptyCats" /> show empty</label>
+          </span>
+          <div id="typeFilters" class="filter-list"></div>
+        </details>
+
+        <details class="filter-group" open>
+          <summary class="group-head"><h3>Ownership</h3></summary>
+          <div id="ownershipFilters" class="chip-toggles"></div>
+        </details>
+
+        <details class="filter-group" open>
+          <summary class="group-head"><h3>Geographic area</h3></summary>
+          <label class="field-label" for="barangayFilter">Barangay</label>
+          <select id="barangayFilter" class="field"><option value="">All barangays</option></select>
+          <label class="field-label" for="districtFilter">Health district</label>
+          <select id="districtFilter" class="field"><option value="">All districts</option></select>
+          <label class="check-row"><input type="checkbox" id="extentToggle" /><span class="check-label"><i data-icon="scan" data-size="16"></i> Only facilities in the visible map area</span></label>
+          <p class="hint">Area filters combine with the service and facility type filters.</p>
+        </details>
+
+        <details class="filter-group">
+          <summary class="group-head"><h3>Operating hours</h3></summary>
+          <p class="hint">Based on the facility's published hours.</p>
+          <label class="check-row"><input type="checkbox" id="openNowToggle" /><span class="check-label"><i data-icon="circle-check" data-size="16"></i> Open now</span></label>
+          <label class="check-row"><input type="checkbox" id="open24Toggle" /><span class="check-label"><i data-icon="clock" data-size="16"></i> Open 24 hours</span></label>
+          <label class="check-row"><input type="checkbox" id="weekendToggle" /><span class="check-label"><i data-icon="calendar" data-size="16"></i> Open on weekends</span></label>
+        </details>
+
+        <details class="filter-group">
+          <summary class="group-head"><h3>Facility status</h3></summary>
+          <div id="operationalFilters" class="filter-list"></div>
+        </details>
+
+        <button id="btnResetFilters" class="btn btn-ghost block">Reset all filters</button>
+      </section>
+
+      <!-- TAB: RESULTS -->
+      <section id="tab-results" class="tab-panel" role="tabpanel">
+        <div class="results-head">
+          <p id="resultsSummary" class="muted small" aria-live="polite"></p>
+          <label class="small muted">Sort
+            <select id="sortSelect" aria-label="Sort results">
+              <option value="name">Name</option>
+              <option value="distance">Nearest first</option>
+              <option value="category">Facility type</option>
+            </select>
+          </label>
+        </div>
+        <div id="activeChips" class="chips active-chips"></div>
+        <div id="resultsList" class="card-list" tabindex="-1"></div>
+      </section>
+
+      <!-- TAB: SAVED -->
+      <section id="tab-saved" class="tab-panel" role="tabpanel">
+        <p class="hint" id="savedHint">Facilities saved to your account.</p>
+        <div id="savedList" class="card-list"></div>
+      </section>
+    </aside>
+
+    <!-- ============ MAP ============ -->
+    <div class="map-wrap" id="mapWrap">
+      <div id="map" aria-label="Interactive map of healthcare facilities in Lipa City. Use the arrow keys to pan and plus or minus to zoom; the facility list is an alternative to the map." role="region"></div>
+
+      <!-- map title -->
+      <div class="map-title" id="mapTitle">
+        <h1>Healthcare Facilities of Lipa City, Batangas</h1>
+        <p><span id="mapTitleCount">Published facilities</span> · WGS 84 · <button class="link-btn" id="btnTitleSources" type="button">Data sources</button></p>
+      </div>
+
+      <!-- floating map buttons -->
+      <div class="map-fab" role="toolbar" aria-label="Map tools" aria-orientation="vertical">
+        <button id="btnLocate" class="fab" title="My location: show it and list nearby facilities" aria-label="Show my location and nearby facilities"><i data-icon="locate-fixed" data-size="20"></i></button>
+        <button id="btnFit" class="fab" title="Zoom to all results" aria-label="Zoom to all results"><i data-icon="scan-search" data-size="20"></i></button>
+        <button id="btnHome" class="fab" title="Reset map extent to Lipa City" aria-label="Reset map extent to Lipa City"><i data-icon="house" data-size="20"></i></button>
+        <button id="btnFullscreen" class="fab" title="Fullscreen map" aria-label="Toggle fullscreen map"><i data-icon="maximize" data-size="20"></i></button>
+        <button id="btnLayers" class="fab" title="Layers and basemaps" aria-label="Layers and basemaps" aria-expanded="false" aria-controls="layersPanel"><i data-icon="layers" data-size="20"></i></button>
+        <button id="btnLegend" class="fab" title="Map legend" aria-label="Map legend" aria-expanded="false" aria-controls="legendPanel"><i data-icon="list" data-size="20"></i></button>
+      </div>
+
+      <div id="layersPanel" class="map-panel layers-panel hidden" role="region" aria-label="Layers and basemaps">
+        <h4>Basemap</h4>
+        <div id="basemapOptions" class="basemap-options" role="radiogroup" aria-label="Basemap"></div>
+        <hr>
+        <h4>Healthcare facilities</h4>
+        <label class="check-row"><input type="checkbox" id="layerMarkers" checked /> <span class="check-label">Facility markers</span></label>
+        <label class="check-row"><input type="checkbox" id="layerCluster" checked /> <span class="check-label">Group nearby markers (clusters)</span></label>
+        <div id="layerOwnership" class="layer-sub"></div>
+        <details class="layer-cats"><summary>Facility categories</summary><div id="layerCategories"></div></details>
+        <hr>
+        <h4>Administrative boundaries</h4>
+        <label class="check-row"><input type="checkbox" id="layerBoundary" checked /> <span class="check-label">Lipa City boundary</span></label>
+        <label class="check-row"><input type="checkbox" id="layerBarangays" /> <span class="check-label">Barangay boundaries</span></label>
+        <label class="check-row"><input type="checkbox" id="layerLabels" /> <span class="check-label">Barangay labels (zoom in to see)</span></label>
+        <label class="check-row"><input type="checkbox" id="layerDistricts" /> <span class="check-label">Health district boundaries</span></label>
+        <p id="barangayLayerNote" class="hint"></p>
+        <hr>
+        <h4>Other layers</h4>
+        <label class="check-row"><input type="checkbox" id="layerRoads" /> <span class="check-label">Road network overlay</span></label>
+        <label class="check-row"><input type="checkbox" id="layerUser" checked /> <span class="check-label">My location</span></label>
+        <label class="check-row"><input type="checkbox" id="layerRadius" checked /> <span class="check-label">Search radius</span></label>
+        <label class="check-row"><input type="checkbox" id="layerRoute" checked /> <span class="check-label">Navigation route</span></label>
+        <div id="externalLayers"></div>
+      </div>
+
+      <div id="legendPanel" class="map-panel legend-panel hidden" role="region" aria-label="Map legend">
+        <h4>Legend</h4>
+        <div id="legendBody"></div>
+      </div>
+
+      <button id="btnMobileList" class="fab mobile-list only-mobile" aria-label="Show results list"><i data-icon="list"></i> <span id="mobileCount">0</span></button>
+
+      <!-- route panel -->
+      <section id="routePanel" class="route-panel hidden" aria-label="Directions" aria-live="polite">
+        <div class="route-head">
+          <strong><i data-icon="route"></i> Directions</strong>
+          <button id="btnCloseRoute" class="icon-btn" aria-label="Close directions"><i data-icon="x"></i></button>
+        </div>
+        <p class="route-to" id="routeTo"></p>
+        <label class="field-label" for="routeFrom">Starting point</label>
+        <select id="routeFrom" class="field">
+          <option value="gps">My current location</option>
+          <option value="pick">Pick a point on the map</option>
+          <optgroup label="Barangay center" id="routeFromBarangays"></optgroup>
+        </select>
+        <div class="seg" role="radiogroup" aria-label="Travel mode">
+          <label><input type="radio" name="routeMode" value="driving" checked /> <i data-icon="car" data-size="16"></i> Driving</label>
+          <label><input type="radio" name="routeMode" value="walking" /> <i data-icon="footprints" data-size="16"></i> Walking</label>
+        </div>
+        <div class="route-actions">
+          <button id="btnRouteGo" class="btn btn-primary">Show route</button>
+          <a id="routeGmaps" class="btn btn-ghost" target="_blank" rel="noopener">Google Maps <i data-icon="external-link" data-size="14"></i></a>
+        </div>
+        <p id="routeStatus" class="hint"></p>
+        <div id="routeSummary" class="route-summary hidden"></div>
+        <ol id="routeSteps" class="route-steps"></ol>
+        <p class="hint small">Routes by OpenStreetMap-based OSRM. Your starting point is sent only to the routing service to compute the route and is not stored by Lipeño HealthConnect.</p>
+      </section>
+
+      <!-- loading / empty / error states -->
+      <div id="loadingState" class="map-state" role="status"><span class="spinner" aria-hidden="true"></span> Loading healthcare facilities…</div>
+      <div id="emptyState" class="empty-state hidden">
+        <h3>No facilities to show</h3>
+        <p id="emptyStateText">No published facility matches your filters. Try removing some filters.</p>
+      </div>
+
+      <!-- ============ FACILITY DETAIL PANEL ============ -->
+      <aside id="detailPanel" class="detail hidden" aria-live="polite" aria-label="Facility details">
+        <button id="btnCloseDetail" class="icon-btn close" aria-label="Close details"><i data-icon="x"></i></button>
+        <button id="btnCollapseDetail" class="sheet-handle only-mobile" aria-label="Expand or collapse details"></button>
+        <div id="detailBody"></div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- ============ EMERGENCY MODAL ============ -->
+  <div id="emergencyModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="emergencyTitle">
+    <div class="modal-card">
+      <button class="icon-btn close" data-close-modal aria-label="Close"><i data-icon="x"></i></button>
+      <h2 id="emergencyTitle"><i data-icon="siren"></i> Emergency contacts</h2>
+      <ul id="emergencyList" class="emergency-list"></ul>
+    </div>
+  </div>
+
+  <!-- ============ ABOUT MODAL ============ -->
+  <div id="aboutModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+    <div class="modal-card wide">
+      <button class="icon-btn close" data-close-modal aria-label="Close"><i data-icon="x"></i></button>
+      <h2 id="aboutTitle">About Lipeño HealthConnect</h2>
+      <p>A geographic information system that helps Lipeño residents find healthcare facilities in Lipa City, the services they offer, and how to get there.</p>
+      <h3>Service availability</h3>
+      <p>Facility and service information is collected from official and verified sources and reviewed periodically by authorized administrators. It is <strong>not</strong> real-time monitoring of beds, equipment, or staff. Availability may change, so please call the facility before visiting. In an emergency, call <strong>911</strong> or go to the nearest hospital emergency room.</p>
+      <h3>Privacy</h3>
+      <p>No account is needed. Your location is read only after you allow it, once per request (no tracking). Distances to facilities are calculated in your browser; for a radius search the point is sent once to the Lipeño HealthConnect server so the spatial database can find facilities within the distance, and it is not stored or logged. When you request a route, your starting point is sent to the routing service (OSRM) only to compute that route. Saved facilities are kept in your account only if you sign in.</p>
+      <h3>Map and coordinate system</h3>
+      <p>Facility coordinates are stored as WGS 84 latitude and longitude (EPSG:4326) in decimal degrees and shown on Web Mercator (EPSG:3857) basemaps. Straight-line distances are measured on the Earth's surface; travel distance and time come from the routing service and are estimates.</p>
+      <h3>Data sources</h3>
+      <ul id="sourcesList" class="sources-list"></ul>
+      <p class="muted small">Map data © OpenStreetMap contributors (ODbL). Barangay list: Philippine Standard Geographic Code (PSA). Basemaps: OpenStreetMap, Esri World Imagery and Transportation, OpenTopoMap (CC-BY-SA), as credited on the map.</p>
+      <p class="small">Open geographic data: <a id="ogcLink" href="#" target="_blank" rel="noopener">OGC API - Features</a> (GeoJSON, usable in QGIS and ArcGIS).</p>
+      <p class="small"><a href="%ADMIN_URL%/">Administrator sign-in</a></p>
+    </div>
+  </div>
+
+  <!-- ============ LOCATION CONSENT ============ -->
+  <div id="locationModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="locationTitle" aria-describedby="locationText">
+    <div class="modal-card">
+      <button class="icon-btn close" data-close-modal aria-label="Close"><i data-icon="x"></i></button>
+      <h2 id="locationTitle"><i data-icon="locate-fixed"></i> Use your location?</h2>
+      <div id="locationText">
+        <p>Lipeño HealthConnect can use your device's location to show where you are and which facilities are nearest.</p>
+        <ul class="plain-list">
+          <li>Your browser will ask for permission next.</li>
+          <li>The location is read once, not tracked.</li>
+          <li>It is not saved to your account or stored on our server.</li>
+        </ul>
+      </div>
+      <div class="modal-actions">
+        <button id="btnLocAllow" class="btn btn-primary" type="button">Use my location</button>
+        <button id="btnLocPick" class="btn btn-ghost" type="button">Pick a point on the map instead</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- Scripts (order matters) -->
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="/components/icons.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+  <script src="/env.js"></script>
+  <script src="/services/config.js"></script>
+  <script src="/src/utils.js"></script>
+  <script src="/components/site.js"></script>
+  <script src="/services/api.js"></script>
+  <script src="/src/map.js"></script>
+  <script src="/src/filters.js"></script>
+  <script src="/components/ui.js"></script>
+  <script src="/src/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Accept invitation · Lipeño HealthConnect</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="/css/style.css" /><link rel="stylesheet" href="/css/site.css" />
+</head>
+<body class="page" data-page="invite">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header data-site-header></header>
+  <main id="main" class="auth-wrap">
+    <form class="form-card" id="inviteForm" novalidate>
+      <h1>Administrator invitation</h1>
+      <p class="muted" id="inviteInfo">Checking your invitation…</p>
+      <div id="inviteFields" class="hidden">
+        <label class="field-label" for="password">Choose a password</label>
+        <div><input class="field" id="password" name="password" type="password" autocomplete="new-password" minlength="10" required data-reveal /></div>
+        <p class="strength" id="strength" aria-live="polite"></p>
+        <label class="field-label" for="confirm_password">Confirm password</label>
+        <div><input class="field" id="confirm_password" name="confirm_password" type="password" autocomplete="new-password" required data-reveal /></div>
+        <p class="hint">At least 10 characters, with letters and numbers.</p>
+        <button class="btn btn-primary block" type="submit" id="submitBtn">Activate my account</button>
+      </div>
+      <p class="form-status" id="status" role="alert"></p>
+    </form>
+  </main>
+  <footer data-site-footer></footer>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="/components/icons.js"></script>
+  <script src="/env.js"></script><script src="/services/config.js"></script><script src="/src/utils.js"></script><script src="/components/site.js"></script>
+  <script src="/src/pages/auth.js"></script>
+</body>
+</html>
