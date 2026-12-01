@@ -148,11 +148,7 @@ router.post('/:id/workflow', async (req, res) => {
   const id = v.idParam(req.params.id);
   const action = String(req.body.action || '');
   if (action === 'verify_publish') {
-    if (!req.user.isSuper) throw new HttpError(403, 'Only a Super Administrator can publish.');
-    await db.tx(async client => {
-      await repo.transition(req, id, 'verify', req.body, client);
-      await repo.transition(req, id, 'publish', req.body, client);
-    });
+    await repo.verifyAndPublish(req, id, req.body);
   } else {
     await repo.transition(req, id, action, req.body);
   }
@@ -168,10 +164,7 @@ router.post('/bulk-workflow', requireSuper, async (req, res) => {
   for (const id of ids) {
     try {
       if (action === 'verify_publish') {
-        await db.tx(async client => {
-          await repo.transition(req, id, 'verify', req.body, client);
-          await repo.transition(req, id, 'publish', req.body, client);
-        });
+        await repo.verifyAndPublish(req, id, req.body);
       } else if (action === 'verify_location') {
         await repo.verifyLocation(req, id, req.body);
       } else {

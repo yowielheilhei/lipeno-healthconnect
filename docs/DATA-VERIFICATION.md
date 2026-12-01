@@ -31,7 +31,7 @@ field validation, or direct coordination) and publishes it.
 5. Confirm each **service**, set its availability (Offered, Scheduled, Temporarily unavailable, Referral only, Not offered),
    and mark the assignment **Verified**.
 6. Set **operational status** (Operational / Temporarily closed).
-7. Record the **source** you verified against, **Submit for verification**, and then use **Verify & publish**.
+7. Record the **source** you verified against, and use **Verify & publish** (a Super Administrator can do this straight from a draft; Administrators use **Submit for verification**).
 
 ## A. Initial research list: records without coordinates
 

@@ -823,8 +823,32 @@ async function verifyServices(req, id, serviceIds) {
   });
 }
 
+/**
+ * "Verify & publish" for Super Administrators, from any status that can reach "published":
+ * a draft is submitted first, a verified or unpublished record is only published. All steps run in one
+ * transaction, so a record that fails a publication rule keeps its original status.
+ */
+async function verifyAndPublish(req, id, body = {}, client = null) {
+  if (!req.user.isSuper) throw new HttpError(403, 'Only a Super Administrator can publish.');
+  const run = async c => {
+    const { rows } = await c.query('SELECT publication_status FROM healthcare_facilities WHERE id = $1', [id]);
+    if (!rows[0]) throw new HttpError(404, 'Facility not found.');
+    const status = rows[0].publication_status;
+    const steps = {
+      draft: ['submit', 'verify', 'publish'],
+      pending_verification: ['verify', 'publish'],
+      requires_update: ['verify', 'publish'],
+      verified: ['publish'],
+      unpublished: ['publish']
+    }[status];
+    if (!steps) throw new HttpError(400, `Cannot verify and publish a record that is "${status.replace(/_/g, ' ')}".`);
+    for (const step of steps) await transition(req, id, step, body, c);
+  };
+  return client ? run(client) : db.tx(run);
+}
+
 module.exports = {
-  getFacility, getFacilityByCode, listPublished, saveFacility, findDuplicates, findOverlaps, transition, TRANSITIONS,
+  getFacility, getFacilityByCode, listPublished, saveFacility, findDuplicates, findOverlaps, transition, verifyAndPublish, TRANSITIONS,
   verifyLocation, requestLocationCorrection, verifyServices, parseCoordinatePair,
   validateContacts, validateHours, validateServices, replaceChildren, today, PUBLICATION_CODES
 };

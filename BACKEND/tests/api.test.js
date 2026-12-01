@@ -838,6 +838,40 @@ t('residents can delete their own account and personal data', async () => {
   assert.equal((await client().login(resident)).status, 401);
 });
 
+t('a Super Administrator publishes a draft in one step; rules still apply and failures roll back', async () => {
+  const sa = client();
+  await sa.login(superUser);
+  const hc = client();
+  await hc.login(hcUser);
+  const make = async (name, extra) => {
+    const r = await sa.post('/api/admin/facilities', {
+      name, category_id: state.cat, ownership_type_id: state.own, latitude: 13.94611, longitude: 121.16422, ignore_duplicates: true, ...extra
+    });
+    assert.equal(r.status, 201, JSON.stringify(r.data));
+    return r.data;
+  };
+  const ready = await make(`ZZ Test One Step Clinic ${suffix}`, { operational_status: 'operational' });
+  const unconfirmed = await make(`ZZ Test Unconfirmed Clinic ${suffix}`, { operational_status: 'unknown' });
+  try {
+    assert.equal((await hc.post(`/api/admin/facilities/${ready.id}/workflow`, { action: 'verify_publish', confirm_location: true })).status, 403);
+
+    const pub = await sa.post(`/api/admin/facilities/${ready.id}/workflow`, { action: 'verify_publish', confirm_location: true, remarks: 'one step' });
+    assert.equal(pub.status, 200, JSON.stringify(pub.data));
+    assert.equal(pub.data.publicationStatus, 'published');
+    const list = (await client().get(`/api/public/facilities?q=${encodeURIComponent(`ZZ Test One Step Clinic ${suffix}`)}`)).data.facilities;
+    assert.equal(list.length, 1, 'published draft is on the public site');
+
+    const bulk = await sa.post('/api/admin/facilities/bulk-workflow', { ids: [unconfirmed.id], action: 'verify_publish', confirm_location: true });
+    assert.equal(bulk.status, 200);
+    assert.equal(bulk.data.failed, 1);
+    assert.match(bulk.data.results[0].error, /operational status/);
+    const after = await sa.get(`/api/admin/facilities/${unconfirmed.id}`);
+    assert.equal(after.data.publicationStatus, 'draft', 'a failed publish leaves the draft unchanged');
+  } finally {
+    for (const f of [ready, unconfirmed]) await sa.del(`/api/admin/facilities/${f.id}`, { confirm_code: f.code });
+  }
+});
+
 t('archive, restore, and delete keep the public map, search, dashboard, and activity log in sync', async () => {
   const sa = client();
   await sa.login(superUser);

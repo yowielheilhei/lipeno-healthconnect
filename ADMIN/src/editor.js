@@ -186,6 +186,8 @@ const Editor = {
     const s = f.publicationStatus;
     const acts = [];
     const add = (action, label, cls = 'btn-ghost') => acts.push(`<button type="button" class="btn ${cls} block" data-wf="${action}">${label}</button>`);
+    // Super Administrators publish a draft in one step (it is submitted and verified on the way)
+    if (u.isSuper && s === 'draft') add('verify_publish', `${Icon('badge-check')} Verify &amp; publish`, 'btn-primary');
     if (['draft', 'requires_update', 'unpublished'].includes(s) && this.canEdit) add('submit', `${Icon('send')} Submit for verification`, u.isSuper ? 'btn-ghost' : 'btn-primary');
     if (u.isSuper && ['pending_verification', 'requires_update'].includes(s)) { add('verify_publish', `${Icon('badge-check')} Verify &amp; publish`, 'btn-primary'); add('verify', 'Verify only'); }
     if (u.isSuper && ['verified', 'unpublished'].includes(s)) add('publish', `${Icon('globe')} Publish`, 'btn-primary');

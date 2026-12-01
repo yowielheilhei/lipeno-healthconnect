@@ -235,7 +235,7 @@ The initial data was assembled on 2026-11-27 without inventing anything:
   [docs/DATA-VERIFICATION.md](docs/DATA-VERIFICATION.md).
 
 To publish a facility: open it in the ADMIN app, confirm the details and exact coordinates against a reliable source,
-mark the location verified, **Submit for verification**, then **Verify & publish**.
+mark the location verified, then **Verify & publish** (Super Administrators can publish a draft directly; Administrators submit it for verification).
 
 ---
 

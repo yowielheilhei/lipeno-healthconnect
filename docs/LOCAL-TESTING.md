@@ -111,7 +111,7 @@ Public registration always creates a Regular User; only a Super Administrator ca
 | 8 | Add a facility | Facilities → Add facility; name, category, ownership | "Saved."; new draft with an LHC code |
 | 9 | Enter exact coordinates | Editor → Location: latitude/longitude (or click the map), "How the coordinates were obtained" | Marker moves to the point; values saved with 6 decimals |
 | 10 | Services and details | Editor → Services: choose, **Add service**, set availability; contacts, hours, operational status → **Save changes** | "Saved." |
-| 11 | Publish | Publication panel → Submit for verification → Verify & publish → tick "I confirmed the map location" | Status "Published", location "Location verified". Missing requirements are reported by the server (for example an unconfirmed operational status) |
+| 11 | Publish | Publication panel → Verify & publish (a draft is submitted automatically) → tick "I confirmed the map location" | Status "Published", location "Location verified". Missing requirements are reported by the server (for example an unconfirmed operational status) |
 | 12 | Open the public website | Map | |
 | 13 | Find the facility | Map / search | Marker at the entered coordinates; detail panel |
 | 14 | Update it | Editor: change name, a service, or the coordinates → Save | Moving a published facility takes it off the map until the new location is verified again (Location verification → Verify, then Publish) |

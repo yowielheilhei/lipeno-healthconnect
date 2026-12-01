@@ -185,7 +185,7 @@ the Administrator (`administrator_facilities`) or was created by them.
 | `return_to_draft` | pending_verification | draft | super or assigned |
 | `verify` | pending_verification, requires_update | verified | super |
 | `publish` | verified, unpublished | published | super. Needs a **verified location**, ownership, a verification date, and operational status *Operational* or *Temporarily closed* (also enforced by a database trigger) |
-| `verify_publish` | pending_verification, requires_update | published | super (both steps in one transaction) |
+| `verify_publish` | draft, pending_verification, requires_update, verified, unpublished | published | super (a draft is submitted, verified and published in one transaction; nothing changes if a publication rule fails) |
 | `unpublish` | published | unpublished | super |
 | `request_update` | pending_verification, verified, published, unpublished | requires_update | super (remarks required) |
 | `archive` | any active state | archived | super, or an Administrator for an assigned facility. Hidden from the public map, markers, search, and filters; services and history are kept |

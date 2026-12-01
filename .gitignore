@@ -26,3 +26,6 @@ DATABASE/.pgsql/
 
 # local archives (e.g. the old prototype zip)
 *.zip
+
+# Working files exported from the live database
+exports/
