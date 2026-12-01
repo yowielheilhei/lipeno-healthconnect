@@ -28,13 +28,6 @@
       <button class="btn btn-primary block" type="submit">Sign in</button>
       <p class="small"><a href="%PUBLIC_WEBSITE_URL%/forgot-password.html">Forgot your password?</a></p>
       <p class="muted small">For authorized City Health Office personnel and system administrators. Residents can <a href="%PUBLIC_WEBSITE_URL%/login.html">sign in here</a>, and the public map needs no account: <a href="%PUBLIC_WEBSITE_URL%/">open the site</a>.</p>
-      <div id="demoBox" class="demo-box hidden">
-        <p class="divider-text"><span>Evaluating the system?</span></p>
-        <button type="button" class="btn btn-ghost block" data-demo-role="super" title="Full access to the demo dashboard"><i data-icon="presentation"></i> Admin Demo: Super Administrator</button>
-        <button type="button" class="btn btn-ghost block" data-demo-role="admin" title="Facility-level access in the demo"><i data-icon="user-cog"></i> Admin Demo: Administrator</button>
-        <p class="muted small">Opens a <strong>separate demo database</strong> with fictional sample facilities. Nothing you add, edit, or delete in the demo affects real records or accounts.</p>
-        <p id="demoError" class="form-error" role="alert"></p>
-      </div>
     </form>
   </section>
 
@@ -107,7 +100,6 @@
       <header class="admin-header">
         <button id="btnNav" class="icon-btn nav-toggle" aria-label="Open navigation" aria-controls="adminNav" aria-expanded="false"><i data-icon="menu"></i></button>
         <h1 id="pageTitle" class="page-title">Dashboard</h1>
-        <span id="demoBadge" class="demo-badge hidden" title="You are using the Admin Demo with sample data">Demo Mode</span>
         <form id="headerSearch" class="header-search" role="search">
           <i data-icon="search" data-size="18"></i>
           <input id="headerSearchInput" type="search" placeholder="Search facilities…" aria-label="Search facilities by name or ID" />
@@ -131,14 +123,6 @@
           </div>
         </div>
       </header>
-      <div id="demoBanner" class="demo-banner hidden" role="status">
-        <i data-icon="flask-conical" data-size="16"></i>
-        <span><strong>Demo Mode.</strong> You are working in a separate demo database with fictional sample data. Changes never affect real facility records or accounts, and emails are not sent.</span>
-        <span class="demo-actions">
-          <button type="button" class="btn btn-ghost btn-sm" id="demoResetBtn" title="Restore the original sample data"><i data-icon="rotate-ccw" data-size="16"></i> Reset demo data</button>
-          <button type="button" class="btn btn-ghost btn-sm" data-logout title="Leave the demo"><i data-icon="log-out" data-size="16"></i> Exit demo</button>
-        </span>
-      </div>
       <main id="view" class="admin-main" tabindex="-1" aria-live="polite"></main>
     </div>
   </div>

@@ -128,19 +128,6 @@ const Utils = {
   },
   daysSince(iso) { return iso ? Math.floor((Date.now() - new Date(iso + 'T00:00:00+08:00').getTime()) / 86400000) : null; },
 
-  /* ---------- Saved facilities (browser localStorage, keyed by facility code) ---------- */
-  savedIds() {
-    try { return JSON.parse(localStorage.getItem('hc_saved') || '[]'); } catch { return []; }
-  },
-  toggleSaved(id) {
-    const ids = this.savedIds();
-    const i = ids.indexOf(id);
-    i === -1 ? ids.push(id) : ids.splice(i, 1);
-    try { localStorage.setItem('hc_saved', JSON.stringify(ids)); } catch { /* storage blocked */ }
-    return i === -1; // true when now saved
-  },
-  isSaved(id) { return this.savedIds().includes(id); },
-
   /* ---------- Misc ---------- */
   debounce(fn, ms = 200) {
     let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };

@@ -2121,10 +2121,24 @@ CREATE UNIQUE INDEX healthcare_services_name_lower_uq ON public.healthcare_servi
 
 
 --
+-- Name: map_layers_created_by_idx; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX map_layers_created_by_idx ON public.map_layers USING btree (created_by);
+
+
+--
 -- Name: map_layers_public_idx; Type: INDEX; Schema: public; Owner: -
 --
 
 CREATE INDEX map_layers_public_idx ON public.map_layers USING btree (sort_order, title) WHERE ((archived_at IS NULL) AND is_enabled);
+
+
+--
+-- Name: map_layers_updated_by_idx; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX map_layers_updated_by_idx ON public.map_layers USING btree (updated_by);
 
 
 --

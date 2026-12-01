@@ -46,9 +46,10 @@ test('build produces a self-contained dashboard with working references', () => 
 
 test('the dashboard keeps every admin module', () => {
   const html = read('pages/index.html');
+  assert.ok(!/demo/i.test(html), 'no demo sign-in, banner, or reset controls');
   const routes = ['dashboard', 'facilities', 'archived', 'coordinates', 'verification', 'catalog', 'users', 'administrators', 'access-requests', 'logs', 'settings', 'transfer', 'account'];
   for (const r of routes) assert.ok(html.includes(`href="#/${r}`), `navigation link #/${r} present`);
-  for (const id of ['loginView', 'demoBox', 'adminNav', 'demoBanner', 'demoResetBtn', 'changePwView', 'noAccessView']) assert.ok(html.includes(`id="${id}"`), `#${id} present`);
+  for (const id of ['loginView', 'adminNav', 'changePwView', 'noAccessView']) assert.ok(html.includes(`id="${id}"`), `#${id} present`);
 });
 
 test('the admin app calls the API through the configured address with credentials', () => {
@@ -63,7 +64,7 @@ test('the admin app calls the API through the configured address with credential
   const Admin = vm.runInNewContext(`${read('src/core.js')}\n;Admin`, { CONFIG, Utils: {}, window: ctx.window, document: { addEventListener() {} } });
   assert.equal(Admin.apiUrl('/facilities'), 'https://api.example.test/api/admin/facilities');
   assert.equal(Admin.apiUrl('/auth/me'), 'https://api.example.test/api/auth/me');
-  assert.equal(Admin.apiUrl('/demo/login'), 'https://api.example.test/api/demo/login');
+  assert.equal(Admin.apiUrl('/demo/login'), 'https://api.example.test/api/admin/demo/login', 'no special demo routing');
   assert.equal(Admin.publicHref('/map.html'), 'https://example.test/map.html');
 });
 

@@ -10,7 +10,7 @@ const Api = {
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), this.TIMEOUT_MS);
     try {
-      // credentials: the API is on another origin; the session cookie decides demo vs. real data
+      // credentials: the API is on another origin; the session cookie identifies the signed-in account
       return await fetch(url, { ...opts, credentials: 'include', signal: ctrl.signal });
     } catch (e) {
       throw new Error(e.name === 'AbortError'

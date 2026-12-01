@@ -20,14 +20,14 @@ The system is split into independently deployable applications that share one AP
 | Folder | Application | Runs as | Dev address |
 |---|---|---|---|
 | [`PUBLIC_WEBSITE/`](PUBLIC_WEBSITE/README.md) | Public website for residents: map, directory, service search, facility profiles, accounts | Static site (own dev server, build, deploy config) | <http://localhost:5173> |
-| [`ADMIN/`](ADMIN/README.md) | Administrative dashboard: facilities, GIS coordinates, services, categories, users, roles, logs, settings, Admin Demo | Static single-page app (own dev server, build, deploy config) | <http://localhost:5174> |
+| [`ADMIN/`](ADMIN/README.md) | Administrative dashboard: facilities, GIS coordinates, services, categories, users, roles, logs, settings | Static single-page app (own dev server, build, deploy config) | <http://localhost:5174> |
 | [`BACKEND/`](BACKEND/README.md) | Shared REST API: authentication, roles, CSRF, CORS, all data access | Node.js / Express service | <http://localhost:3000> |
-| [`DATABASE/`](DATABASE/README.md) | PostgreSQL + PostGIS schema, migrations, seed data, dev cluster | One production database (+ separate demo database) | port 5433 (dev cluster) |
+| [`DATABASE/`](DATABASE/README.md) | PostgreSQL + PostGIS schema, migrations, seed data, dev cluster | One PostgreSQL database | port 5433 (dev cluster) |
 
 ```
- PUBLIC_WEBSITE (static) ──┐  HTTPS + session cookie (CORS allow-list)  ┌─▶ PostgreSQL production database
-                           ├──────────────▶ BACKEND API ─────────────────┤
- ADMIN (static) ───────────┘                                             └─▶ PostgreSQL Admin Demo database
+ PUBLIC_WEBSITE (static) ──┐  HTTPS + session cookie (CORS allow-list)
+                           ├──────────────▶ BACKEND API ──────────────▶ PostgreSQL + PostGIS database
+ ADMIN (static) ───────────┘
 ```
 
 * The frontends hold no credentials. Each reads only the API address and the other app's address from its own `.env`,
@@ -36,7 +36,7 @@ The system is split into independently deployable applications that share one AP
   request, and only the two configured origins may call it with cookies.
 * Both frontends use the same API and database, so a change in the dashboard (adding, editing, archiving, restoring,
   or moving a facility) is visible on the public map and search at the next request.
-* The Admin Demo stays isolated: demo sessions use the separate demo database.
+* There is no demo mode or sample data: every screen reads and writes the one database.
 
 Deployment guide: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
@@ -62,10 +62,10 @@ lipeno-healthconnect/
 │  ├─ tests/  deploy/   netlify.toml  package.json  .env.example  README.md
 ├─ BACKEND/
 │  ├─ index.js  app.js  config.js  paths.js
-│  ├─ routes/           public, auth, demo, admin/*
+│  ├─ routes/           public, auth, ogc, admin/*
 │  ├─ middleware/       auth (roles, CSRF), cors, errors
-│  ├─ models/           db (pools, demo switch), facilities, constants
-│  ├─ services/         activity, demo, geo, mailer, settings, spatial, tokens, validate
+│  ├─ models/           db (pool, transactions), facilities, constants
+│  ├─ services/         activity, geo, mailer, settings, spatial, tokens, validate
 │  ├─ scripts/  tests/  deploy/  uploads/  storage/  backups/
 │  └─ package.json  .env.example  README.md
 ├─ DATABASE/
@@ -97,8 +97,7 @@ powershell -ExecutionPolicy Bypass -File ..\DATABASE\scripts\dev-db.ps1 init
 npm run db:setup
 ```
 
-Optional: PostGIS (`dev-db.ps1 postgis`, then `npm run db:migrate`) and the Admin Demo database (`dev-db.ps1 demo`,
-then `npm run demo:setup`). See [DATABASE/README.md](DATABASE/README.md). Copy `PUBLIC_WEBSITE/.env.example` and
+Optional: PostGIS (`dev-db.ps1 postgis`, then `npm run db:migrate`). See [DATABASE/README.md](DATABASE/README.md). Copy `PUBLIC_WEBSITE/.env.example` and
 `ADMIN/.env.example` to `.env` in each folder (the defaults work locally). The frontends need no `npm install`
 because they have no dependencies.
 
@@ -119,7 +118,8 @@ cd ADMIN; npm run dev
 
 * Public website: <http://localhost:5173/>
 * Admin dashboard: <http://localhost:5174/>. Sign in as `superadmin` with `ADMIN_INITIAL_PASSWORD` from
-  `BACKEND/.env` (you must choose a new password at first sign-in), or choose **Admin Demo**.
+  `BACKEND/.env` (you must choose a new password at first sign-in). If that password is unknown, run
+  `npm run admin:reset-password -- --user superadmin` in BACKEND. See [docs/LOCAL-TESTING.md](docs/LOCAL-TESTING.md).
 * API: <http://localhost:3000/api/health>
 
 **Tests** (each app on its own):
@@ -175,7 +175,6 @@ assignments are ever shown.
 | Area | What it does |
 |---|---|
 | Roles | **Super Administrator**: everything. **Administrator**: adds facilities and edits, archives, and restores only *assigned* facilities. **Regular User**: resident features only. Enforced by the API for every request |
-| **Admin Demo** | "Admin Demo" buttons open the full dashboard (as Super Administrator or Administrator) on a **separate demo database** with fictional sample facilities. Demo Mode banner on every admin and public page, demo emails never sent, **Reset demo data** |
 | Dashboard | Totals, public/private split, active/archived, service categories, charts, quick actions, recently added and updated facilities, recent activity, notifications |
 | Facility records | Search, filter, sort; **View**, **Edit**, **Archive** / **Restore**, **Delete** (Super Administrator, type the facility ID), each with a confirmation naming the facility. Archiving hides a facility from the public map, markers, search, and filters immediately and keeps its history; restoring returns its previous status. **Archived Facilities** page |
 | Facility editor | General information, alternate names, categories, ownership, managing institution, address, contacts, weekly hours with split shifts, holiday exceptions, services with availability and verification, images, access restrictions, operational status, sources, duplicate detection, public preview |
@@ -242,7 +241,7 @@ mark the location verified, **Submit for verification**, then **Verify & publish
 
 ## Documentation
 
-[GIS standards and conformance](docs/GIS.md) · [API](docs/API.md) · [Deployment](docs/DEPLOYMENT.md) · [Database](docs/DATABASE.md) · [ERD](docs/ERD.md) ·
+[Local testing](docs/LOCAL-TESTING.md) · [GIS standards and conformance](docs/GIS.md) · [API](docs/API.md) · [Deployment](docs/DEPLOYMENT.md) · [Database](docs/DATABASE.md) · [ERD](docs/ERD.md) ·
 [Database audit](docs/DB-AUDIT.md) · [Testing](docs/TESTING.md) · [Records requiring verification](docs/DATA-VERIFICATION.md) ·
 [Implementation reports](docs/IMPLEMENTATION-REPORT.md)
 

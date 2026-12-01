@@ -10,8 +10,8 @@
 const db = require('../models/db');
 const geo = require('./geo');
 
-const engines = new Map();   // per database context (main / demo)
-const caps = new Map();
+let engineCache = null;   // 'postgis' | 'portable', detected once
+let caps = null;
 
 /** Projected CRS used for metre-based operations (simplification, areas): WGS 84 / UTM zone 51N covers Lipa City */
 const PROJECTED_SRID = 32651;
@@ -22,8 +22,7 @@ const PROJECTED_SRID = 32651;
  *   geometry  planar geometry columns of migration 012 (bbox intersection, simplification, areas, district unions)
  */
 async function capabilities() {
-  const key = db.contextKey();
-  if (caps.has(key)) return caps.get(key);
+  if (caps) return caps;
   const out = { postgis: (await getEngine()) === 'postgis', geometry: false };
   if (out.postgis) {
     try {
@@ -35,7 +34,7 @@ async function capabilities() {
       out.geometry = rows[0].n === 3;
     } catch { /* keep false */ }
   }
-  caps.set(key, out);
+  caps = out;
   return out;
 }
 
@@ -52,15 +51,14 @@ function geoJsonSql(column, toleranceParam) {
 }
 
 async function getEngine() {
-  const key = db.contextKey();
-  if (engines.has(key)) return engines.get(key);
+  if (engineCache) return engineCache;
   let engine;
   try {
     const { rows } = await db.query(
       `SELECT 1 FROM information_schema.columns WHERE table_name = 'facility_locations' AND column_name = 'geographic_point'`);
     engine = rows.length ? 'postgis' : 'portable';
   } catch { engine = 'portable'; }
-  engines.set(key, engine);
+  engineCache = engine;
   return engine;
 }
 
@@ -143,5 +141,5 @@ function bboxIntersects(a, q) {
 
 module.exports = {
   getEngine, capabilities, distanceSql, checkPoint, geoJsonSql, geometryBbox, bboxIntersects, PROJECTED_SRID,
-  reset: () => { engines.clear(); caps.clear(); }
+  reset: () => { engineCache = null; caps = null; }
 };

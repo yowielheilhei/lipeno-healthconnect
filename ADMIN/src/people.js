@@ -19,29 +19,44 @@ const People = {
     const A = Admin, esc = A.esc;
     if (!People.guard()) return;
     const params = new URLSearchParams(query.replace(/^\?/, ''));
-    params.set('type', 'registered');
-    const data = await A.get(`/users?${params}`);
     const p = k => params.get(k) || '';
+    // "resident" = accounts without an administrative role; otherwise filter by one role
+    const api = new URLSearchParams();
+    ['q', 'status', 'page'].forEach(k => { if (p(k)) api.set(k, p(k)); });
+    if (p('role') === 'resident') api.set('type', 'registered');
+    else if (p('role')) api.set('role', p('role'));
+    if (p('archived') === '1') api.set('archived', '1');
+    const data = await A.get(`/users?${api}`);
+    const ROLE_FILTER = [['', 'All roles'], ['resident', 'Residents only'], ['healthcare_admin', 'Administrator'], ['super_admin', 'Super Administrator']];
+    const roleNames = u => u.roles.filter(r => r !== 'registered_user' || u.roles.length === 1).map(r => esc(A.ROLE_NAMES[r] || r)).join(', ');
+    const isAdminRow = u => u.roles.some(r => r === 'super_admin' || r === 'healthcare_admin');
+    const fullName = u => [u.first_name, u.last_name === '-' ? '' : u.last_name].filter(Boolean).join(' ') || u.username || '(no name)';
     A.$('view').innerHTML = `
-      <div class="page-head"><h1>Registered users</h1></div>
-      <p class="muted small">Residents who created an account. Public registration always gives the Registered User role; you can grant administrative roles here or through access requests.</p>
+      <div class="page-head"><h1>Users</h1></div>
+      <p class="muted small">Every account in the database. Public registration always gives the Regular User role; only a Super Administrator can grant administrative roles.</p>
       <form id="uFilters" class="toolbar">
-        <input type="search" name="q" class="field" placeholder="Search name or email…" value="${esc(p('q'))}" />
-        <select name="status" class="field"><option value="">Any status</option>${Object.entries(People.STATUS).filter(([k]) => k !== 'invited').map(([k, l]) => `<option value="${k}" ${p('status') === k ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>
+        <input type="search" name="q" class="field" placeholder="Search name, username or email" aria-label="Search accounts" value="${esc(p('q'))}" />
+        <select name="role" class="field" aria-label="Role">${ROLE_FILTER.map(([k, l]) => `<option value="${k}" ${p('role') === k ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>
+        <select name="status" class="field" aria-label="Status"><option value="">Any status</option>${Object.entries(People.STATUS).map(([k, l]) => `<option value="${k}" ${p('status') === k ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>
+        <label class="inline"><input type="checkbox" name="archived" value="1" ${p('archived') === '1' ? 'checked' : ''} /> Include archived</label>
         <button class="btn btn-ghost">Apply</button>
       </form>
-      <p class="muted small">${data.total} account(s).</p>
-      <div class="table-wrap"><table class="data"><thead><tr><th>Name</th><th>Barangay</th><th>Status</th><th class="num">Saved</th><th>Joined</th><th>Last sign-in</th><th></th></tr></thead>
+      <p class="muted small">${data.total} account(s)</p>
+      <div class="table-wrap"><table class="data"><thead><tr><th>Name</th><th>Role</th><th>Status</th><th>Joined</th><th>Last sign-in</th><th></th></tr></thead>
       <tbody>${data.items.map(u => `<tr>
-        <td class="name-cell"><strong>${esc([u.first_name, u.last_name === '-' ? '' : u.last_name].filter(Boolean).join(' '))}</strong><small>${esc(u.email)}${u.pending_email ? ` ${Icon('arrow-right', { size: 12 })} ${esc(u.pending_email)} (pending)` : ''}</small></td>
-        <td>${esc(u.barangay || '—')}</td><td>${People.statusBadge(u.account_status)}</td><td class="num">${u.saved_count}</td>
+        <td class="name-cell"><strong>${esc(fullName(u))}</strong><small>${esc(u.email)}${u.pending_email ? ` ${Icon('arrow-right', { size: 12 })} ${esc(u.pending_email)} (pending)` : ''}</small></td>
+        <td>${roleNames(u)}</td>
+        <td>${u.archived_at ? '<span class="status">Archived</span>' : People.statusBadge(u.account_status)}</td>
         <td>${A.date(u.created_at)}</td><td>${A.datetime(u.last_login_at)}</td>
         <td class="row-actions">
+          <button class="btn btn-ghost" data-view="${u.id}">Details</button>
+          ${u.archived_at ? '' : `
           ${u.account_status === 'pending_verification' ? `<button class="btn btn-ghost" data-resend="${u.id}">Resend verification</button>` : ''}
-          ${u.account_status === 'active' ? `<button class="btn btn-ghost" data-status="${u.id}" data-to="suspended">Deactivate</button>` : ''}
-          ${u.account_status !== 'active' ? `<button class="btn btn-ghost" data-status="${u.id}" data-to="active">Activate</button>` : ''}
-          <button class="btn btn-ghost" data-edit="${u.id}">Roles…</button>
-          <button class="btn btn-ghost" data-delete="${u.id}">Delete</button></td></tr>`).join('') || '<tr><td colspan="7" class="muted">No accounts match.</td></tr>'}</tbody></table></div>
+          ${u.account_status === 'active' && u.id !== A.user.id ? `<button class="btn btn-ghost" data-status="${u.id}" data-to="suspended">Deactivate</button>` : ''}
+          ${['suspended', 'pending_verification'].includes(u.account_status) ? `<button class="btn btn-ghost" data-status="${u.id}" data-to="active">Activate</button>` : ''}
+          ${['active', 'pending_verification'].includes(u.account_status) ? `<button class="btn btn-ghost" data-sendreset="${u.id}">Email reset link</button>` : ''}
+          <button class="btn btn-ghost" data-edit="${u.id}">Roles</button>
+          ${u.id !== A.user.id ? `<button class="btn btn-ghost" data-delete="${u.id}">${isAdminRow(u) ? 'Archive' : 'Delete'}</button>` : ''}`}</td></tr>`).join('') || '<tr><td colspan="6" class="muted">No accounts match.</td></tr>'}</tbody></table></div>
       <div class="pager">${data.page > 1 ? '<button class="btn btn-ghost" data-page="-1">' + Icon('chevron-left', { size: 16 }) + ' Previous</button>' : ''}<span>Page ${data.page}</span>${data.page * data.pageSize < data.total ? '<button class="btn btn-ghost" data-page="1">Next ' + Icon('chevron-right', { size: 16 }) + '</button>' : ''}</div>`;
     const reload = () => People.users(query);
     const view = A.$('view');
@@ -65,11 +80,42 @@ const People = {
       try { await A.put(`/users/${u.id}`, People.payload(u, { account_status: to })); A.toast('Account updated.'); reload(); } catch (e) { A.toast(e.message); }
     });
     view.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => People.userForm(data.items.find(x => x.id === Number(b.dataset.edit)), data.roles, reload));
+    view.querySelectorAll('[data-view]').forEach(b => b.onclick = () => People.userDetails(data.items.find(x => x.id === Number(b.dataset.view))));
+    view.querySelectorAll('[data-sendreset]').forEach(b => b.onclick = async () => {
+      try { const r = await A.post(`/users/${b.dataset.sendreset}/send-reset`); A.toast(r.message); } catch (e) { A.toast(e.message); }
+    });
     view.querySelectorAll('[data-delete]').forEach(b => b.onclick = async () => {
       const u = data.items.find(x => x.id === Number(b.dataset.delete));
-      if (!(await A.confirm(`Permanently delete the account ${u.email}, with its profile and saved facilities? This cannot be undone.`, { danger: true, ok: 'Delete account' }))) return;
-      try { await A.del(`/users/${u.id}`); A.toast('Account deleted.'); reload(); } catch (e) { A.toast(e.message); }
+      const admin = isAdminRow(u);
+      const msg = admin ? `Archive the administrator account ${u.email}? It can no longer sign in. Its activity log entries are kept.`
+        : `Permanently delete the account ${u.email}, with its profile and saved facilities? This cannot be undone.`;
+      if (!(await A.confirm(msg, { danger: true, ok: admin ? 'Archive account' : 'Delete account' }))) return;
+      try { const r = await A.del(`/users/${u.id}`); A.toast(r.archived ? 'Account archived.' : 'Account deleted.'); reload(); } catch (e) { A.toast(e.message); }
     });
+  },
+
+  /** Read-only account summary (the API never sends password hashes or tokens) */
+  userDetails(u) {
+    const A = Admin, esc = A.esc;
+    const row = (k, v) => `<dt>${esc(k)}</dt><dd>${v}</dd>`;
+    const name = [u.first_name, u.last_name === '-' ? '' : u.last_name].filter(Boolean).join(' ');
+    A.modal(`<h2>Account details</h2>
+      <dl class="kv">
+        ${row('Account ID', String(u.id))}
+        ${row('Name', esc(name || '—'))}
+        ${row('Username', esc(u.username || '—'))}
+        ${row('Email', esc(u.email) + (u.pending_email ? ` (changing to ${esc(u.pending_email)})` : ''))}
+        ${row('Roles', u.roles.map(r => esc(A.ROLE_NAMES[r] || r)).join(', ') || '—')}
+        ${row('Status', u.archived_at ? `Archived ${A.datetime(u.archived_at)}` : esc(People.STATUS[u.account_status] || u.account_status))}
+        ${row('Email verified', u.email_verified_at ? A.datetime(u.email_verified_at) : 'No')}
+        ${row('Must change password', u.must_change_password ? 'Yes' : 'No')}
+        ${row('Barangay', esc(u.barangay || '—'))}
+        ${u.position_title || u.organization ? row('Position', esc([u.position_title, u.organization].filter(Boolean).join(', '))) : ''}
+        ${row('Saved facilities', String(u.saved_count))}
+        ${row('Created', A.datetime(u.created_at))}
+        ${row('Last sign-in', A.datetime(u.last_login_at))}
+      </dl>
+      <div class="modal-actions"><button class="btn btn-primary" data-close>Close</button></div>`);
   },
 
   /** Body for PUT /users/:id built from a list row */

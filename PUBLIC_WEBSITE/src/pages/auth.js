@@ -32,17 +32,6 @@
       try { const r = await Site.api('POST', '/api/auth/resend-verification', { email: lastEmail }); Site.status($('status'), r.message, true); }
       catch (err) { Site.status($('status'), err.message); }
     };
-    // Admin Demo (only when the server has a prepared demo database)
-    try {
-      const d = await Site.api('GET', '/api/demo/status');
-      if (d.enabled && d.ready) {
-        $('demoArea').classList.remove('hidden');
-        $('demoBtn').onclick = async () => {
-          Site.setBusy($('demoBtn'), true, 'Opening the demo…');
-          try { await Site.startDemo('super'); } catch (err) { Site.status($('status'), err.message); Site.setBusy($('demoBtn'), false); }
-        };
-      }
-    } catch { /* demo not available */ }
     $('email').focus();
   }
 

@@ -22,19 +22,16 @@ const DEFAULTS = {
   location_overlap_meters: 10, site_contact_email: '', public_notice: '', show_admin_names_publicly: false
 };
 
-// one cache per database (main / demo), so demo settings never leak into the real site
-const caches = new Map();
+let cache = null;
 
 async function all() {
-  const key = db.contextKey();
-  const hit = caches.get(key);
-  if (hit && Date.now() - hit.at < 30000) return hit.value;
+  if (cache && Date.now() - cache.at < 30000) return cache.value;
   const out = { ...DEFAULTS };
   try {
     const { rows } = await db.query('SELECT key, value FROM system_settings');
     for (const r of rows) if (r.key in SCHEMA) out[r.key] = r.value;
   } catch { /* table missing before migration 004: defaults */ }
-  caches.set(key, { value: out, at: Date.now() });
+  cache = { value: out, at: Date.now() };
   return out;
 }
 
@@ -78,8 +75,8 @@ async function update(changes, userId, client = db) {
       [key, JSON.stringify(v), userId]);
     applied[key] = v;
   }
-  caches.delete(db.contextKey());
+  cache = null;
   return applied;
 }
 
-module.exports = { all, get, publicSettings, update, SCHEMA, invalidate: () => caches.clear() };
+module.exports = { all, get, publicSettings, update, SCHEMA, invalidate: () => { cache = null; } };

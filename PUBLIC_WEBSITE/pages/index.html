@@ -23,17 +23,15 @@
     <section class="hero">
       <div class="container">
         <h1>Find the right healthcare in Lipa City</h1>
-        <p class="lead">Search a service such as <em>CT scan</em>, <em>anti-rabies vaccination</em>, or <em>hemodialysis</em> and see which verified public and private facilities offer it, where they are, and how to get there.</p>
+        <p class="lead">Search by service, facility name, or barangay to see which public and private facilities offer it, where they are, and how to get there.</p>
         <form class="hero-search" id="heroSearch" role="search">
           <label for="heroQ" class="skip-link">Search</label>
-          <input id="heroQ" name="q" type="search" placeholder="What do you need? e.g. ultrasound, dentist, Sabang" autocomplete="off" />
+          <input id="heroQ" name="q" type="search" placeholder="Service, facility, or barangay" autocomplete="off" />
           <button class="btn btn-primary" type="submit">Search</button>
         </form>
         <div class="hero-actions">
           <a class="btn btn-ghost" href="/map.html?near=1"><i data-icon="locate-fixed"></i> Facilities near me</a>
           <a class="btn btn-ghost" href="/map.html"><i data-icon="map"></i> Open the map</a>
-          <a class="btn btn-ghost" href="/directory.html"><i data-icon="list"></i> Facility directory</a>
-          <a class="btn btn-ghost" href="/services.html"><i data-icon="stethoscope"></i> Browse services</a>
         </div>
       </div>
     </section>
@@ -41,14 +39,14 @@
     <section class="section">
       <div class="container">
         <p class="notice"><i data-icon="info" data-size="16"></i> Service availability is based on periodically verified facility information, not real-time monitoring. <strong>Contact the facility before visiting.</strong> In an emergency, call <a href="tel:911"><strong>911</strong></a> or go to the nearest hospital emergency room.</p>
-        <div class="stats" id="stats" aria-live="polite"></div>
+        <p class="stats" id="stats" aria-live="polite"></p>
       </div>
     </section>
 
     <section class="section">
       <div class="container">
-        <h2>Popular services</h2>
-        <p class="lead">Facilities with verified information about each service.</p>
+        <h2>Services offered</h2>
+        <p class="lead">Services listed by at least one published facility. <a href="/services.html">See all services</a></p>
         <div id="popular"><p class="muted">Loading…</p></div>
       </div>
     </section>
@@ -61,16 +59,6 @@
       </div>
     </section>
 
-    <section class="section">
-      <div class="container">
-        <h2>How it works</h2>
-        <div class="steps">
-          <div class="step"><h3>Search a service or place</h3><p>Type what you need, or filter by facility type, barangay, ownership, and operating hours.</p></div>
-          <div class="step"><h3>Check verified details</h3><p>See services, hours, contact numbers, and when the information was last verified.</p></div>
-          <div class="step"><h3>Get directions</h3><p>Show the route by car or on foot from your location or a point you choose, or open it in Google Maps.</p></div>
-        </div>
-      </div>
-    </section>
 
     <section class="section" id="accountCta"></section>
   </main>

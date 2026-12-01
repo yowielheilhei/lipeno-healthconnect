@@ -153,8 +153,7 @@ function assembleRelation(members, precision = 5) {
 /* =========================================================
    Boundary layers (cached)
    ========================================================= */
-// one cache per database context (main / demo): a demo boundary upload never affects the real site
-const caches = new Map();
+const caches = new Map();   // 'database' or 'files' layers
 let forceFiles = false;
 
 function fileLayers() {
@@ -172,7 +171,7 @@ function fileLayers() {
 
 async function loadLayers() {
   const db = require('../models/db');
-  const key = forceFiles ? 'files' : db.contextKey();
+  const key = forceFiles ? 'files' : 'database';
   const hit = caches.get(key);
   if (hit && Date.now() - hit.at < 10 * 60 * 1000) return hit.layers;
   let layers = null;
@@ -198,7 +197,7 @@ async function loadLayers() {
   return layers;
 }
 
-function invalidate() { caches.delete(require('../models/db').contextKey()); }
+function invalidate() { caches.delete('database'); }
 function useFileLayers(on = true) { forceFiles = on; caches.clear(); }
 
 /**

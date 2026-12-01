@@ -18,17 +18,17 @@ facility images under `/uploads`, and no HTML pages.
 ```
 BACKEND/
 ├─ index.js             starts the HTTP server (port PORT)
-├─ app.js               Express app: headers, CORS, sessions, demo database switch, routes, /uploads
+├─ app.js               Express app: headers, CORS, sessions, routes, /uploads
 ├─ config.js            reads and validates .env (URLs of the three apps, CORS, cookies, database, mail)
 ├─ paths.js             folder locations (DATABASE_DIR, migrations, seeds, boundary files)
-├─ routes/              public.js · auth.js · demo.js · admin/ (dashboard, facilities, services, catalog, gis,
+├─ routes/              public.js · auth.js · ogc.js · admin/ (dashboard, facilities, services, catalog, gis,
 │                       users, settings, logs, transfer). Each route module holds its handlers (controllers)
 ├─ middleware/          auth.js (session user, roles, CSRF) · cors.js (allowed origins) · errors.js
-├─ models/              db.js (PostgreSQL pools, transactions, real vs. demo database per request)
+├─ models/              db.js (PostgreSQL pool and transactions)
 │                       facilities.js (facility data access, validation, workflow) · constants.js
-├─ services/            activity (audit log) · demo (Admin Demo data) · geo (boundaries, point-in-polygon)
+├─ services/            activity (audit log) · geo (boundaries, point-in-polygon)
 │                       mailer · settings · spatial (PostGIS / portable engine) · tokens · validate
-├─ scripts/             migrate, seed, backup, export-schema, create-admin, demo-setup, init-env, setup-sql,
+├─ scripts/             migrate, seed, backup, export-schema, create-admin, reset-password, list-accounts, e2e-check, init-env, setup-sql,
 │                       build-seed-data, verification-report
 ├─ tests/               unit.test.js (no database) · api.test.js (integration, real database)
 ├─ deploy/              nginx-api.conf (reverse proxy) · lipeno-api.service (systemd)
@@ -68,7 +68,7 @@ npm start
 ```
 
 The start-up log prints the API address, the two frontend addresses, the CORS origins, the spatial engine, email
-delivery, and the Admin Demo status. Then start the frontends ([PUBLIC_WEBSITE](../PUBLIC_WEBSITE/README.md),
+delivery. Then start the frontends ([PUBLIC_WEBSITE](../PUBLIC_WEBSITE/README.md),
 [ADMIN](../ADMIN/README.md)).
 
 ## Environment variables
@@ -80,12 +80,11 @@ All settings live in `BACKEND/.env` (never committed, never sent to a browser). 
 | `PORT` | Listening port (default 3000) |
 | `API_PUBLIC_URL` | This API's address as browsers reach it. Used for absolute image URLs |
 | `PUBLIC_WEBSITE_URL` | The PUBLIC_WEBSITE app. Used in verification, reset, and invitation email links |
-| `ADMIN_URL` | The ADMIN app. Administrators are redirected here after signing in, entering the demo, or accepting an invitation |
+| `ADMIN_URL` | The ADMIN app. Administrators are redirected here after signing in or accepting an invitation |
 | `CORS_ORIGINS` | Comma-separated exact origins allowed to call the API with cookies (default: the two URLs above) |
 | `COOKIE_SAMESITE` | `strict` (default) or `lax` when all apps share one registrable domain; `none` (HTTPS only) for unrelated domains |
 | `COOKIE_DOMAIN` | Optional. Leave empty so the cookie belongs to the API host only |
 | `DATABASE_URL`, `DATABASE_SSL` | Production PostgreSQL database (`DATABASE_SSL=true` for hosted databases that need TLS) |
-| `DEMO_DATABASE_URL`, `DEMO_ENABLED` | Separate Admin Demo database (must differ from `DATABASE_URL`). Empty turns the demo off |
 | `SESSION_SECRET` | 32+ random characters for signing the session cookie |
 | `SESSION_TTL_MINUTES`, `REMEMBER_ME_DAYS` | Idle session lifetime (administrators) and residents' "remember me" |
 | `ADMIN_USERNAME`, `ADMIN_EMAIL`, `ADMIN_FULL_NAME`, `ADMIN_INITIAL_PASSWORD` | First Super Administrator (created by `db:seed` if none exists; must change the password at first sign-in) |
@@ -102,13 +101,15 @@ All settings live in `BACKEND/.env` (never committed, never sent to a browser). 
 | `npm start` / `npm run dev` | Start the API (`dev` restarts on file changes) |
 | `npm test` | Unit tests, plus integration tests when the database is reachable |
 | `npm run env:init` | Create `.env` with generated secrets |
-| `npm run db:migrate` | Apply pending migrations from `DATABASE/migrations` to the real database (automatic backup before destructive ones), then to the demo database |
+| `npm run db:migrate` | Apply pending migrations from `DATABASE/migrations` (automatic backup before destructive ones) |
 | `npm run db:seed` | Load barangays, boundaries, the first Super Administrator, and research facilities as drafts (idempotent) |
 | `npm run db:setup` | migrate + seed |
 | `npm run db:schema` | Regenerate `DATABASE/schema.sql` (structure snapshot) |
 | `npm run db:backup` | `pg_dump` backup to `backups/` (keeps the 30 newest) |
 | `npm run db:setup-sql` | Write pgAdmin-friendly setup SQL into `DATABASE/setup/` |
-| `npm run demo:setup` | Migrate the Admin Demo database and reload its sample data |
+| `npm run admin:list [-- --all]` | List administrator accounts (or every account): id, name, email, role, status, created, last sign-in. Never prints passwords or tokens |
+| `npm run admin:reset-password -- --user <username or email>` | Issue a new temporary password for an existing account (printed once; must be changed at the next sign-in) |
+| `npm run e2e -- --admin <username or email>` | End-to-end check of the running system through the API (register, sign in, add, publish, update, archive). Asks for the password; deletes its test records afterwards |
 | `npm run admin:create -- --email e --first F --last L [--role super_admin\|healthcare_admin]` | Create an administrator (prints a temporary password once) |
 | `npm run data:build` / `npm run data:report` | Rebuild seed files from `DATABASE/research`; regenerate `docs/DATA-VERIFICATION.md` |
 
@@ -121,8 +122,6 @@ All settings live in `BACKEND/.env` (never committed, never sent to a browser). 
   Administrators can change only their assigned facilities. Hiding a button in the ADMIN app is never the protection.
 * **CORS** lets only the configured origins read responses or send cookies; writes from any other origin are refused.
 * **Cookies** are HttpOnly and SameSite (Secure in production), so scripts cannot read them and other sites cannot use them.
-* **Admin Demo isolation:** a demo session's requests run against `DEMO_DATABASE_URL` only (`db.runAs('demo')`), and
-  demo emails are never sent.
 
 ## Deployment
 

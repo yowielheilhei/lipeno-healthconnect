@@ -28,7 +28,7 @@ The public website, the admin dashboard, and this API are hosted separately (for
   `COOKIE_SAMESITE=none` only when the apps are on unrelated domains (HTTPS required).
 * **Browser calls** must use `credentials: 'include'`. Both frontends read the API address from their own `env.js`
   (`API_URL`).
-* **Redirects** in responses (`/auth/login`, `/auth/accept-invite`, `/demo/login`) are absolute `ADMIN_URL` addresses
+* **Redirects** in responses (`/auth/login`, `/auth/accept-invite`) are absolute `ADMIN_URL` addresses
   for administrators, or a path on the public website for residents.
 * **Images** are returned as absolute URLs (`{API_PUBLIC_URL}/uploads/<file>`) served with
   `Cross-Origin-Resource-Policy: cross-origin`, so both frontends can display them.
@@ -76,7 +76,7 @@ List entries include `scheduleExceptions` (current and upcoming holiday closures
 | Method | Path | Auth | Body | Description |
 |---|---|---|---|---|
 | GET | `/auth/csrf` | – | | `{ csrfToken }` |
-| GET | `/auth/session` | – | | `{ user \| null, csrfToken, registrationEnabled, publicNotice, demo, demoEnabled }`, used by every page header |
+| GET | `/auth/session` | – | | `{ user \| null, csrfToken, registrationEnabled, publicNotice }`, used by every page header |
 | POST | `/auth/register` | – | `{ first_name, last_name, email, password, confirm_password, barangay_id?, accept_terms }` | Creates a **Regular User** (never an administrator). With email verification on (the default), the account stays *pending verification* until the link is opened. 409 if the email is taken |
 | POST | `/auth/verify-email` | – | `{ token }` | Confirms a registration or an email change. Tokens are single-use and stored only as SHA-256 hashes |
 | POST | `/auth/resend-verification` | – | `{ email }` | Generic response (does not reveal whether the address exists) |
@@ -105,19 +105,6 @@ Passwords are hashed with bcrypt (cost 12).
 
 ---
 
-## 2a. Admin Demo (`/demo`)
-
-Available when `DEMO_DATABASE_URL` points to a prepared demo database (`npm run demo:setup`). A demo session runs
-**every** request against the demo database, so it cannot read or change real records, and emails are never sent.
-
-| Method | Path | Auth | Body | Description |
-|---|---|---|---|---|
-| GET | `/demo/status` | – | | `{ enabled, ready, active }` |
-| POST | `/demo/login` | – (CSRF) | `{ role: "super" \| "admin" }` | Passwordless sign-in as the demo Super Administrator or demo Administrator. The session ID is regenerated, and the session lasts 2 hours. Returns `{ csrfToken, redirect }` |
-| POST | `/demo/reset` | demo session, administrator | | Rebuilds the demo data (fictional facilities, demo accounts, reference lists copied from the real database). 403 for non-demo sessions |
-| POST | `/auth/logout` | demo session | | Leaves the demo |
-
-`/auth/me` includes `demo: true` for demo sessions.
 
 ## 3. Administration (`/admin`, administrators only)
 
@@ -238,7 +225,7 @@ example `hospital`, `flask-conical`), validated as `^[a-z0-9]+(-[a-z0-9]+)*$`. E
 ### Users and administrators (super only)
 | Method | Path | Description |
 |---|---|---|
-| GET | `/admin/users?type=administrators\|registered\|all&status=&q=&page=` | Accounts with roles, assigned facilities, and saved-facility counts |
+| GET | `/admin/users?type=administrators\|registered\|all&role=&status=&q=&archived=1&page=` | Accounts with roles, assigned facilities, and saved-facility counts. `role` (`super_admin`, `healthcare_admin`, `registered_user`) filters by one role; `archived=1` includes archived accounts. Never returns password hashes or tokens |
 | GET | `/admin/users/access-requests?status=pending\|approved\|rejected\|cancelled\|all` | Requests for administrative access |
 | POST | `/admin/users/access-requests/:id/approve` | `{ facility_ids?, notes? }`: grants Administrator and assigns facilities (defaults to the requested facility). The user is notified by email |
 | POST | `/admin/users/access-requests/:id/reject` | `{ notes }` (required) |

@@ -80,9 +80,7 @@ router.get('/session', async (req, res) => {
     user: user ? { id: user.id, fullName: user.fullName, firstName: user.firstName, email: user.email, roles: user.roles, isAdmin: user.isAdmin, mustChangePassword: user.mustChangePassword } : null,
     csrfToken: issueCsrfToken(req),
     registrationEnabled: s.registration_enabled,
-    publicNotice: s.public_notice || '',
-    demo: !!req.session.demo,                 // this browser is in the Admin Demo (sample data)
-    demoEnabled: config.demoEnabled
+    publicNotice: s.public_notice || ''
   });
 });
 

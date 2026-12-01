@@ -15,20 +15,20 @@
   }
   const services = meta.serviceCategories.flatMap(sc => sc.services);
   const covered = meta.barangays.filter(b => b.count > 0).length;
-  Site.$('stats').innerHTML = `
-    <div class="stat"><b>${meta.totals.facilities}</b><span>verified facilities on the map</span></div>
-    <div class="stat"><b>${covered}<small class="muted">/${meta.barangays.length}</small></b><span>barangays with mapped facilities</span></div>
-    <div class="stat"><b>${services.filter(s => s.count > 0).length}</b><span>services with verified providers</span></div>
-    <div class="stat"><b>${meta.categories.filter(c => c.count > 0).length}</b><span>facility types</span></div>`;
+  const n = meta.totals.facilities;
+  Site.$('stats').innerHTML = `<span><b>${n}</b> published facilit${n === 1 ? 'y' : 'ies'}</span>
+    <span><b>${covered}</b> of ${meta.barangays.length} barangays covered</span>
+    <span><b>${services.filter(s => s.count > 0).length}</b> services listed</span>`;
 
-  const popular = [...services].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name)).slice(0, 14);
-  Site.$('popular').innerHTML = popular.map(s =>
-    `<a class="chip-link" href="/map.html?service=${encodeURIComponent(s.code)}">${Icon(s.icon || 'stethoscope', { size: 16 })} ${esc(s.name)} <small>${s.count}</small></a>`).join('')
-    + (meta.totals.facilities === 0 ? '<p class="muted small">Facility records are being verified with the Lipa City Health Office and will appear here once published.</p>' : '');
+  // only services that a published facility actually offers, most widely available first
+  const offered = services.filter(s => s.count > 0).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name)).slice(0, 16);
+  Site.$('popular').innerHTML = offered.length
+    ? offered.map(s => `<a class="chip-link" href="/map.html?service=${encodeURIComponent(s.code)}">${Icon(s.icon || 'stethoscope', { size: 16 })} ${esc(s.name)} <small>${s.count}</small></a>`).join('')
+    : '<p class="muted">No facility has been published yet. Published facilities and their services appear here and on the map.</p>';
 
   Site.$('categories').innerHTML = meta.categories.map(c => `
     <a class="cat-tile" href="/directory.html?category=${encodeURIComponent(c.code)}">
-      <span class="card-icon" style="background:${esc(c.color)}" aria-hidden="true">${Icon(c.icon, { size: 20 })}</span>
+      <span class="card-icon" style="background:${esc(c.color)}" aria-hidden="true">${Icon(c.icon, { size: 16 })}</span>
       <span><strong>${esc(c.name)}</strong><span class="muted">${c.count} facilit${c.count === 1 ? 'y' : 'ies'}</span></span>
     </a>`).join('');
 

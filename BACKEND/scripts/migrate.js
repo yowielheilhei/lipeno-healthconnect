@@ -73,13 +73,6 @@ const skipBackup = process.argv.includes('--skip-backup');
     client.release();
     await pool.end();
   }
-  // keep the separate Admin Demo database on the same schema
-  const config = require('../config');
-  if (config.demoDatabaseUrl) {
-    console.log('Admin Demo database:');
-    const r = spawnSync(process.execPath, [__filename, '--skip-backup'], { stdio: 'inherit', env: { ...process.env, DATABASE_URL: config.demoDatabaseUrl, DEMO_DATABASE_URL: '' } });
-    if (r.status !== 0) console.error('Migrating the demo database failed (the real database was migrated). Run "npm run demo:setup" to rebuild it.');
-  }
 })().catch(err => {
   console.error(`Migration error: ${err.message}${err.position ? ` (SQL position ${err.position})` : ''}`);
   process.exit(1);

@@ -159,3 +159,9 @@ test('runtime config builds absolute API URLs from env.js', () => {
   assert.equal(CONFIG.adminUrl, 'https://admin.example.test');
   assert.equal(CONFIG.publicUrl, '');   // this app's own pages stay relative
 });
+
+test('there is no demo sign-in on the public website', () => {
+  for (const p of ['pages/login.html', 'src/pages/auth.js', 'components/site.js', 'src/app.js']) {
+    assert.ok(!/demo/i.test(fs.readFileSync(path.join(APP, p), 'utf8')), p + ' mentions a demo');
+  }
+});

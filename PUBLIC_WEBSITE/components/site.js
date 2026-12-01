@@ -40,8 +40,6 @@ const Site = {
       this.user = s.user;
       this.registrationEnabled = s.registrationEnabled;
       this.publicNotice = s.publicNotice;
-      this.demo = !!s.demo;
-      this.demoEnabled = !!s.demoEnabled;
     } catch { this.user = null; }
     if (this.user) await this.loadFavorites();
     return this.user;
@@ -134,20 +132,6 @@ const Site = {
     }
   },
 
-  /** Shown on every public page while this browser is in the Admin Demo */
-  demoBannerHtml() {
-    if (!this.demo) return '';
-    return `<div class="public-notice demo-notice" role="status">${Icon('flask-conical', { size: 16 })}
-      <span><strong>Demo Mode:</strong> you are viewing fictional sample data from the Admin Demo, not real facility information.</span>
-      <a href="${this.esc(this.adminHref())}">Back to the demo dashboard</a></div>`;
-  },
-
-  /** Signs in to the Admin Demo (separate demo database) and opens the dashboard */
-  async startDemo(role = 'super') {
-    const r = await this.api('POST', '/api/demo/login', { role });
-    location.href = r.redirect || this.adminHref();
-  },
-
   renderHeader(active) {
     const el = document.querySelector('[data-site-header]');
     if (!el) return;
@@ -165,7 +149,6 @@ const Site = {
           ${this.accountMenuHtml()}
         </div>
       </div>
-      ${this.demoBannerHtml()}
       ${this.publicNotice ? `<div class="public-notice" role="note">${Icon('megaphone', { size: 16 })} ${this.esc(this.publicNotice)}</div>` : ''}`;
     this.$('navToggle').onclick = () => {
       const open = this.$('siteNav').classList.toggle('open');

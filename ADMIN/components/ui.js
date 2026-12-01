@@ -406,7 +406,7 @@ const UI = {
       <div class="legend-row"><span class="legend-pin own-public" aria-hidden="true"></span>Public: round marker</div>
       <div class="legend-row"><span class="legend-pin own-private" aria-hidden="true"></span>Private: square marker</div>
       <p class="legend-title">Other symbols</p>
-      <div class="legend-row"><span class="legend-pin selected-demo" aria-hidden="true"></span>Selected facility (enlarged, ringed)</div>
+      <div class="legend-row"><span class="legend-pin selected-sample" aria-hidden="true"></span>Selected facility (enlarged, ringed)</div>
       <div class="legend-row"><span class="dot faded">${Icon('hospital', { size: 14 })}</span>Temporarily closed (grey)</div>
       <div class="legend-row"><span class="legend-cluster">5</span>Group of nearby facilities (click to zoom in)</div>
       <div class="legend-row"><span class="legend-user"></span>Your location</div>

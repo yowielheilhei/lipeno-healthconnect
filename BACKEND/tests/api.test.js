@@ -906,53 +906,17 @@ t('archive, restore, and delete keep the public map, search, dashboard, and acti
   assert.ok(own.length > 0 && own.every(r => r.actor === 'ZZ Test healthcare_admin'), 'Administrators see their own actions only');
 });
 
-t('Admin Demo runs on a separate database and never changes real records', async ctx => {
-  const status = (await client().get('/api/demo/status')).data;
-  if (!status.enabled || !status.ready) return ctx.skip('demo database not prepared (npm run demo:setup)');
-  const count = async () => (await db.query('SELECT COUNT(*)::int AS n FROM healthcare_facilities')).rows[0].n;
-  const usersBefore = (await db.query('SELECT COUNT(*)::int AS n FROM users')).rows[0].n;
-  const before = await count();
-
-  // a normal session cannot reset the demo
+t('there is no demo mode: demo endpoints are gone and sessions carry no demo flag', async () => {
+  for (const p of ['/api/demo/status', '/api/demo/login', '/api/demo/reset']) {
+    const c = client();
+    await c.csrfOnly();
+    const r = p.endsWith('status') ? await c.get(p) : await c.post(p, { role: 'super' });
+    assert.equal(r.status, 404, `${p} should not exist`);
+  }
+  const s = (await client().get('/api/auth/session')).data;
+  assert.ok(!('demo' in s) && !('demoEnabled' in s), 'session response has no demo fields');
   const sa = client();
   await sa.login(superUser);
-  assert.equal((await sa.post('/api/demo/reset', {})).status, 403);
-
-  const d = client();
-  await d.csrfOnly();
-  const login = await d.post('/api/demo/login', { role: 'super' });
-  assert.equal(login.status, 200, JSON.stringify(login.data));
-  const me = (await d.get('/api/auth/me')).data.user;
-  assert.equal(me.demo, true);
-  assert.ok(me.isSuper);
-  const demoList = (await d.get('/api/admin/facilities?pageSize=100')).data;
-  assert.ok(demoList.items.every(f => f.name.startsWith('Demo ')), 'the demo shows only demo records');
-
-  // create, edit, archive, and delete in the demo
-  const cat = (await d.get('/api/admin/catalog/facility-categories')).data.items.find(c => c.code === 'medical_clinic').id;
-  const made = await d.post('/api/admin/facilities', { name: 'Demo Test Clinic', category_id: cat, latitude: 13.9411, longitude: 121.1631 });
-  assert.equal(made.status, 201, JSON.stringify(made.data));
-  assert.equal((await d.put(`/api/admin/facilities/${made.data.id}`, { name: 'Demo Test Clinic Renamed', category_id: cat, latitude: 13.9411, longitude: 121.1631 })).status, 200);
-  assert.equal((await d.post(`/api/admin/facilities/${made.data.id}/workflow`, { action: 'archive', remarks: 'demo' })).status, 200);
-  assert.equal((await d.del(`/api/admin/facilities/${made.data.id}`, { confirm_code: made.data.code })).status, 200);
-  const made2 = await d.post('/api/admin/facilities', { name: 'Demo Leftover Clinic', category_id: cat });
-  assert.equal(made2.status, 201);
-
-  // the real database is untouched
-  assert.equal(await count(), before);
-  assert.equal((await db.query(`SELECT 1 FROM healthcare_facilities WHERE name LIKE 'Demo %'`)).rows.length, 0);
-  assert.equal((await db.query('SELECT COUNT(*)::int AS n FROM users')).rows[0].n, usersBefore);
-  // the public API of a normal visitor never sees demo records
-  const pub = (await client().get('/api/public/facilities')).data.facilities;
-  assert.ok(!pub.some(f => f.name.startsWith('Demo ')));
-
-  // reset restores the sample data, and the demo session stays signed in
-  const reset = await d.post('/api/demo/reset', {});
-  assert.equal(reset.status, 200, JSON.stringify(reset.data));
-  const after = (await d.get('/api/admin/facilities?pageSize=100&q=Leftover')).data;
-  assert.equal(after.total, 0);
-  assert.equal((await d.get('/api/auth/me')).status, 200);
-  // leaving the demo ends the session
-  assert.equal((await d.post('/api/auth/logout', {})).status, 200);
-  assert.equal((await d.get('/api/admin/dashboard')).status, 401);
+  const me = (await sa.get('/api/auth/me')).data.user;
+  assert.ok(!('demo' in me), 'account has no demo flag');
 });

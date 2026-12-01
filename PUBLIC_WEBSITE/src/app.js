@@ -36,7 +36,6 @@ const App = {
     const session = Site.loadSession();   // account + saved facilities (in parallel with the map data)
     await this.load();
     await session;
-    if (Site.demo) document.querySelector('.topbar').insertAdjacentHTML('afterend', Site.demoBannerHtml());
     this.renderAccountMenu();
     UI.renderSaved(this.all, this.refPoint());
     if (this.selectedCode && this.details.get(this.selectedCode)) UI.openDetail(this.details.get(this.selectedCode), this.refPoint(), this.meta.staleAfterDays);
@@ -77,6 +76,7 @@ const App = {
       <a role="menuitem" href="/directory.html">${Icon('list', { size: 16 })} Facility directory</a>
       <a role="menuitem" href="/services.html">${Icon('stethoscope', { size: 16 })} Healthcare services</a>
       <a role="menuitem" href="/about.html">${Icon('info', { size: 16 })} About</a>
+      <button role="menuitem" type="button" data-theme-toggle>${Icon('sun-moon', { size: 16 })} Light / dark theme</button>
       <hr>
       ${u ? `<a role="menuitem" href="/profile.html">${Icon('user', { size: 16 })} My profile</a>
              <a role="menuitem" href="/saved.html">${Icon('bookmark', { size: 16 })} Saved facilities</a>
@@ -87,6 +87,7 @@ const App = {
     this.$('mapAccountBtn').innerHTML = u ? Utils.escape((u.firstName || u.email || '?').charAt(0).toUpperCase()) : Icon('user');
     const lo = this.$('mapAccountMenu').querySelector('[data-logout]');
     if (lo) lo.onclick = () => Site.logout();
+    this.$('mapAccountMenu').querySelector('[data-theme-toggle]').onclick = () => this.setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
   },
 
   async load() {

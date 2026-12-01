@@ -31,11 +31,7 @@ services:
         value: none
       - key: DATABASE_SSL
         value: "true"
-      - key: DEMO_ENABLED
-        value: "true"
       - key: SESSION_SECRET
         generateValue: true
       - key: DATABASE_URL
-        sync: false
-      - key: DEMO_DATABASE_URL
         sync: false

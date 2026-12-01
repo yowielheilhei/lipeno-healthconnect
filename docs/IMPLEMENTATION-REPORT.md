@@ -1,5 +1,60 @@
 # Implementation reports
 
+## Round 5: UI/UX refinement, demo removal, functional testing (2026-12-01)
+
+How to run and test it yourself: [LOCAL-TESTING.md](LOCAL-TESTING.md).
+
+### Removed demonstration features
+* **Admin Demo** (passwordless "Admin Demo: Super Administrator / Administrator" sign-in on both sign-in pages, Demo
+  Mode badge and banners, **Reset demo data**, the separate demo database switch). Deleted `BACKEND/routes/demo.js`,
+  `BACKEND/services/demo.js`, `BACKEND/scripts/demo-setup.js`, the `demo:setup` script, the per-request database
+  switch in `models/db.js` (one pool now), demo caches in settings/spatial/geo, demo email capture in the mailer,
+  `DEMO_DATABASE_URL` / `DEMO_ENABLED` from the configuration, `.env.example` and `render.yaml`.
+* Unused browser-storage "saved facilities" helpers (saving already required an account and the database).
+* No mock API responses, placeholder facilities, random coordinates, hard-coded markers, or simulated statistics
+  were found in the code: dashboard numbers, lists and the map read the database. The 138 facility records are
+  real places (OpenStreetMap research, all drafts) and were kept.
+
+### User management
+* Users page lists **every account** with search, **role filter** (residents, Administrator, Super Administrator),
+  status filter, **include archived**, a read-only **Details** view (ID, name, username, email, roles, status, email
+  verification, created, last sign-in), activate/deactivate, email reset link, roles, delete (residents) or archive
+  (administrators). API: `role` and `archived` filters on `GET /api/admin/users`.
+* Command line: `npm run admin:list`, `npm run admin:reset-password -- --user …` (temporary password, printed once,
+  must be changed), alongside `npm run admin:create`.
+
+### Database
+* Audit (read-only queries): primary keys on every table; no orphaned roles or profiles; no duplicate emails or
+  facility names; coordinates in range and inside the boundary; PostGIS points in sync with latitude/longitude; no
+  published facility without a location. Found: two foreign keys without an index → `015_map_layer_indexes.sql`.
+  Expired sessions and tokens are purged by the running server (every 15 minutes / 6 hours).
+* 117 facilities have no ownership type because the source did not say; they are left blank rather than guessed.
+
+### Interface
+* One shape system: 6 px corners on controls, panels and tables, 8 px on dialogs; no pill-shaped buttons, inputs or
+  tags; borders instead of card shadows (shadows only on menus, dialogs and popups); no gradients or hover lifts.
+* Home page: plain header, shorter text, two actions, a one-line summary instead of four big-number cards, "Services
+  offered" listing only services a published facility offers, compact facility-type list; generic "How it works"
+  section removed.
+* Dashboard: neutral stat cards, flat quick actions, tables with a light header row; table action cells fixed (a
+  `display:flex` on `<td>` broke row borders and column widths); sidebar horizontal scrollbar removed.
+* Phones: data tables stack into labelled rows (labels copied from the column headings), full-width filters, 36 px
+  table buttons, a working home search box (it collapsed to 24 px), larger "Show password" buttons, and a map header
+  that keeps the search box usable (About and theme moved into the menu below 520 px).
+* Checked at 360, 390, 430, 768, 1024, 1280, 1440 and 1920 px: no horizontal page overflow and nothing past the
+  screen edge on the public pages and the admin pages listed in [TESTING.md](TESTING.md).
+
+### Functional testing
+`npm run e2e` (new) runs the 17-step workflow through the API; all checks passed. The same workflow was also done
+through the admin screens and the public map in the browser. Data survived a restart of the API and both apps.
+Test records were deleted afterwards (database back to 138 drafts and the same three accounts).
+
+### Not done in this round
+* Nothing was committed, pushed or deployed. The live site (Render/Netlify/Neon) still runs the previous version;
+  deploy after the security review. Its `DEMO_DATABASE_URL` setting and the Neon `lipeno_healthconnect_demo`
+  database become unused once this version is deployed; migration 015 must then be run against Neon.
+* No real email server: verification and reset emails go to the local outbox.
+
 ## Round 4: Web GIS standards and functionality (2026-11-29)
 
 Full technical description and the standards conformance checklist: [GIS.md](GIS.md). Test results: [TESTING.md](TESTING.md).

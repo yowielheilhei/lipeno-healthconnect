@@ -42,9 +42,6 @@ const config = {
   cookieDomain: env.COOKIE_DOMAIN || undefined,
   databaseUrl: required('DATABASE_URL'),
   databaseSsl: env.DATABASE_SSL === 'true',
-  // separate database with sample data for the "Admin Demo"; demo sessions never touch DATABASE_URL
-  demoDatabaseUrl: env.DEMO_DATABASE_URL || null,
-  demoEnabled: !!env.DEMO_DATABASE_URL && env.DEMO_ENABLED !== 'false',
   sessionSecret: required('SESSION_SECRET'),
   sessionTtlMinutes: Number(env.SESSION_TTL_MINUTES) || 120,
   rememberMeDays: Number(env.REMEMBER_ME_DAYS) || 30,
@@ -79,9 +76,6 @@ const config = {
   pgDumpPath: env.PG_DUMP_PATH || 'pg_dump'
 };
 
-if (config.demoDatabaseUrl && config.demoDatabaseUrl === config.databaseUrl) {
-  throw new Error('DEMO_DATABASE_URL must point to a different database than DATABASE_URL (demo data is kept separate).');
-}
 if (!['strict', 'lax', 'none'].includes(cookieSameSite)) {
   throw new Error('COOKIE_SAMESITE must be "strict", "lax", or "none".');
 }

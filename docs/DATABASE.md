@@ -24,16 +24,12 @@ Migrations live in `DATABASE/migrations/` and are applied in order by `npm run d
 | `012_postgis_geometry.sql` | *requires PostGIS.* Planar companions: `facility_locations.geom` (generated Point), `barangays.boundary_geometry`, `city_boundaries.boundary_geometry` (trigger-synced, `ST_MakeValid`), GiST indexes, and the `health_district_boundaries` view (`ST_Union`). Used for bbox (`ST_Intersects`), areas and simplification (`ST_Transform` to EPSG:32651). Rollback `012_down.sql` |
 | `013_geojson_coordinate_source.sql` | Coordinate source `geojson_import` |
 | `014_empty_boundaries.sql` | Data correction: two barangay boundaries that were empty MultiPolygons (Bolbok, Lodlod) become NULL; usable boundaries 30 of 72 |
+| `015_map_layer_indexes.sql` | Indexes on `map_layers.created_by` and `updated_by`, the two foreign keys to `users` that had none (2026-12-01 audit) |
 
-## Real data and demo data
+## One database
 
-The **Admin Demo** uses a second database (`DEMO_DATABASE_URL`, e.g. `lipeno_healthconnect_demo`) with the same
-schema. `BACKEND/models/db.js` chooses the database per request: requests of a demo session run inside `runAs('demo')`, so
-every `query()` and `tx()` of that request goes to the demo database, and caches (settings, boundary layers, spatial
-engine) are kept separately per database. The demo data is rebuilt by `BACKEND/services/demo.js` (`npm run demo:setup`,
-or **Reset demo data**). It empties the demo database, copies the reference lists read-only from the real database,
-and adds demo accounts and fictional sample facilities. A guard refuses to run when both URLs point to the same
-database, and the server refuses to start with identical URLs. `npm run db:migrate` migrates both databases.
+All data lives in the database `DATABASE_URL` points to. There is no demo or sample database: the Admin Demo and
+its sample data were removed on 2026-12-01. `BACKEND/models/db.js` holds a single connection pool.
 
 Migration file headers:
 

@@ -17,11 +17,13 @@
     "db:backup": "node scripts/backup.js",
     "db:schema": "node scripts/export-schema.js",
     "admin:create": "node scripts/create-admin.js",
+    "admin:reset-password": "node scripts/reset-password.js",
+    "admin:list": "node scripts/list-accounts.js",
     "data:build": "node scripts/build-seed-data.js",
     "data:report": "node scripts/verification-report.js",
     "db:setup-sql": "node scripts/setup-sql.js",
-    "demo:setup": "node scripts/demo-setup.js",
-    "test": "node --test tests/"
+    "test": "node --test tests/",
+    "e2e": "node scripts/e2e-check.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.2",

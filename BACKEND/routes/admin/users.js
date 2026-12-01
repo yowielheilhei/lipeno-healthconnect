@@ -76,6 +76,8 @@ router.get('/', async (req, res) => {
   if (type === 'administrators') where.push(`EXISTS (SELECT 1 FROM user_roles x JOIN roles y ON y.id = x.role_id WHERE x.user_id = u.id AND y.code IN ('super_admin','healthcare_admin'))`);
   if (type === 'registered') where.push(`NOT EXISTS (SELECT 1 FROM user_roles x JOIN roles y ON y.id = x.role_id WHERE x.user_id = u.id AND y.code IN ('super_admin','healthcare_admin'))`);
   if (req.query.status) add('u.account_status = ?', v.oneOf(req.query.status, 'Status', ['pending_verification', 'active', 'suspended', 'invited']));
+  if (req.query.role) add('EXISTS (SELECT 1 FROM user_roles x JOIN roles y ON y.id = x.role_id WHERE x.user_id = u.id AND y.code = ?)',
+    v.oneOf(req.query.role, 'Role', [ROLES.SUPER, ROLES.HEALTHCARE, ROLES.REGISTERED]));
   if (req.query.q) add(`(u.email ILIKE ? OR u.username ILIKE ? OR p.first_name ILIKE ? OR p.last_name ILIKE ?)`, `%${String(req.query.q).slice(0, 100).replace(/[%_\\]/g, '\\$&')}%`);
   const page = v.int(req.query.page, 'Page', { min: 1 }) || 1;
   const pageSize = 50;

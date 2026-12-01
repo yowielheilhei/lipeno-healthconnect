@@ -35,8 +35,7 @@ async function loadUser(req) {
     positionTitle: u.position_title, organization: u.organization,
     roles: u.roles, isSuper, isHealthcare, isAdmin: isSuper || isHealthcare,
     mustChangePassword: u.must_change_password, emailVerifiedAt: u.email_verified_at,
-    createdAt: u.created_at, lastLoginAt: u.last_login_at,
-    demo: db.isDemo()   // signed in through "Admin Demo": everything happens in the demo database
+    createdAt: u.created_at, lastLoginAt: u.last_login_at
   };
 }
 

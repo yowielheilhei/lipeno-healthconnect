@@ -29,7 +29,7 @@ const Admin = {
 
   /* ---------- API ---------- */
   /** "/auth/…" → {API}/api/auth/…, everything else → {API}/api/admin/… (API = API_URL in .env, the shared BACKEND) */
-  apiUrl(url) { return CONFIG.apiUrl(url.startsWith('/auth/') || url.startsWith('/demo/') ? `/api${url}` : `/api/admin${url}`); },
+  apiUrl(url) { return CONFIG.apiUrl(url.startsWith('/auth/') ? `/api${url}` : `/api/admin${url}`); },
 
   async api(method, url, body, { form = false } = {}) {
     // the API is a separate origin; 'include' sends the session cookie (CORS allows only the configured origins)
@@ -84,29 +84,7 @@ const Admin = {
     this.hideScreens();
     this.$('loginView').classList.remove('hidden');
     try { this.csrf = (await fetch(CONFIG.apiUrl('/api/auth/csrf'), { credentials: 'include' }).then(r => r.json())).csrfToken; } catch {}
-    // "Admin Demo" buttons only when the server has a prepared demo database
-    try {
-      const d = await fetch(CONFIG.apiUrl('/api/demo/status'), { credentials: 'include' }).then(r => r.json());
-      this.$('demoBox').classList.toggle('hidden', !(d.enabled && d.ready));
-    } catch { this.$('demoBox').classList.add('hidden'); }
     setTimeout(() => this.$('loginUser').focus(), 50);
-  },
-
-  async startDemo(role, btn) {
-    const err = this.$('demoError');
-    err.textContent = '';
-    btn.disabled = true;
-    const label = btn.innerHTML;
-    btn.innerHTML = `${Icon('loader-circle', { cls: 'spin' })} Opening the demo…`;
-    try {
-      const r = await this.api('POST', '/demo/login', { role });
-      this.csrf = r.csrfToken;
-      this.user = (await this.get('/auth/me')).user;
-      location.hash = '#/dashboard';
-      await this.enterApp();
-    } catch (ex) { err.textContent = ex.message; }
-    btn.disabled = false;
-    btn.innerHTML = label;
   },
 
   showChangePassword() {
@@ -123,10 +101,6 @@ const Admin = {
       return;
     }
     this.$('appView').classList.remove('hidden');
-    const demo = !!this.user.demo;
-    this.$('demoBanner').classList.toggle('hidden', !demo);
-    this.$('demoBadge').classList.toggle('hidden', !demo);
-    document.body.classList.toggle('is-demo', demo);
     const roles = this.user.roles.filter(r => r !== 'registered_user').map(r => this.ROLE_NAMES[r] || r).join(', ');
     const name = this.user.fullName || this.user.email;
     this.$('whoami').innerHTML = `<strong>${this.esc(name)}</strong><span>${this.esc(roles)}</span><small>${this.esc(this.user.email)}</small>`;
@@ -183,7 +157,6 @@ const Admin = {
   async logout() {
     try { await this.post('/auth/logout', {}); } catch {}
     this.user = null;
-    document.body.classList.remove('is-demo');
     location.hash = '';
     this.showLogin();
   },
@@ -208,6 +181,17 @@ const Admin = {
   /* ---------- router ---------- */
   routes: [],
   on(pattern, handler) { this.routes.push({ pattern, handler }); },
+  /** Copies each column heading into data-label on the cells of every data table (used by the stacked phone layout) */
+  labelTables() {
+    document.querySelectorAll('table.data').forEach(t => {
+      const heads = [...t.querySelectorAll('thead th')].map(th => th.textContent.trim());
+      if (!heads.length) return;
+      t.querySelectorAll('tbody tr').forEach(tr => [...tr.children].forEach((td, i) => {
+        if (!td.hasAttribute('data-label') && !td.hasAttribute('colspan') && heads[i]) td.setAttribute('data-label', heads[i]);
+      }));
+    });
+  },
+
   async route() {
     if (!this.user || !this.user.isAdmin) return;
     if (window.Editor && Editor.dirty && !(await this.confirm('You have unsaved changes in the facility editor. Leave without saving?'))) {
@@ -373,21 +357,13 @@ const Admin = {
       } catch (ex) { err.textContent = ex.message; }
     });
     document.querySelectorAll('[data-logout]').forEach(b => b.onclick = () => this.logout());
-    document.querySelectorAll('[data-demo-role]').forEach(b => b.onclick = () => this.startDemo(b.dataset.demoRole, b));
-    this.$('demoResetBtn').onclick = async () => {
-      if (!(await this.confirm('Restore the original demo data? Every change made in the demo (by anyone using it) is discarded. Real records are not affected.', { ok: 'Reset demo data' }))) return;
-      const b = this.$('demoResetBtn');
-      b.disabled = true;
-      try {
-        const r = await this.post('/demo/reset', {});
-        if (window.Editor) Editor.dirty = false;
-        await this.loadLookups();
-        this.toast(r.message);
-        location.hash = '#/dashboard';
-        this.route();
-      } catch (e) { this.toast(e.message); }
-      b.disabled = false;
-    };
+    // small screens stack table rows; each cell is labelled with its column heading (see admin.css)
+    let labelQueued = false;
+    new MutationObserver(() => {
+      if (labelQueued) return;
+      labelQueued = true;
+      requestAnimationFrame(() => { labelQueued = false; this.labelTables(); });
+    }).observe(document.body, { childList: true, subtree: true });
     this.$('btnTheme').onclick = () => this.setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
     this.$('btnNav').onclick = () => this.setNav(!this.$('adminNav').classList.contains('open'));
     this.$('navScrim').onclick = () => this.setNav(false);

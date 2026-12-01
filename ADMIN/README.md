@@ -10,7 +10,6 @@ privileges of its own.
 | Area | What it does |
 |---|---|
 | Sign-in | Email or username and password, forced password change at first sign-in, "no access" screen for non-administrators, links to the public website's password reset |
-| **Admin Demo** | "Admin Demo: Super Administrator / Administrator" buttons open the full dashboard on the separate demo database. Demo Mode badge and banner, **Reset demo data**, **Exit demo** |
 | Dashboard | Totals (facilities, public/private, active/archived, categories, services), charts, quick actions, recently added and updated facilities, recent activity, people (Super Administrator) or my facilities (Administrator) |
 | Facilities | Search, filter, sort; **View**, **Edit**, **Archive**, **Restore**, **Delete** (Super Administrator, typed confirmation); Archived Facilities page; verification queue; bulk actions |
 | Facility editor | General information, categories, ownership, address, contacts, weekly hours, holiday exceptions, services, images, sources, duplicate detection, preview |
@@ -64,7 +63,7 @@ cd ADMIN
 npm run dev
 ```
 
-Open <http://localhost:5174/>. Sign in with an administrator account, or choose **Admin Demo**.
+Open <http://localhost:5174/>. Sign in with an administrator account (see [docs/LOCAL-TESTING.md](../docs/LOCAL-TESTING.md) for the first sign-in and password resets).
 
 ## Build, preview, test
 

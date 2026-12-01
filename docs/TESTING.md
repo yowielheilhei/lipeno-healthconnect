@@ -1,5 +1,20 @@
 # Testing documentation
 
+## 2026-12-01: demo removal, UI refinement, end-to-end test
+
+| Suite | Result |
+|---|---|
+| `BACKEND` `npm test` (PostgreSQL 18.6 + PostGIS 3.7.0, migrations 001–015) | **63 passed, 0 failed** (the demo test was replaced by a check that the demo endpoints are gone) |
+| `PUBLIC_WEBSITE` `npm test` | **11 passed, 0 failed** |
+| `ADMIN` `npm test` | **6 passed, 0 failed** |
+| `BACKEND` `npm run e2e` against the running API | **20 of 20 checks passed**: register (2), account in database with Regular User role (3), administrator activates it (3b), resident sign-in and profile (4, 4b), search (5), administrator sign-in (7), add facility (8), exact coordinates in the row and the PostGIS point (9, 9b), services and barangay (10), verify and publish (11), public list and service search (12), marker at the coordinates and nearby search (13), update name/services/coordinates (14), moved facility re-verified (14b), public data updated (15), archive (16), gone from list, markers, profile and service search (17), dashboard count = database count (D) |
+| Browser, admin screens | Add facility, enter coordinates, add a service, save, submit, verify & publish (server error shown as is when operational status was missing), archive. Marker on the public map at 13.940512, 121.162733; after archiving, no marker and "Facility not found or not published" |
+| Persistence | API, public website and admin restarted; all records still present |
+| Layouts (`tests/layout-check.js`) | Public: home, map, directory, services, privacy, sign-in, register at 360/390/430/768/1024/1440/1920. Admin: dashboard, facilities, add facility, users, services, logs, settings, coordinates at 360/768/1024/1440/1920. No horizontal overflow or off-screen elements after the fixes |
+
+Not covered: real email delivery (no SMTP configured), Safari and Firefox (tested in the Chromium-based app browser),
+the live hosted site (this version is not deployed).
+
 ## GIS validation (2026-11-29, fourth round)
 
 | Suite | Result |

@@ -2,7 +2,7 @@
   "name": "lipeno-healthconnect-admin",
   "version": "3.0.0",
   "private": true,
-  "description": "Lipeño HealthConnect administrative dashboard: facilities, GIS coordinates, services, categories, users, roles, activity logs, settings, and the Admin Demo",
+  "description": "Lipeño HealthConnect administrative dashboard: facilities, GIS coordinates, services, categories, users, roles, activity logs, and settings",
   "engines": {
     "node": ">=20"
   },

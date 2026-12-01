@@ -55,15 +55,6 @@ app.use(session({
   }
 }));
 
-/* ---------- Admin Demo: a demo session's requests use the separate demo database ---------- */
-app.use((req, res, next) => {
-  if (req.session && req.session.demo) {
-    if (!config.demoEnabled) { req.session.demo = false; req.session.user = null; return next(); }
-    return db.runAs('demo', next);
-  }
-  next();
-});
-
 /* ---------- API ---------- */
 app.get('/', (req, res) => res.json({
   name: 'Lipeño HealthConnect API',
@@ -78,7 +69,6 @@ app.get('/api/health', async (req, res) => {
 });
 app.use('/api/public', require('./routes/public'));
 app.use('/api/auth', require('./routes/auth'));
-app.use('/api/demo', require('./routes/demo'));
 app.use('/api/admin', require('./routes/admin'));
 app.use('/api/ogc', require('./routes/ogc'));   // OGC API - Features (public, read-only)
 app.use('/api', notFound);

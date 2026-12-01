@@ -98,7 +98,7 @@ const CONFIG = {
   ],
 
   routing: {
-    // Public OSRM servers (free, fine for a capstone demo; self-host OSRM for heavy production use).
+    // Public OSRM servers (free, rate-limited; self-host OSRM for heavy production use).
     // Each mode lists endpoints tried in order.
     driving: [
       'https://routing.openstreetmap.de/routed-car/route/v1/driving',

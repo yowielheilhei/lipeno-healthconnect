@@ -19,8 +19,6 @@ administrative interface.
 | `/profile.html`, `/saved.html` | Profile, saved facilities, administrative access requests, account deletion |
 | `/about.html`, `/privacy.html`, `/terms.html` | Information pages |
 
-The **Admin Demo** button on the sign-in page starts a demo session and opens the ADMIN app. While the browser is in
-the demo, every page shows a Demo Mode banner and the fictional demo data.
 
 ## Folder layout
 
@@ -50,7 +48,7 @@ generated from `.env`.
 | Variable | Default | Purpose |
 |---|---|---|
 | `API_URL` | `http://localhost:3000` | The shared BACKEND API |
-| `ADMIN_URL` | `http://localhost:5174` | The ADMIN app ("Administrator sign-in", "Admin dashboard" links, demo banner) |
+| `ADMIN_URL` | `http://localhost:5174` | The ADMIN app ("Administrator sign-in", "Admin dashboard" links) |
 | `PORT` | `5173` | Dev/preview server port |
 
 Environment variables override `.env`, and `--env-file <file>` picks another file. Only `API_URL` and `ADMIN_URL`

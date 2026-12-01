@@ -17,7 +17,7 @@ References: [OGC API - Features](https://www.ogc.org/standards/ogcapi-features/)
 ```
 PUBLIC_WEBSITE (Leaflet map, static)  ─┐                         ┌─ PostgreSQL 18 + PostGIS 3.7 (production)
                                        ├─ HTTPS ─ BACKEND API ───┤
-ADMIN (Leaflet GIS tools, static)     ─┘   /api/public/gis/*     └─ PostgreSQL + PostGIS (Admin Demo, separate)
+ADMIN (Leaflet GIS tools, static)     ─┘   /api/public/gis/*                                       
                                            /api/ogc/*  (OGC API - Features)
                                            /api/admin/gis/*, /api/admin/transfer/* (authorised)
 External: OSM / Esri / OpenTopoMap tiles, administrator-added WMS / WMTS / XYZ overlays, OSRM routing, Nominatim (admin, via API)

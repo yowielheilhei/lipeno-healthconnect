@@ -22,7 +22,6 @@ function getTransport() {
 }
 
 const sent = []; // memory transport (tests)
-const demoSent = []; // Admin Demo: messages are never delivered, only kept here (last 50)
 
 function layout(title, bodyHtml) {
   return `<!doctype html><html><body style="font-family:Segoe UI,Roboto,Arial,sans-serif;background:#f4f7f8;margin:0;padding:24px;color:#11181c">
@@ -39,11 +38,6 @@ const button = (url, label) => `<p style="margin:20px 0"><a href="${esc(url)}" s
 /** Sends one message; never throws for delivery problems in development (logs instead) */
 async function send({ to, subject, text, html, link }) {
   const message = { from: config.mail.from, to, subject, text, html };
-  if (require('../models/db').isDemo()) {          // demo sessions never send real email
-    demoSent.push({ to, subject, link, at: new Date().toISOString() });
-    if (demoSent.length > 50) demoSent.shift();
-    return { ok: true, demo: true };
-  }
   if (config.mail.transport === 'memory') { sent.push({ ...message, link }); return { ok: true }; }
   try {
     const info = await getTransport().sendMail(message);
@@ -131,4 +125,4 @@ const templates = {
   }
 };
 
-module.exports = { send, templates, sent, demoSent, transportName: () => (require('../models/db').isDemo() ? 'demo (not delivered)' : config.mail.transport) };
+module.exports = { send, templates, sent, transportName: () => config.mail.transport };
