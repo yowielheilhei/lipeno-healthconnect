@@ -44,7 +44,7 @@ Only `BACKEND/.env` holds secrets. Copy `BACKEND/.env.example` to `BACKEND/.env`
 | `API_PUBLIC_URL`, `PUBLIC_WEBSITE_URL`, `ADMIN_URL` | yes | `http://localhost:3000`, `http://localhost:5173`, `http://localhost:5174` |
 | `CORS_ORIGINS` | yes | `http://localhost:5173,http://localhost:5174` |
 | `ADMIN_USERNAME`, `ADMIN_EMAIL`, `ADMIN_INITIAL_PASSWORD` | first setup | The first Super Administrator, created by `npm run db:seed` |
-| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM` | optional | Real email. Without them, emails are saved in `BACKEND/storage/mail-outbox` and their links are printed in the API terminal |
+| `GMAIL_CLIENT_ID`, `GMAIL_CLIENT_SECRET`, `GMAIL_REFRESH_TOKEN`, `MAIL_FROM` | optional | Real email through the Gmail API (set up with `npm run mail:gmail-auth`, see [DEPLOYMENT.md](DEPLOYMENT.md) section 8). `SMTP_*` also works where SMTP ports are open. Without either, emails are saved in `BACKEND/storage/mail-outbox` and their links are printed in the API terminal |
 | `DATABASE_SSL` | hosted databases | `true` for Neon and similar |
 
 `PUBLIC_WEBSITE/.env` and `ADMIN/.env` hold only addresses (`API_URL`, and the other app's address); the defaults
@@ -89,7 +89,7 @@ Public registration always creates a Regular User; only a Super Administrator ca
 
 ## 4. Email verification without an email server
 
-`require_email_verification` is on (Admin → Settings). Without SMTP settings, a new resident account stays
+`require_email_verification` is on (Admin → Settings). Without email settings, a new resident account stays
 "Email not verified" until one of these happens:
 
 * open the verification link printed in the API terminal (also saved as an `.eml` file in

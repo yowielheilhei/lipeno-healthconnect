@@ -1,6 +1,7 @@
 /* ============================================================
    mailer.js — account emails (verification, password reset,
    invitations, notices).
+     gmail   real delivery through the Gmail API (HTTPS), see services/gmail.js
      smtp    real delivery through the SMTP server in .env
      outbox  development: each message saved as an .eml file in
              storage/mail-outbox and its link printed in the console
@@ -41,6 +42,7 @@ async function send({ to, subject, text, html, link }) {
   if (config.mail.transport === 'memory') { sent.push({ ...message, link }); return { ok: true }; }
   try {
     const info = await getTransport().sendMail(message);
+    if (config.mail.transport === 'gmail') await require('./gmail').sendRaw(info.message);
     if (config.mail.transport === 'outbox') {
       fs.mkdirSync(config.mail.outboxDir, { recursive: true });
       const file = path.join(config.mail.outboxDir, `${new Date().toISOString().replace(/[:.]/g, '-')}-${String(to).replace(/[^a-z0-9@._-]/gi, '_')}.eml`);

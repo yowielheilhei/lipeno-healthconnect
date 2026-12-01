@@ -88,7 +88,7 @@ All settings live in `BACKEND/.env` (never committed, never sent to a browser). 
 | `SESSION_SECRET` | 32+ random characters for signing the session cookie |
 | `SESSION_TTL_MINUTES`, `REMEMBER_ME_DAYS` | Idle session lifetime (administrators) and residents' "remember me" |
 | `ADMIN_USERNAME`, `ADMIN_EMAIL`, `ADMIN_FULL_NAME`, `ADMIN_INITIAL_PASSWORD` | First Super Administrator (created by `db:seed` if none exists; must change the password at first sign-in) |
-| `MAIL_FROM`, `SMTP_*`, `MAIL_OUTBOX_DIR` | Outgoing email. Without `SMTP_HOST`, messages are saved to the outbox |
+| `MAIL_FROM`, `GMAIL_*`, `SMTP_*`, `MAIL_OUTBOX_DIR` | Outgoing email: Gmail API when `GMAIL_REFRESH_TOKEN` is set, else SMTP when `SMTP_HOST` is set, else messages are saved to the outbox |
 | `GEOCODER_EMAIL`, `GEOCODER_URL` | OpenStreetMap Nominatim (admin address search, called by the server) |
 | `STALE_AFTER_DAYS`, `UPLOAD_DIR`, `MAX_UPLOAD_MB` | Stale-record threshold, image folder, image size limit |
 | `PG_DUMP_PATH` | `pg_dump` location for backups and `db:schema` |
@@ -109,6 +109,8 @@ All settings live in `BACKEND/.env` (never committed, never sent to a browser). 
 | `npm run db:setup-sql` | Write pgAdmin-friendly setup SQL into `DATABASE/setup/` |
 | `npm run admin:list [-- --all]` | List administrator accounts (or every account): id, name, email, role, status, created, last sign-in. Never prints passwords or tokens |
 | `npm run admin:reset-password -- --user <username or email>` | Issue a new temporary password for an existing account (printed once; must be changed at the next sign-in) |
+| `npm run mail:gmail-auth -- --credentials <client.json>` | Connect a Gmail account for sending the site's emails (Gmail API); saves the `GMAIL_*` values to `.env` |
+| `npm run mail:test -- --to <address>` | Send one test email with the current settings |
 | `npm run e2e -- --admin <username or email>` | End-to-end check of the running system through the API (register, sign in, add, publish, update, archive). Asks for the password; deletes its test records afterwards |
 | `npm run admin:create -- --email e --first F --last L [--role super_admin\|healthcare_admin]` | Create an administrator (prints a temporary password once) |
 | `npm run data:build` / `npm run data:report` | Rebuild seed files from `DATABASE/research`; regenerate `docs/DATA-VERIFICATION.md` |

@@ -16,7 +16,7 @@ const server = app.listen(config.port, async () => {
     console.log(`  Spatial engine:  ${await spatial.getEngine()}`);
   } catch { /* database not reachable yet */ }
   console.log(`  Email delivery:  ${config.mail.transport}${config.mail.transport === 'outbox' ? ` (saved to ${config.mail.outboxDir}; set SMTP_HOST to send real email)` : ''}`);
-  if (config.isProd && config.mail.transport !== 'smtp') console.warn('  WARNING: SMTP is not configured, so verification and password-reset emails are not delivered.');
+  if (config.isProd && !['smtp', 'gmail'].includes(config.mail.transport)) console.warn('  WARNING: SMTP is not configured, so verification and password-reset emails are not delivered.');
 });
 
 // remove expired or used tokens every 6 hours

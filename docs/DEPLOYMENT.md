@@ -55,7 +55,7 @@ COOKIE_SAMESITE=strict
 DATABASE_URL=postgres://lipeno_app:<password>@<db-host>:5432/lipeno_healthconnect
 DATABASE_SSL=true
 SESSION_SECRET=<64+ random characters>
-SMTP_HOST=...   SMTP_USER=...   SMTP_PASS=...   MAIL_FROM=...
+GMAIL_CLIENT_ID=...   GMAIL_CLIENT_SECRET=...   GMAIL_REFRESH_TOKEN=...   MAIL_FROM=...   (or SMTP_HOST/SMTP_USER/SMTP_PASS)
 ```
 
 Run it as a service behind HTTPS:
@@ -162,4 +162,27 @@ Free-tier limits:
   cookies (Safari, Firefox strict mode) cannot keep a sign-in. A custom domain with `api.`, `admin.` and the
   public site on one registrable domain fixes this: set `COOKIE_SAMESITE=strict` and update the addresses in
   `render.yaml` and both `netlify.toml` files.
-* Without `SMTP_*` variables, verification and password-reset emails are not delivered.
+* Render's free plan blocks outgoing SMTP ports, so email is sent through the Gmail API over HTTPS (section 8).
+  Without `GMAIL_*` (or `SMTP_*`) variables, verification and password-reset emails are not delivered.
+
+## 8. Email through the Gmail API
+
+The API sends account emails (verification, password reset, invitations) from one Gmail account through
+Google's HTTPS API. The permission only allows sending; it cannot read the mailbox.
+
+1. <https://console.cloud.google.com/> → create a project (for example `lipeno-healthconnect`).
+2. **APIs & Services → Library → Gmail API → Enable.**
+3. **Google Auth Platform** (OAuth consent screen): app name, the Gmail address as support and contact email,
+   audience **External**. Under **Audience**, click **Publish app** (status "In production"); in "Testing" the
+   permission expires after 7 days. Google shows an "unverified app" warning to the account owner, which is
+   expected for a private sender.
+4. **Clients → Create client → Desktop app → Create**, then **Download JSON**.
+5. In `BACKEND`: `npm run mail:gmail-auth -- --credentials "<path to the downloaded JSON>"`. Sign in with the
+   sending Gmail account, choose **Advanced → Go to … (unsafe)** on the warning, and allow sending email. The
+   script saves `GMAIL_CLIENT_ID`, `GMAIL_CLIENT_SECRET`, `GMAIL_REFRESH_TOKEN` and `MAIL_FROM` to
+   `BACKEND/.env` and prints them once.
+6. `npm run mail:test -- --to <address>` sends a test email locally.
+7. Add the same four variables in Render (**Environment → Edit**) and save; the API restarts with
+   "Email delivery: gmail" in its log.
+
+Gmail limits a regular account to about 500 emails a day. Delete the JSON file after step 5, or keep it private.

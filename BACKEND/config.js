@@ -56,9 +56,15 @@ const config = {
     initialPassword: env.ADMIN_INITIAL_PASSWORD
   },
   mail: {
-    // "smtp" when SMTP_HOST is set; otherwise "outbox" (messages saved to MAIL_OUTBOX_DIR); "memory" in tests
-    transport: isTest ? 'memory' : (env.SMTP_HOST ? 'smtp' : 'outbox'),
+    // "gmail" when GMAIL_REFRESH_TOKEN is set (Gmail API over HTTPS); "smtp" when SMTP_HOST is set;
+    // otherwise "outbox" (messages saved to MAIL_OUTBOX_DIR); "memory" in tests
+    transport: isTest ? 'memory' : (env.GMAIL_REFRESH_TOKEN ? 'gmail' : (env.SMTP_HOST ? 'smtp' : 'outbox')),
     from: env.MAIL_FROM || 'Lipeño HealthConnect <no-reply@lipeno-healthconnect.local>',
+    gmail: {
+      clientId: env.GMAIL_CLIENT_ID,
+      clientSecret: env.GMAIL_CLIENT_SECRET,
+      refreshToken: env.GMAIL_REFRESH_TOKEN
+    },
     smtp: {
       host: env.SMTP_HOST,
       port: Number(env.SMTP_PORT) || 587,

@@ -23,7 +23,9 @@
     "data:report": "node scripts/verification-report.js",
     "db:setup-sql": "node scripts/setup-sql.js",
     "test": "node --test tests/",
-    "e2e": "node scripts/e2e-check.js"
+    "e2e": "node scripts/e2e-check.js",
+    "mail:gmail-auth": "node scripts/gmail-auth.js",
+    "mail:test": "node scripts/mail-test.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.2",
